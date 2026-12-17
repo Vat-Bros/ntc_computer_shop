@@ -1,4 +1,4 @@
-cat << 'EOF' > README.md
+
 <div align="center">
 
 # 🖥️ NTC Computer PC Shop
@@ -76,10 +76,3 @@ cat << 'EOF' > README.md
 
 ---
 
-## 🚀 Quick Start & Hosting
-
-### Run locally
-```bash
-git clone [https://github.com/](https://github.com/)<your-username>/ntc_computer_shop.git
-cd ntc_computer_shop
-python3 -m http.server 8000
