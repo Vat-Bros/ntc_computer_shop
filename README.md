@@ -44,6 +44,14 @@ npm run preview
 The generated site is written to `dist/`. Put static files such as product
 images in `public/`; they are copied to the build output as-is.
 
+## Source structure
+
+- `src/pages/index.astro` composes the homepage and defines the `/` route.
+- `src/layouts/BaseLayout.astro` provides the shared HTML document and metadata.
+- `src/components/` contains the homepage sections.
+- `src/styles/global.css` contains the site-wide styles.
+- `src/scripts/storefront.js` contains the interactive shop behavior.
+
 ---
 
 ## ✨ Key Features
