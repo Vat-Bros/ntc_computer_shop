@@ -1,10 +1,10 @@
 
 <div align="center">
 
-# 🖥️ NTC Computer PC Shop
+# 🖥️ NTC COMPUTER PC Shop
 
 ### **កុំព្យូទ័រ PC ដំឡើង និងតេស្តនៅក្នុងហាងរបស់យើង**
-*Desktop PCs, built, stress-tested, and ready to take home the same day in Phnom Penh.*
+*Desktop PCs, built, stress-tested, and ready to take home the same day in Banteay Meanchey Province.*
 
 ![Astro](https://img.shields.io/badge/Astro-BC52EE?style=for-the-badge&logo=astro&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-2D5BFF?style=for-the-badge&logo=css3&logoColor=white)
@@ -92,7 +92,7 @@ images in `public/`; they are copied to the build output as-is.
 
 ## 🏪 Store Info & Payment
 
-* 📍 **Address:** No. 05, Street 000, Banteamachey *(update with your shop address)*
+* 📍 **Address:** No. 05, Street 05, Banteay Meanchey Province 
 * 🕒 **Hours:** Every day, 7:30 AM – 6:00 PM
 * 💳 **Payment:** Cash · ABA · AC · KHQR
 * 🛡️ **Warranty:** Up to 12 months on PCs/main parts · 30-day work guarantee on repairs
