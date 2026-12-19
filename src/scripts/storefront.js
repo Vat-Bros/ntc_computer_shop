@@ -293,6 +293,16 @@ var P = [
     ["Upgrade", "ដំឡើង RAM / SSD", "RAM / SSD installation", 5],
   ],
 ];
+var G = [
+  ["assets/keyboard-1.jpg", "assets/keyboard-2.jpg", "assets/keyboard-3.jpg"],
+  ["assets/mouse-1.jpg", "assets/mouse-2.jpg", "assets/mouse-3.jpg"],
+  ["assets/monitor-1.jpg", "assets/monitor-2.jpg", "assets/monitor-3.jpg"],
+  ["assets/headset-1.jpg", "assets/headset-2.jpg", "assets/headset-3.jpg"],
+  ["assets/memory-1.jpg", "assets/memory-2.jpg", "assets/memory-3.jpg"],
+  ["assets/cables-1.jpg", "assets/cables-2.jpg", "assets/cables-3.jpg"],
+  ["assets/ups-1.jpg", "assets/ups-2.jpg", "assets/ups-3.jpg"],
+  ["assets/repair-1.jpg", "assets/repair-2.jpg", "assets/repair-3.jpg"],
+];
 var openIdx = -1,
   ov = document.getElementById("ov"),
   box = document.getElementById("box");
@@ -435,9 +445,7 @@ var S = [
 function renderCat() {
   var t = T[lang],
     i = catIdx,
-    pic = document
-      .querySelectorAll(".grid .item")
-      [i].querySelector(".pic").innerHTML;
+    pics = G[i];
   document.getElementById("cath").textContent = t["n" + (i + 1)];
   document.getElementById("catlist").innerHTML = P[i]
     .map(function (p, j) {
@@ -445,7 +453,27 @@ function renderCat() {
         '<article class="pcard"><div class="pic"><span class="tier">' +
         t["t" + j] +
         "</span>" +
-        pic +
+        '<div class="product-gallery"><img class="gallery-main" src="' +
+        pics[j % pics.length] +
+        '" alt="' +
+        p[0] +
+        '" loading="lazy"><div class="gallery-thumbs">' +
+        pics
+          .map(function (src, k) {
+            return (
+              '<button type="button" class="gallery-thumb' +
+              (k === j % pics.length ? " active" : "") +
+              '" data-src="' +
+              src +
+              '" aria-label="View image ' +
+              (k + 1) +
+              '"><img src="' +
+              src +
+              '" alt="" loading="lazy"></button>'
+            );
+          })
+          .join("") +
+        "</div></div>" +
         '</div><div class="pbody"><h3>' +
         p[0] +
         "</h3><p>" +
@@ -468,6 +496,18 @@ function renderCat() {
       );
     })
     .join("");
+  document.querySelectorAll(".product-gallery").forEach(function (gallery) {
+    var main = gallery.querySelector(".gallery-main");
+    gallery.querySelectorAll(".gallery-thumb").forEach(function (button) {
+      button.addEventListener("click", function () {
+        main.src = button.dataset.src;
+        gallery.querySelectorAll(".gallery-thumb").forEach(function (thumb) {
+          thumb.classList.remove("active");
+        });
+        button.classList.add("active");
+      });
+    });
+  });
 }
 function view() {
   var h = location.hash,

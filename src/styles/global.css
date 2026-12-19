@@ -452,6 +452,54 @@ footer {
   width: 120px;
   height: 120px;
 }
+.pcard .pic {
+  padding: 0;
+  height: 230px;
+  background: #edf2f7;
+}
+.product-gallery,
+.gallery-main {
+  width: 100%;
+  height: 100%;
+}
+.product-gallery {
+  position: relative;
+  overflow: hidden;
+}
+.gallery-main {
+  display: block;
+  object-fit: cover;
+}
+.gallery-thumbs {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 8px;
+  background: rgba(10, 20, 32, 0.72);
+}
+.gallery-thumb {
+  width: 48px;
+  height: 38px;
+  padding: 2px;
+  border: 2px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  cursor: pointer;
+  overflow: hidden;
+}
+.gallery-thumb.active {
+  border-color: #ffffff;
+}
+.gallery-thumb img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 2px;
+}
 .tier {
   position: absolute;
   top: 12px;
