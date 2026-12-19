@@ -14,7 +14,7 @@
 
 <br>
 
-[![📞 Call Us](https://img.shields.io/badge/📞_Call_Us-+855_12_345_678-14213D?style=flat-square)](tel:+85512345678)
+[![📞 Call Us](https://img.shields.io/badge/📞_Call_Us-+855_12_443_134-14213D?style=flat-square)](tel:+85512443134)
 [![✈️ Telegram](https://img.shields.io/badge/Telegram-@ntc__computer-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/ntc_computer)
 [![📘 Facebook](https://img.shields.io/badge/Facebook-NTC_Computer-1877F2?style=flat-square&logo=facebook&logoColor=white)](https://facebook.com/yourshop)
 
@@ -92,9 +92,9 @@ images in `public/`; they are copied to the build output as-is.
 
 ## 🏪 Store Info & Payment
 
-* 📍 **Address:** No. 000, Street 000, Phnom Penh *(update with your shop address)*
-* 🕒 **Hours:** Every day, 8:00 AM – 7:00 PM
-* 💳 **Payment:** Cash · ABA · Wing · KHQR
+* 📍 **Address:** No. 05, Street 000, Banteamachey *(update with your shop address)*
+* 🕒 **Hours:** Every day, 7:30 AM – 6:00 PM
+* 💳 **Payment:** Cash · ABA · AC · KHQR
 * 🛡️ **Warranty:** Up to 12 months on PCs/main parts · 30-day work guarantee on repairs
 
 ---
