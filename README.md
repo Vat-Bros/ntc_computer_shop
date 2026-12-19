@@ -17,6 +17,7 @@
 [![📞 Call Us](https://img.shields.io/badge/📞_Call_Us-+855_12_443_134-14213D?style=flat-square)](tel:+85512443134)
 [![✈️ Telegram](https://img.shields.io/badge/Telegram-@ntc__computer-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/ntc_computer)
 [![📘 Facebook](https://img.shields.io/badge/Facebook-NTC_Computer-1877F2?style=flat-square&logo=facebook&logoColor=white)](https://facebook.com/yourshop)
+[![🌐 Website](https://img.shields.io/badge/Website-Visit_NTC_Computer-0A66C2?style=flat-square&logo=google-chrome&logoColor=white)](https://vat-bros.github.io/ntc_computer_shop/)
 
 </div>
 
