@@ -6,7 +6,7 @@
 ### **កុំព្យូទ័រ PC ដំឡើង និងតេស្តនៅក្នុងហាងរបស់យើង**
 *Desktop PCs, built, stress-tested, and ready to take home the same day in Phnom Penh.*
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![Astro](https://img.shields.io/badge/Astro-BC52EE?style=for-the-badge&logo=astro&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-2D5BFF?style=for-the-badge&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-FF9F1C?style=for-the-badge&logo=javascript&logoColor=14213D)
 ![Bilingual](https://img.shields.io/badge/Language-Khmer_%7C_English-14213D?style=for-the-badge)
@@ -22,6 +22,29 @@
 
 ---
 
+## 🚀 Run locally
+
+Requires Node.js 22.23.4 or newer and npm 9.6.5 or newer.
+
+Install dependencies and start the Astro development server:
+
+```sh
+npm install
+npm run dev
+```
+
+Create and preview the static production build:
+
+```sh
+npm run build
+npm run preview
+```
+
+The generated site is written to `dist/`. Put static files such as product
+images in `public/`; they are copied to the build output as-is.
+
+---
+
 ## ✨ Key Features
 
 | Feature | Description |
@@ -30,7 +53,7 @@
 | 🌗 **Light & Dark Mode** | Automatically follows system `prefers-color-scheme` and supports `data-theme` overrides |
 | 🖥️ **Interactive PC Builder** | Switch between **Office**, **Gaming**, and **Editing** presets to inspect parts & USD totals |
 | 🔍 **Live Search & Routing** | Real-time accessory search plus hash views (`#all`, `#cat-1` to `#cat-8`) |
-| ⚡ **Zero Dependencies** | Everything runs from one clean, fast `index.html` file — no build step required |
+| ⚡ **Static Astro build** | Pre-rendered to static HTML and deployable to any static host |
 | 🛡️ **Shop Guarantees** | Stress-tested before payment, 12-month parts warranty, 30-day service guarantee |
 
 ---

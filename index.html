@@ -537,12 +537,34 @@
         background: var(--surface);
         border: 1px solid var(--line);
         border-radius: 10px;
-        padding: 14px 20px;
         margin-bottom: 16px;
+        overflow: hidden;
       }
       .allc h3 {
         margin: 0 0 4px;
         font-size: 18px;
+      }
+      .allc-head {
+        display: grid;
+        grid-template-columns: 180px 1fr;
+        align-items: center;
+        min-height: 120px;
+        border-bottom: 1px solid var(--line);
+      }
+      .allc-head .pic {
+        height: 120px;
+        border-radius: 0;
+      }
+      .allc-title {
+        padding: 14px 20px;
+      }
+      .allc-title p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .allc .prow {
+        margin: 0 20px;
       }
       #allview {
         padding-top: 32px;
@@ -579,6 +601,9 @@
         .hero,
         .contact {
           grid-template-columns: 1fr;
+        }
+        .allc-head {
+          grid-template-columns: 140px 1fr;
         }
         header .wrap {
           flex-wrap: wrap;
@@ -1250,12 +1275,19 @@
       function renderAll() {
         var t = T[lang];
         document.getElementById("alllist").innerHTML = P.map(function (c, i) {
+          var image = document.querySelectorAll(".grid .item")[i].querySelector(
+            ".pic",
+          ).innerHTML;
           return (
-            '<div class="allc"><h3><a href="#cat-' +
+            '<div class="allc"><div class="allc-head"><div class="pic">' +
+            image +
+            '</div><div class="allc-title"><h3><a href="#cat-' +
             (i + 1) +
             '">' +
             t["n" + (i + 1)] +
-            " →</a></h3>" +
+            " →</a></h3><p>" +
+            t["d" + (i + 1)] +
+            "</p></div></div>" +
             c
               .map(function (p) {
                 return (
