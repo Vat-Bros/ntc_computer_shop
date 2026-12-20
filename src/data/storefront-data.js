@@ -187,7 +187,7 @@ export var D = {
    P[index][0] = តម្លៃមូលដ្ឋាន
    P[index][1] = តម្លៃពេញនិយម
    P[index][2] = តម្លៃកម្រិតខ្ពស់
-   product = [ឈ្មោះ, ពិពណ៌នាខ្មែរ, ពិពណ៌នា English, តម្លៃដុល្លារ]
+   product = [ឈ្មោះ, ពិពណ៌នាខ្មែរ, ពិពណ៌នា English, តម្លៃដុល្លារ, រូបភាព, specs, gallery]
 */
 export var P = [
   // P[0] = ក្តារចុច Keyboard
@@ -197,150 +197,237 @@ export var P = [
       "ក្តារចុចទំហំតូច មានកន្លែងទ្រាកដៃ",
       "Compact keyboard with wrist rest",
       8,
+      "assets/aula-box63-1.jpg",
+      ["Compact layout", "Dedicated function keys", "Wrist rest included"],
+      ["assets/aula-box63-1.jpg", "assets/aula-box63-2.jpg", "assets/aula-box63-3.jpg"],
     ],
     [
       "Rapoo 8000 Combo",
       "ក្តារចុច + ម៉ៅស៍ ឥតខ្សែ",
       "Wireless keyboard + mouse",
       22,
+      "assets/aula-box63-2.jpg",
+      ["2.4G wireless", "Keyboard + mouse set", "Long battery life"],
+      ["assets/aula-box63-2.jpg"],
     ],
     [
       "Redragon K552",
       "Mechanical, ភ្លើង RGB",
       "Mechanical, RGB backlight",
       35,
+      "assets/aula-box63-3.jpg",
+      ["Blue-switch mechanical", "RGB backlight", "Anti-ghosting keys"],
+      ["assets/aula-box63-3.jpg"],
     ],
   ],
   // P[1] = ម៉ៅស៍ Mouse
   [
-    ["Logitech B100", "មានខ្សែ USB", "Wired USB", 4],
-    ["Logitech M185", "ឥតខ្សែ 2.4G", "Wireless 2.4G", 11],
-    ["Redragon M601", "Gaming, 7200 DPI", "Gaming, 7200 DPI", 16],
+    [
+      "Logitech B100",
+      "មានខ្សែ USB",
+      "Wired USB",
+      4,
+      "assets/mouse.jpg",
+      ["Wired USB", "1000 DPI", "Comfortable for both hands"],
+      ["assets/mouse.jpg"],
+    ],
+    [
+      "Logitech M185",
+      "ឥតខ្សែ 2.4G",
+      "Wireless 2.4G",
+      11,
+      "assets/mouse-1.jpg",
+      ["2.4G wireless", "1000 DPI", "Single AA battery"],
+      ["assets/mouse-1.jpg"],
+    ],
+    [
+      "Redragon M601",
+      "Gaming, 7200 DPI",
+      "Gaming, 7200 DPI",
+      16,
+      "assets/mouse-2.jpg",
+      ["7200 DPI", "6 buttons", "Adjustable RGB"],
+      ["assets/mouse-2.jpg"],
+    ],
   ],
   // P[2] = អេក្រង់ Monitor
   [
-    ['22" 75Hz FHD', "អេក្រង់ការិយាល័យ", "Office display", 90],
-    ['24" 144Hz FHD', "សម្រាប់ Gaming", "For gaming", 160],
+    [
+      '22" 75Hz FHD',
+      "អេក្រង់ការិយាល័យ",
+      "Office display",
+      90,
+      "assets/monitor-1.jpg",
+      ["22 inch", "1920x1080", "75Hz, HDMI + VGA"],
+      ["assets/monitor-1.jpg"],
+    ],
+    [
+      '24" 144Hz FHD',
+      "សម្រាប់ Gaming",
+      "For gaming",
+      160,
+      "assets/monitor-2.jpg",
+      ["24 inch", "1920x1080", "144Hz, HDMI + DisplayPort"],
+      ["assets/monitor-2.jpg"],
+    ],
     [
       '27" 165Hz QHD',
       "Gaming ច្បាស់ខ្ពស់",
       "High-resolution gaming",
       260,
+      "assets/monitor-3.jpg",
+      ["27 inch", "2560x1440", "165Hz, 1ms response"],
+      ["assets/monitor-3.jpg"],
     ],
   ],
   // P[3] = កាសស្តាប់ Headset
   [
-    ["Havit H2002D", "មាន Mic, USB", "With mic, USB", 10],
-    ["Redragon H510 Zeus", "Gaming សំឡេង 7.1", "Gaming 7.1 surround", 32],
+    [
+      "Havit H2002D",
+      "មាន Mic, USB",
+      "With mic, USB",
+      10,
+      "assets/headset.jpg",
+      ["USB plug", "Adjustable mic", "Padded ear cups"],
+      ["assets/headset.jpg"],
+    ],
+    [
+      "Redragon H510 Zeus",
+      "Gaming សំឡេង 7.1",
+      "Gaming 7.1 surround",
+      32,
+      "assets/headset-1.jpg",
+      ["7.1 virtual surround", "RGB lights", "Detachable mic"],
+      ["assets/headset-1.jpg"],
+    ],
     [
       "Logitech H390",
       "USB, Mic កាត់សំឡេងរំខាន",
       "USB, noise-reducing mic",
       30,
+      "assets/headset-3.jpg",
+      ["USB", "Noise-reducing mic", "In-line volume control"],
+      ["assets/headset-3.jpg"],
     ],
   ],
   // P[4] = RAM និង SSD
   [
-    ["Kingston 8GB DDR4", "RAM សម្រាប់ PC", "Desktop RAM", 20],
-    ["Kingston NV2 512GB", "NVMe SSD លឿន", "Fast NVMe SSD", 38],
-    ["Samsung 1TB SATA", "SSD ទំហំ 1TB", "1TB SSD", 75],
+    [
+      "Kingston 8GB DDR4",
+      "RAM សម្រាប់ PC",
+      "Desktop RAM",
+      20,
+      "assets/memory-1.jpg",
+      ["8GB", "DDR4 3200MHz", "Desktop DIMM"],
+      ["assets/memory-1.jpg"],
+    ],
+    [
+      "Kingston NV2 512GB",
+      "NVMe SSD លឿន",
+      "Fast NVMe SSD",
+      38,
+      "assets/memory-2.jpg",
+      ["512GB", "PCIe NVMe M.2", "Fast boot and loading"],
+      ["assets/memory-2.jpg"],
+    ],
+    [
+      "Samsung 1TB SATA",
+      "SSD ទំហំ 1TB",
+      "1TB SSD",
+      75,
+      "assets/memory-3.jpg",
+      ["1TB", "SATA 2.5 inch", "Large storage"],
+      ["assets/memory-3.jpg"],
+    ],
   ],
   // P[5] = ខ្សែ និង Hub
   [
-    ["HDMI 1.8m", "ខ្សែ HDMI", "HDMI cable", 2],
-    ["USB 3.0 Hub 4 ports", "ពង្រីកច្រក USB", "Adds USB ports", 6],
-    ["LAN Cat6 5m", "ខ្សែអ៊ីនធឺណិត", "Ethernet cable", 3],
+    [
+      "HDMI 1.8m",
+      "ខ្សែ HDMI",
+      "HDMI cable",
+      2,
+      "assets/cables-1.jpg",
+      ["1.8 metre", "HDMI 2.0", "4K 60Hz"],
+      ["assets/cables-1.jpg"],
+    ],
+    [
+      "USB 3.0 Hub 4 ports",
+      "ពង្រីកច្រក USB",
+      "Adds USB ports",
+      6,
+      "assets/cables-2.jpg",
+      ["4 ports", "USB 3.0", "Compact size"],
+      ["assets/cables-2.jpg"],
+    ],
+    [
+      "LAN Cat6 5m",
+      "ខ្សែអ៊ីនធឺណិត",
+      "Ethernet cable",
+      3,
+      "assets/cables-3.jpg",
+      ["5 metre", "Cat6", "Gigabit speed"],
+      ["assets/cables-3.jpg"],
+    ],
   ],
   // P[6] = UPS ការពារភ្លើង
   [
-    ["UPS 650VA", "សម្រាប់ PC មួយ", "For one PC", 45],
-    ["UPS 1000VA", "PC និងអេក្រង់", "PC and monitor", 75],
-    ["UPS 1500VA", "ការិយាល័យតូច", "Small office", 130],
+    [
+      "UPS 650VA",
+      "សម្រាប់ PC មួយ",
+      "For one PC",
+      45,
+      "assets/ups-1.jpg",
+      ["650VA", "3 outlets", "Auto voltage regulation"],
+      ["assets/ups-1.jpg"],
+    ],
+    [
+      "UPS 1000VA",
+      "PC និងអេក្រង់",
+      "PC and monitor",
+      75,
+      "assets/ups-2.jpg",
+      ["1000VA", "4 outlets", "LCD display"],
+      ["assets/ups-2.jpg"],
+    ],
+    [
+      "UPS 1500VA",
+      "ការិយាល័យតូច",
+      "Small office",
+      130,
+      "assets/ups-3.jpg",
+      ["1500VA", "6 outlets", "Longer backup time"],
+      ["assets/ups-3.jpg"],
+    ],
   ],
   // P[7] = សេវាជួសជុល
   [
-    ["Cleaning", "សម្អាតធូលី PC", "PC dust cleaning", 5],
-    ["Windows", "ដំឡើង Windows", "Windows installation", 8],
-    ["Upgrade", "ដំឡើង RAM / SSD", "RAM / SSD installation", 5],
+    [
+      "Cleaning",
+      "សម្អាតធូលី PC",
+      "PC dust cleaning",
+      5,
+      "assets/repair-1.jpg",
+      ["Dust and fan cleaning", "Fresh thermal paste", "About 1 hour"],
+      ["assets/repair-1.jpg"],
+    ],
+    [
+      "Windows",
+      "ដំឡើង Windows",
+      "Windows installation",
+      8,
+      "assets/repair-2.jpg",
+      ["Windows setup", "Drivers + basic apps", "Data backup on request"],
+      ["assets/repair-2.jpg"],
+    ],
+    [
+      "Upgrade",
+      "ដំឡើង RAM / SSD",
+      "RAM / SSD installation",
+      5,
+      "assets/repair-3.jpg",
+      ["Compatibility check", "Install RAM or SSD", "Tested after install"],
+      ["assets/repair-3.jpg"],
+    ],
   ],
-];
-
-/* S = specs ខ្លីៗសម្រាប់ផលិតផល
-   S[index][product] = ចំណុចបញ្ជាក់ ៣
-   លំដាប់ index ត្រូវនឹងប្រភេទក្នុង P
-*/
-export var S = [
-  // S[0] = ក្តារចុច Keyboard
-  [
-    ["Compact layout", "Dedicated function keys", "Wrist rest included"],
-    ["2.4G wireless", "Keyboard + mouse set", "Long battery life"],
-    ["Blue-switch mechanical", "RGB backlight", "Anti-ghosting keys"],
-  ],
-  // S[1] = ម៉ៅស៍ Mouse
-  [
-    ["Wired USB", "1000 DPI", "Comfortable for both hands"],
-    ["2.4G wireless", "1000 DPI", "Single AA battery"],
-    ["7200 DPI", "6 buttons", "Adjustable RGB"],
-  ],
-  // S[2] = អេក្រង់ Monitor
-  [
-    ["22 inch", "1920x1080", "75Hz, HDMI + VGA"],
-    ["24 inch", "1920x1080", "144Hz, HDMI + DisplayPort"],
-    ["27 inch", "2560x1440", "165Hz, 1ms response"],
-  ],
-  // S[3] = កាសស្តាប់ Headset
-  [
-    ["USB plug", "Adjustable mic", "Padded ear cups"],
-    ["7.1 virtual surround", "RGB lights", "Detachable mic"],
-    ["USB", "Noise-reducing mic", "In-line volume control"],
-  ],
-  // S[4] = RAM / SSD
-  [
-    ["8GB", "DDR4 3200MHz", "Desktop DIMM"],
-    ["512GB", "PCIe NVMe M.2", "Fast boot and loading"],
-    ["1TB", "SATA 2.5 inch", "Large storage"],
-  ],
-  // S[5] = ខ្សែ និង Hub Cables
-  [
-    ["1.8 metre", "HDMI 2.0", "4K 60Hz"],
-    ["4 ports", "USB 3.0", "Compact size"],
-    ["5 metre", "Cat6", "Gigabit speed"],
-  ],
-  // S[6] = UPS
-  [
-    ["650VA", "3 outlets", "Auto voltage regulation"],
-    ["1000VA", "4 outlets", "LCD display"],
-    ["1500VA", "6 outlets", "Longer backup time"],
-  ],
-  // S[7] = សេវាជួសជុល Repair
-  [
-    ["Dust and fan cleaning", "Fresh thermal paste", "About 1 hour"],
-    ["Windows setup", "Drivers + basic apps", "Data backup on request"],
-    ["Compatibility check", "Install RAM or SSD", "Tested after install"],
-  ],
-];
-
-/* G = រូបភាពតាមប្រភេទផលិតផល
-   G[0] ដល់ G[7] ត្រូវនឹងប្រភេទ P[0] ដល់ P[7]
-   G[index][0] = រូបទីមួយសម្រាប់ផលិតផលទី ១
-   G[index][1] = រូបសម្រាប់ផលិតផលទី ២
-   G[index][2] = រូបសម្រាប់ផលិតផលទី ៣
-*/
-export var G = [
-  // G[0] = រូបក្តារចុច Keyboard
-  ["assets/aula-box63-1.jpg", "assets/aula-box63-2.jpg", "assets/aula-box63-3.jpg"],
-  // G[1] = រូបម៉ៅស៍ Mouse
-  ["assets/mouse.jpg", "assets/mouse-1.jpg", "assets/mouse-2.jpg"],
-  // G[2] = រូបអេក្រង់ Monitor
-  ["assets/monitor-1.jpg", "assets/monitor-2.jpg", "assets/monitor-3.jpg"],
-  // G[3] = រូបកាសស្តាប់ Headset
-  ["assets/headset.jpg", "assets/headset-1.jpg", "assets/headset-3.jpg"],
-  // G[4] = រូប RAM និង SSD
-  ["assets/memory-1.jpg", "assets/memory-2.jpg", "assets/memory-3.jpg"],
-  // G[5] = រូបខ្សែ និង Hub
-  ["assets/cables-1.jpg", "assets/cables-2.jpg", "assets/cables-3.jpg"],
-  // G[6] = រូប UPS
-  ["assets/ups-1.jpg", "assets/ups-2.jpg", "assets/ups-3.jpg"],
-  // G[7] = រូបសេវាជួសជុល
-  ["assets/repair-1.jpg", "assets/repair-2.jpg", "assets/repair-3.jpg"],
 ];

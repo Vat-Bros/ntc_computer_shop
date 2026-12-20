@@ -3,7 +3,7 @@
    - HTML ណាដែលមាន data-i="h1" នឹងយកអត្ថបទពី T[lang].h1
    - n1..n8 = ឈ្មោះ Category, d1..d8 = ពិពណ៌នា Category
    ===================================================== */
-import { T, D, P, G, S } from "../data/storefront-data.js";
+import { T, D, P } from "../data/storefront-data.js";
 
 /* =====================================================
    ផ្នែកទី ៣: ភាសា និងបង្ហាញ PC Build
@@ -207,13 +207,11 @@ document.querySelectorAll(".grid .item").forEach(function (e, i) {
 function renderAll() {
   var t = T[lang];
   document.getElementById("alllist").innerHTML = P.map(function (c, i) {
-    // យករូបពីកាត Category
-    var image = document.querySelectorAll(".grid .item")[i].querySelector(
-      ".pic",
-    ).innerHTML;
+    var image = c[0][6][0];
     return (
-      '<div class="allc"><div class="allc-head"><div class="pic">' +
+      '<div class="allc"><div class="allc-head"><div class="pic"><img src="' +
       image +
+      '" alt="" loading="lazy">' +
       '</div><div class="allc-title"><h3><a href="#cat-' +
       (i + 1) +
       '">' +
@@ -240,11 +238,6 @@ function renderAll() {
   }).join("");
 }
 
-/* =====================================================
-   ផ្នែកទី ៩: S = Specs ខ្លី (៣ ចំណុចក្នុងកាតផលិតផល)
-   - រចនាដូច P: S[category][product] = [ចំណុច ១, ២, ៣]
-   - ឥឡូវមានតែ English
-   ===================================================== */
 var catIdx = -1; // Category ដែលកំពុងមើល (-1 = មិនមែនទំព័រ Category)
 
 /* =====================================================
@@ -261,22 +254,17 @@ function renderCat() {
   // P[i].map(...) = ដើរគ្រប់ផលិតផលក្នុង Category (j = 0,1,2)
   document.getElementById("catlist").innerHTML = P[i]
     .map(function (p, j) {
-      // កែថ្មី: ប្រើ G[i] សម្រាប់គ្រប់ Category (រួមទាំង Keyboard)
-      var pics = G[i],
-        // ផលិតផលទី j ប្រើរូបទី j ជារូបធំ (j % ប្រវែង ការពារកុំឱ្យលើស)
-        imageIndex = j % pics.length;
+      var pics = p[6],
+        imageIndex = Math.max(0, pics.indexOf(p[4]));
 
       return (
         '<article class="pcard"><div class="pic"><span class="tier">' +
         t["t" + j] + // ស្លាក Basic / Popular / Premium
-        "</span>" +
-        // រូបធំ
-        '<div class="product-gallery"><img class="gallery-main" src="' +
+        '</span><div class="product-gallery"><img class="gallery-main" src="' +
         pics[imageIndex] +
         '" alt="' +
         p[0] +
         '" loading="lazy"><div class="gallery-thumbs">' +
-        // រូបតូចៗ (thumbnail) ខាងក្រោម
         pics
           .map(function (src, k) {
             return (
@@ -299,7 +287,7 @@ function renderCat() {
         "</h3><p>" +
         (lang === "km" ? p[1] : p[2]) +
         "</p><ul>" +
-        S[i][j]
+        p[5]
           .map(function (s) {
             return "<li>" + s + "</li>";
           })
@@ -319,13 +307,11 @@ function renderCat() {
     })
     .join("");
 
-  // ធ្វើឱ្យ thumbnail ចុចបាន: ចុចរូបតូច => ប្តូររូបធំ
   document.querySelectorAll(".product-gallery").forEach(function (gallery) {
     var main = gallery.querySelector(".gallery-main");
     gallery.querySelectorAll(".gallery-thumb").forEach(function (button) {
       button.addEventListener("click", function () {
-        main.src = button.dataset.src; // ប្តូររូបធំ
-        // ដកស្លាក active ចេញពីរូបតូចទាំងអស់ រួចដាក់លើរូបដែលចុច
+        main.src = button.dataset.src;
         gallery.querySelectorAll(".gallery-thumb").forEach(function (thumb) {
           thumb.classList.remove("active");
         });
