@@ -17,6 +17,9 @@ export var T = {
     tab_editing: "កាត់តវីដេអូ",
     total: "សរុប",
     acc_sub: "គ្រប់យ៉ាងដែលអ្នកត្រូវការ ដើម្បីរៀបចំតុការងារឱ្យពេញលេញ។",
+    acc_h: "គ្រឿងបន្ថែម",
+    nav_pc: "PC",
+    nav_accessories: "គ្រឿងបន្ថែម",
     from: "ចាប់ពី",
     // n1-d8: ឈ្មោះ និងពណ៌នាប្រភេទផលិតផល ៨ ប្រភេទ
     n1: "ក្តារចុច Keyboard",
@@ -85,6 +88,9 @@ export var T = {
     tab_editing: "Editing",
     total: "Total",
     acc_sub: "Everything you need to finish your setup.",
+    acc_h: "Accessories",
+    nav_pc: "PC",
+    nav_accessories: "Accessories",
     from: "from",
     n1: "Keyboards",
     d1: "Membrane and mechanical",
@@ -256,6 +262,61 @@ export var P = [
     ["Cleaning", "សម្អាតធូលី PC", "PC dust cleaning", 5],
     ["Windows", "ដំឡើង Windows", "Windows installation", 8],
     ["Upgrade", "ដំឡើង RAM / SSD", "RAM / SSD installation", 5],
+  ],
+];
+
+/* S = specs ខ្លីៗសម្រាប់ផលិតផល
+   S[index][product] = ចំណុចបញ្ជាក់ ៣
+   លំដាប់ index ត្រូវនឹងប្រភេទក្នុង P
+*/
+export var S = [
+  // S[0] = ក្តារចុច Keyboard
+  [
+    ["Compact layout", "Dedicated function keys", "Wrist rest included"],
+    ["2.4G wireless", "Keyboard + mouse set", "Long battery life"],
+    ["Blue-switch mechanical", "RGB backlight", "Anti-ghosting keys"],
+  ],
+  // S[1] = ម៉ៅស៍ Mouse
+  [
+    ["Wired USB", "1000 DPI", "Comfortable for both hands"],
+    ["2.4G wireless", "1000 DPI", "Single AA battery"],
+    ["7200 DPI", "6 buttons", "Adjustable RGB"],
+  ],
+  // S[2] = អេក្រង់ Monitor
+  [
+    ["22 inch", "1920x1080", "75Hz, HDMI + VGA"],
+    ["24 inch", "1920x1080", "144Hz, HDMI + DisplayPort"],
+    ["27 inch", "2560x1440", "165Hz, 1ms response"],
+  ],
+  // S[3] = កាសស្តាប់ Headset
+  [
+    ["USB plug", "Adjustable mic", "Padded ear cups"],
+    ["7.1 virtual surround", "RGB lights", "Detachable mic"],
+    ["USB", "Noise-reducing mic", "In-line volume control"],
+  ],
+  // S[4] = RAM / SSD
+  [
+    ["8GB", "DDR4 3200MHz", "Desktop DIMM"],
+    ["512GB", "PCIe NVMe M.2", "Fast boot and loading"],
+    ["1TB", "SATA 2.5 inch", "Large storage"],
+  ],
+  // S[5] = ខ្សែ និង Hub Cables
+  [
+    ["1.8 metre", "HDMI 2.0", "4K 60Hz"],
+    ["4 ports", "USB 3.0", "Compact size"],
+    ["5 metre", "Cat6", "Gigabit speed"],
+  ],
+  // S[6] = UPS
+  [
+    ["650VA", "3 outlets", "Auto voltage regulation"],
+    ["1000VA", "4 outlets", "LCD display"],
+    ["1500VA", "6 outlets", "Longer backup time"],
+  ],
+  // S[7] = សេវាជួសជុល Repair
+  [
+    ["Dust and fan cleaning", "Fresh thermal paste", "About 1 hour"],
+    ["Windows setup", "Drivers + basic apps", "Data backup on request"],
+    ["Compatibility check", "Install RAM or SSD", "Tested after install"],
   ],
 ];
 

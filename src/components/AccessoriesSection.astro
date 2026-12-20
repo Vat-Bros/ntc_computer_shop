@@ -1,90 +1,33 @@
+---
+import { G, P } from "../data/storefront-data.js";
+
+const categories = P.map((products, index) => ({
+  nameKey: `n${index + 1}`,
+  descriptionKey: `d${index + 1}`,
+  image: G[index][0],
+  price: Math.min(...products.map((product) => product[3])),
+}));
+---
+
 <section id="acc">
   <div class="wrap">
-    <h2>Accessories</h2>
+    <h2 data-i="acc_h"></h2>
     <p class="sub" data-i="acc_sub"></p>
     <input class="search" id="q" type="search" autocomplete="off" />
     <p class="nores" id="nores" hidden></p>
     <div class="grid">
-      <div class="item">
-        <div class="pic">
-          <img src="assets/aula-box63.jpg" alt="Aula Box63 keyboard" loading="lazy" />
+      {categories.map((category) => (
+        <div class="item">
+          <div class="pic">
+            <img src={category.image} alt="" loading="lazy" />
+          </div>
+          <div class="info">
+            <h3 data-i={category.nameKey}></h3>
+            <p data-i={category.descriptionKey}></p>
+            <span class="price"><span data-i="from"></span> ${category.price}</span>
+          </div>
         </div>
-        <div class="info">
-          <h3 data-i="n1"></h3>
-          <p data-i="d1"></p>
-          <span class="price"><span data-i="from"></span> $8</span>
-        </div>
-      </div>
-      <div class="item">
-        <div class="pic">
-          <img src="assets/mouse.jpg" alt="Computer mouse" loading="lazy" />
-        </div>
-        <div class="info">
-          <h3 data-i="n2"></h3>
-          <p data-i="d2"></p>
-          <span class="price"><span data-i="from"></span> $4</span>
-        </div>
-      </div>
-      <div class="item">
-        <div class="pic">
-          <img src="assets/monitor.jpg" alt="Computer monitor" loading="lazy" />
-        </div>
-        <div class="info">
-          <h3 data-i="n3"></h3>
-          <p data-i="d3"></p>
-          <span class="price"><span data-i="from"></span> $90</span>
-        </div>
-      </div>
-      <div class="item">
-        <div class="pic">
-          <img src="assets/headset.jpg" alt="Gaming headset" loading="lazy" />
-        </div>
-        <div class="info">
-          <h3 data-i="n4"></h3>
-          <p data-i="d4"></p>
-          <span class="price"><span data-i="from"></span> $10</span>
-        </div>
-      </div>
-      <div class="item">
-        <div class="pic">
-          <img src="assets/memory.jpg" alt="Computer memory" loading="lazy" />
-        </div>
-        <div class="info">
-          <h3 data-i="n5"></h3>
-          <p data-i="d5"></p>
-          <span class="price"><span data-i="from"></span> $20</span>
-        </div>
-      </div>
-      <div class="item">
-        <div class="pic">
-          <img src="assets/cables.jpg" alt="Computer cables" loading="lazy" />
-        </div>
-        <div class="info">
-          <h3 data-i="n6"></h3>
-          <p data-i="d6"></p>
-          <span class="price"><span data-i="from"></span> $2</span>
-        </div>
-      </div>
-      <div class="item">
-        <div class="pic">
-          <img src="assets/ups.jpg" alt="Computer power supply" loading="lazy" />
-        </div>
-        <div class="info">
-          <h3 data-i="n7"></h3>
-          <p data-i="d7"></p>
-          <span class="price"><span data-i="from"></span> $45</span>
-        </div>
-      </div>
-      <div class="item">
-        <div class="pic">
-          <img src="assets/repair.jpg" alt="Computer repair" loading="lazy" />
-        </div>
-        <div class="info">
-          <h3 data-i="n8"></h3>
-          <p data-i="d8"></p>
-          <span class="price"><span data-i="from"></span> $5</span>
-        </div>
-      </div>
+      ))}
     </div>
   </div>
 </section>

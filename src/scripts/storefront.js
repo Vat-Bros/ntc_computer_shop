@@ -3,7 +3,7 @@
    - HTML ណាដែលមាន data-i="h1" នឹងយកអត្ថបទពី T[lang].h1
    - n1..n8 = ឈ្មោះ Category, d1..d8 = ពិពណ៌នា Category
    ===================================================== */
-import { T, D, P, G } from "../data/storefront-data.js";
+import { T, D, P, G, S } from "../data/storefront-data.js";
 
 /* =====================================================
    ផ្នែកទី ៣: ភាសា និងបង្ហាញ PC Build
@@ -246,56 +246,6 @@ function renderAll() {
    - ឥឡូវមានតែ English
    ===================================================== */
 var catIdx = -1; // Category ដែលកំពុងមើល (-1 = មិនមែនទំព័រ Category)
-var S = [
-  // Keyboard
-  [
-    ["Compact layout", "Dedicated function keys", "Wrist rest included"],
-    ["2.4G wireless", "Keyboard + mouse set", "Long battery life"],
-    ["Blue-switch mechanical", "RGB backlight", "Anti-ghosting keys"],
-  ],
-  // Mouse
-  [
-    ["Wired USB", "1000 DPI", "Comfortable for both hands"],
-    ["2.4G wireless", "1000 DPI", "Single AA battery"],
-    ["7200 DPI", "6 buttons", "Adjustable RGB"],
-  ],
-  // Monitor
-  [
-    ["22 inch", "1920x1080", "75Hz, HDMI + VGA"],
-    ["24 inch", "1920x1080", "144Hz, HDMI + DisplayPort"],
-    ["27 inch", "2560x1440", "165Hz, 1ms response"],
-  ],
-  // Headset
-  [
-    ["USB plug", "Adjustable mic", "Padded ear cups"],
-    ["7.1 virtual surround", "RGB lights", "Detachable mic"],
-    ["USB", "Noise-reducing mic", "In-line volume control"],
-  ],
-  // RAM / SSD
-  [
-    ["8GB", "DDR4 3200MHz", "Desktop DIMM"],
-    ["512GB", "PCIe NVMe M.2", "Fast boot and loading"],
-    ["1TB", "SATA 2.5 inch", "Large storage"],
-  ],
-  // Cables
-  [
-    ["1.8 metre", "HDMI 2.0", "4K 60Hz"],
-    ["4 ports", "USB 3.0", "Compact size"],
-    ["5 metre", "Cat6", "Gigabit speed"],
-  ],
-  // UPS
-  [
-    ["650VA", "3 outlets", "Auto voltage regulation"],
-    ["1000VA", "4 outlets", "LCD display"],
-    ["1500VA", "6 outlets", "Longer backup time"],
-  ],
-  // Repair
-  [
-    ["Dust and fan cleaning", "Fresh thermal paste", "About 1 hour"],
-    ["Windows setup", "Drivers + basic apps", "Data backup on request"],
-    ["Compatibility check", "Install RAM or SSD", "Tested after install"],
-  ],
-];
 
 /* =====================================================
    ផ្នែកទី ១០: ទំព័រ Category (#cat-1 .. #cat-8)
