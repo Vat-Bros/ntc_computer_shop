@@ -60,6 +60,7 @@ var T = {
     all_h: "ផលិតផលទាំងអស់",
     close: "បិទ",
     ask: "សួរតម្លៃតាម Telegram",
+    photo_missing: "រូបភាពផលិតផលមិនទាន់មាន",
     ph: "ស្វែងរក Accessories (ឧ. ម៉ៅស៍, SSD, monitor)",
     nores: "រកមិនឃើញផលិតផលទេ។ សូមសាកល្បងពាក្យផ្សេង ឬទូរស័ព្ទមកយើង។",
   },
@@ -124,6 +125,7 @@ var T = {
     all_h: "All products",
     close: "Close",
     ask: "Ask price on Telegram",
+    photo_missing: "Product photo unavailable",
     ph: "Search accessories (e.g. mouse, SSD, monitor)",
     nores: "No products found. Try another word, or call us.",
   },
@@ -233,7 +235,12 @@ function filt() {
 document.getElementById("q").addEventListener("input", filt);
 var P = [
   [
-    ["Logitech K120", "ក្តារចុចធម្មតា USB", "Standard USB keyboard", 8],
+    [
+      "Aula Box63",
+      "ក្តារចុចទំហំតូច មានកន្លែងទ្រាកដៃ",
+      "Compact keyboard with wrist rest",
+      8,
+    ],
     [
       "Rapoo 8000 Combo",
       "ក្តារចុច + ម៉ៅស៍ ឥតខ្សែ",
@@ -294,7 +301,7 @@ var P = [
   ],
 ];
 var G = [
-  ["assets/keyboard-1.jpg", "assets/keyboard-2.jpg", "assets/keyboard-3.jpg"],
+  ["assets/aula-box63-1.jpg", "assets/aula-box63-2.jpg", "assets/aula-box63-3.jpg"],
   ["assets/mouse-1.jpg", "assets/mouse-2.jpg", "assets/mouse-3.jpg"],
   ["assets/monitor-1.jpg", "assets/monitor-2.jpg", "assets/monitor-3.jpg"],
   ["assets/headset-1.jpg", "assets/headset-2.jpg", "assets/headset-3.jpg"],
@@ -302,6 +309,11 @@ var G = [
   ["assets/cables-1.jpg", "assets/cables-2.jpg", "assets/cables-3.jpg"],
   ["assets/ups-1.jpg", "assets/ups-2.jpg", "assets/ups-3.jpg"],
   ["assets/repair-1.jpg", "assets/repair-2.jpg", "assets/repair-3.jpg"],
+];
+var keyboardPics = [
+  G[0],
+  ["assets/keyboard-placeholder.svg"],
+  ["assets/keyboard-placeholder.svg"],
 ];
 var openIdx = -1,
   ov = document.getElementById("ov"),
@@ -402,7 +414,7 @@ function renderAll() {
 var catIdx = -1;
 var S = [
   [
-    ["Full-size layout", "USB plug-and-play", "Spill-resistant"],
+    ["Compact layout", "Dedicated function keys", "Wrist rest included"],
     ["2.4G wireless", "Keyboard + mouse set", "Long battery life"],
     ["Blue-switch mechanical", "RGB backlight", "Anti-ghosting keys"],
   ],
@@ -444,25 +456,26 @@ var S = [
 ];
 function renderCat() {
   var t = T[lang],
-    i = catIdx,
-    pics = G[i];
+    i = catIdx;
   document.getElementById("cath").textContent = t["n" + (i + 1)];
   document.getElementById("catlist").innerHTML = P[i]
     .map(function (p, j) {
+      var pics = i === 0 ? keyboardPics[j] : G[i],
+        imageIndex = i === 0 ? 0 : j % pics.length;
       return (
         '<article class="pcard"><div class="pic"><span class="tier">' +
         t["t" + j] +
         "</span>" +
         '<div class="product-gallery"><img class="gallery-main" src="' +
-        pics[j % pics.length] +
+        pics[imageIndex] +
         '" alt="' +
-        p[0] +
+        (i === 0 && j > 0 ? p[0] + " — " + t.photo_missing : p[0]) +
         '" loading="lazy"><div class="gallery-thumbs">' +
         pics
           .map(function (src, k) {
             return (
               '<button type="button" class="gallery-thumb' +
-              (k === j % pics.length ? " active" : "") +
+              (k === imageIndex ? " active" : "") +
               '" data-src="' +
               src +
               '" aria-label="View image ' +
