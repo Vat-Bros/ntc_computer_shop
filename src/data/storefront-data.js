@@ -197,7 +197,7 @@ export var P = [
       "ក្តារចុចទំហំតូច មានកន្លែងទ្រាកដៃ",
       "Compact keyboard with wrist rest",
       8,
-      "assets/aula-box63-1.jpg",
+      "assets/aula-box63.jpg",
       ["Compact layout", "Dedicated function keys", "Wrist rest included"],
       ["assets/aula-box63-1.jpg", "assets/aula-box63-2.jpg", "assets/aula-box63-3.jpg"],
     ],
@@ -283,13 +283,13 @@ export var P = [
   // P[3] = កាសស្តាប់ Headset
   [
     [
-      "Havit H2002D",
+      "Aula G7 Pro",
       "មាន Mic, USB",
       "With mic, USB",
       10,
       "assets/headset.jpg",
       ["USB plug", "Adjustable mic", "Padded ear cups"],
-      ["assets/headset.jpg"],
+      ["assets/aula-g7-pro-1.jpg", "assets/aula-g7-pro-2.jpg", "assets/aula-g7-pro-3.jpg"],
     ],
     [
       "Redragon H510 Zeus",
