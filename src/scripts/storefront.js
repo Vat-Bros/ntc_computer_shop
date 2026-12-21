@@ -35,9 +35,10 @@ function downloadPhotos(photos) {
   });
 }
 
-async function sharePhotos(photos) {
+async function sharePhotos(photos, text, telegramUrl) {
   if (typeof navigator.share !== "function" || typeof navigator.canShare !== "function") {
     downloadPhotos(photos);
+    window.open(telegramUrl, "_blank", "noopener");
     window.alert(T[lang].photo_share_fallback);
     return;
   }
@@ -51,13 +52,14 @@ async function sharePhotos(photos) {
     })
   );
 
-  if (!navigator.canShare({ files: files })) {
+  if (!navigator.canShare({ files: files, text: text })) {
     downloadPhotos(photos);
+    window.open(telegramUrl, "_blank", "noopener");
     window.alert(T[lang].photo_share_fallback);
     return;
   }
 
-  await navigator.share({ files: files });
+  await navigator.share({ title: "NTC Computer", text: text, files: files });
 }
 
 document.addEventListener("click", function (event) {
@@ -66,10 +68,12 @@ document.addEventListener("click", function (event) {
   event.preventDefault();
 
   var photos = link.dataset.sharePhotos.split(",");
-  sharePhotos(photos).catch(function (error) {
+  var text = decodeURIComponent(link.dataset.shareText || "");
+  sharePhotos(photos, text, link.href).catch(function (error) {
     if (error && error.name === "AbortError") return;
     console.error("Could not share product photo.", error);
     downloadPhotos(photos);
+    window.open(link.href, "_blank", "noopener");
     window.alert(T[lang].photo_share_error);
   });
 });
@@ -231,6 +235,14 @@ function render() {
         return p[4];
       })
       .join(",") +
+    '" data-share-text="' +
+    encodeURIComponent(
+      c
+        .map(function (p) {
+          return "Model: " + p[0] + "\nPrice: $" + p[3];
+        })
+        .join("\n\n")
+    ) +
     '" href="' +
     TELEGRAM_URL +
     "?text=" +
@@ -411,6 +423,8 @@ function renderCat() {
         // ប៊ូតុង Telegram និងទូរស័ព្ទ
         '</span></div><div class="row"><a class="btn" data-share-photos="' +
         pics[imageIndex] +
+        '" data-share-text="' +
+        encodeURIComponent("Model: " + p[0] + "\nPrice: $" + p[3]) +
         '" href="' +
         telegramLink(p[0], p[3]) +
         '" target="_blank" rel="noopener">' +
