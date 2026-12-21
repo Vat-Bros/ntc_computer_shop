@@ -21,7 +21,7 @@ export var T = {
     nav_pc: "PC",
     nav_accessories: "គ្រឿងបន្ថែម",
     from: "ចាប់ពី",
-    // n1-d8: ឈ្មោះ និងពណ៌នាប្រភេទផលិតផល ៨ ប្រភេទ
+    // n1-d9: ឈ្មោះ និងពណ៌នាប្រភេទផលិតផល ៩ ប្រភេទ
     n1: "ក្តារចុច Keyboard",
     d1: "Membrane និង Mechanical",
     n2: "ម៉ៅស៍ Mouse",
@@ -30,15 +30,17 @@ export var T = {
     d3: '22" ដល់ 32" និង 75Hz ដល់ 165Hz',
     n4: "កាសស្តាប់ Headset",
     d4: "មាន Microphone",
-    n5: "SSD និង RAM",
-    d5: "ដំឡើងល្បឿន និងអង្គចងចាំ",
-    n6: "Cables និង Hubs",
-    d6: "HDMI, USB, LAN, Adapter",
-    n7: "UPS ការពារភ្លើង",
-    d7: "ការពារ PC ពេលដាច់ភ្លើង",
-    n8: "សេវាជួសជុល",
-    d8: "សម្អាត ដំឡើង Windows និង Upgrade",
-    // why_h-d8: អត្ថបទផ្នែកហេតុអ្វីទិញ និងព័ត៌មានហាង
+    n5: "RAM",
+    d5: "អង្គចងចាំសម្រាប់ PC",
+    n6: "SSD",
+    d6: "ឧបករណ៍ផ្ទុក និងល្បឿន System",
+    n7: "CPU",
+    d7: "Processors សម្រាប់ PC",
+    n8: "GPU",
+    d8: "Graphics cards សម្រាប់ Gaming និង Editing",
+    n9: "សេវាជួសជុល",
+    d9: "សម្អាត ដំឡើង Windows និង Upgrade",
+    // why_h-d5: អត្ថបទផ្នែកហេតុអ្វីទិញ និងព័ត៌មានហាង
     why_h: "ហេតុអ្វីបានជាទិញនៅទីនេះ",
     why_sub: "ច្បាប់សាមញ្ញដែលយើងអនុវត្តគ្រប់ការលក់។",
     f1h: "តេស្តមុនបង់ប្រាក់",
@@ -99,14 +101,16 @@ export var T = {
     d3: '22" to 32", 75Hz to 165Hz',
     n4: "Headsets",
     d4: "With microphone",
-    n5: "SSD and RAM",
-    d5: "Upgrade speed and memory",
-    n6: "Cables and hubs",
-    d6: "HDMI, USB, LAN, adapters",
-    n7: "UPS and power",
-    d7: "Protect your PC from power cuts",
-    n8: "Repair service",
-    d8: "Cleaning, Windows, upgrades",
+    n5: "RAM",
+    d5: "Desktop memory",
+    n6: "SSD",
+    d6: "Storage and faster boot drives",
+    n7: "CPU",
+    d7: "Processors for desktop PCs",
+    n8: "GPU",
+    d8: "Graphics cards for gaming and editing",
+    n9: "Repair service",
+    d9: "Cleaning, Windows, upgrades",
     why_h: "Why buy here",
     why_sub: "Simple rules we follow on every sale.",
     f1h: "Tested before you pay",
@@ -188,7 +192,6 @@ export var D = {
    product = [ឈ្មោះ, ពិពណ៌នាខ្មែរ, ពិពណ៌នា English, តម្លៃដុល្លារ, រូបភាព, specs, gallery]
 */
 export var P = [
-  // P[0] = ក្តារចុច Keyboard
   [
     [
       "Aula Box63",
@@ -199,26 +202,7 @@ export var P = [
       ["Compact layout", "Dedicated function keys", "Wrist rest included"],
       ["assets/aula-box63-1.jpg", "assets/aula-box63-2.jpg", "assets/aula-box63-3.jpg"],
     ],
-    [
-      "Rapoo 8000 Combo",
-      "ក្តារចុច + ម៉ៅស៍ ឥតខ្សែ",
-      "Wireless keyboard + mouse",
-      22,
-      "assets/aula-box63-2.jpg",
-      ["2.4G wireless", "Keyboard + mouse set", "Long battery life"],
-      ["assets/aula-box63-2.jpg"],
-    ],
-    [
-      "Redragon K552",
-      "Mechanical, ភ្លើង RGB",
-      "Mechanical, RGB backlight",
-      35,
-      "assets/aula-box63-3.jpg",
-      ["Blue-switch mechanical", "RGB backlight", "Anti-ghosting keys"],
-      ["assets/aula-box63-3.jpg"],
-    ],
   ],
-  // P[1] = ម៉ៅស៍ Mouse
   [
     [
       "Harvit MS966WB",
@@ -229,26 +213,7 @@ export var P = [
       ["Wired USB", "1000 DPI", "Comfortable for both hands"],
       ["assets/havit-ms966wb-1.avif", "assets/havit-ms966wb-2.avif", "assets/havit-ms966wb-3.avif"],
     ],
-    [
-      "Logitech M185",
-      "ឥតខ្សែ 2.4G",
-      "Wireless 2.4G",
-      11,
-      "assets/mouse-1.jpg",
-      ["2.4G wireless", "1000 DPI", "Single AA battery"],
-      ["assets/mouse-1.jpg"],
-    ],
-    [
-      "Redragon M601",
-      "Gaming, 7200 DPI",
-      "Gaming, 7200 DPI",
-      16,
-      "assets/mouse-2.jpg",
-      ["7200 DPI", "6 buttons", "Adjustable RGB"],
-      ["assets/mouse-2.jpg"],
-    ],
   ],
-  // P[2] = អេក្រង់ Monitor
   [
     [
       '22" 75Hz FHD',
@@ -259,26 +224,7 @@ export var P = [
       ["22 inch", "1920x1080", "75Hz, HDMI + VGA"],
       ["assets/monitor-1.jpg"],
     ],
-    [
-      '24" 144Hz FHD',
-      "សម្រាប់ Gaming",
-      "For gaming",
-      160,
-      "assets/monitor-2.jpg",
-      ["24 inch", "1920x1080", "144Hz, HDMI + DisplayPort"],
-      ["assets/monitor-2.jpg"],
-    ],
-    [
-      '27" 165Hz QHD',
-      "Gaming ច្បាស់ខ្ពស់",
-      "High-resolution gaming",
-      260,
-      "assets/monitor-3.jpg",
-      ["27 inch", "2560x1440", "165Hz, 1ms response"],
-      ["assets/monitor-3.jpg"],
-    ],
   ],
-  // P[3] = កាសស្តាប់ Headset
   [
     [
       "Aula G7 Pro",
@@ -289,26 +235,7 @@ export var P = [
       ["USB plug", "Adjustable mic", "Padded ear cups"],
       ["assets/aula-g7-pro-1.jpg", "assets/aula-g7-pro-2.jpg", "assets/aula-g7-pro-3.jpg"],
     ],
-    [
-      "Redragon H510 Zeus",
-      "Gaming សំឡេង 7.1",
-      "Gaming 7.1 surround",
-      32,
-      "assets/headset-1.jpg",
-      ["7.1 virtual surround", "RGB lights", "Detachable mic"],
-      ["assets/headset-1.jpg"],
-    ],
-    [
-      "Logitech H390",
-      "USB, Mic កាត់សំឡេងរំខាន",
-      "USB, noise-reducing mic",
-      30,
-      "assets/headset-3.jpg",
-      ["USB", "Noise-reducing mic", "In-line volume control"],
-      ["assets/headset-3.jpg"],
-    ],
   ],
-  // P[4] = RAM និង SSD
   [
     [
       "Kingston 8GB DDR4",
@@ -319,6 +246,8 @@ export var P = [
       ["8GB", "DDR4 3200MHz", "Desktop DIMM"],
       ["assets/memory-1.jpg"],
     ],
+  ],
+  [
     [
       "Kingston NV2 512GB",
       "NVMe SSD លឿន",
@@ -328,77 +257,29 @@ export var P = [
       ["512GB", "PCIe NVMe M.2", "Fast boot and loading"],
       ["assets/memory-2.jpg"],
     ],
-    [
-      "Samsung 1TB SATA",
-      "SSD ទំហំ 1TB",
-      "1TB SSD",
-      75,
-      "assets/memory-3.jpg",
-      ["1TB", "SATA 2.5 inch", "Large storage"],
-      ["assets/memory-3.jpg"],
-    ],
   ],
-  // P[5] = ខ្សែ និង Hub
   [
     [
-      "HDMI 1.8m",
-      "ខ្សែ HDMI",
-      "HDMI cable",
-      2,
-      "assets/cables-1.jpg",
-      ["1.8 metre", "HDMI 2.0", "4K 60Hz"],
-      ["assets/cables-1.jpg"],
-    ],
-    [
-      "USB 3.0 Hub 4 ports",
-      "ពង្រីកច្រក USB",
-      "Adds USB ports",
-      6,
-      "assets/cables-2.jpg",
-      ["4 ports", "USB 3.0", "Compact size"],
-      ["assets/cables-2.jpg"],
-    ],
-    [
-      "LAN Cat6 5m",
-      "ខ្សែអ៊ីនធឺណិត",
-      "Ethernet cable",
-      3,
-      "assets/cables-3.jpg",
-      ["5 metre", "Cat6", "Gigabit speed"],
-      ["assets/cables-3.jpg"],
-    ],
-  ],
-  // P[6] = UPS ការពារភ្លើង
-  [
-    [
-      "UPS 650VA",
-      "សម្រាប់ PC មួយ",
-      "For one PC",
-      45,
-      "assets/ups-1.jpg",
-      ["650VA", "3 outlets", "Auto voltage regulation"],
-      ["assets/ups-1.jpg"],
-    ],
-    [
-      "UPS 1000VA",
-      "PC និងអេក្រង់",
-      "PC and monitor",
-      75,
-      "assets/ups-2.jpg",
-      ["1000VA", "4 outlets", "LCD display"],
-      ["assets/ups-2.jpg"],
-    ],
-    [
-      "UPS 1500VA",
-      "ការិយាល័យតូច",
-      "Small office",
+      "Intel Core i5",
+      "CPU សម្រាប់ PC",
+      "Desktop processor",
       130,
-      "assets/ups-3.jpg",
-      ["1500VA", "6 outlets", "Longer backup time"],
-      ["assets/ups-3.jpg"],
+      "assets/pc-gaming.jpg",
+      ["12th generation", "Desktop processor", "Integrated graphics available"],
+      ["assets/pc-gaming.jpg"],
     ],
   ],
-  // P[7] = សេវាជួសជុល
+  [
+    [
+      "RTX 4060",
+      "GPU សម្រាប់ Gaming",
+      "Gaming graphics card",
+      300,
+      "assets/pc-gaming.jpg",
+      ["8GB graphics memory", "Gaming graphics", "Editing workstation ready"],
+      ["assets/pc-gaming.jpg"],
+    ],
+  ],
   [
     [
       "Cleaning",
@@ -408,24 +289,6 @@ export var P = [
       "assets/repair-1.jpg",
       ["Dust and fan cleaning", "Fresh thermal paste", "About 1 hour"],
       ["assets/repair-1.jpg"],
-    ],
-    [
-      "Windows",
-      "ដំឡើង Windows",
-      "Windows installation",
-      8,
-      "assets/repair-2.jpg",
-      ["Windows setup", "Drivers + basic apps", "Data backup on request"],
-      ["assets/repair-2.jpg"],
-    ],
-    [
-      "Upgrade",
-      "ដំឡើង RAM / SSD",
-      "RAM / SSD installation",
-      5,
-      "assets/repair-3.jpg",
-      ["Compatibility check", "Install RAM or SSD", "Tested after install"],
-      ["assets/repair-3.jpg"],
     ],
   ],
 ];

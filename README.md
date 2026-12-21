@@ -61,7 +61,7 @@ images in `public/`; they are copied to the build output as-is.
 | 🌐 **Bilingual (`KM` / `EN`)** | Instant Khmer & English switcher saved in `localStorage` with `Sora` & `Noto Sans Khmer` fonts |
 | 🌗 **Light & Dark Mode** | Automatically follows system `prefers-color-scheme` and supports `data-theme` overrides |
 | 🖥️ **Interactive PC Builder** | Switch between **Office**, **Gaming**, and **Editing** presets to inspect parts & USD totals |
-| 🔍 **Live Search & Routing** | Real-time accessory search plus hash views (`#all`, `#cat-1` to `#cat-8`) |
+| 🔍 **Live Search & Routing** | Real-time accessory search plus hash views (`#all`, `#cat-1` to `#cat-9`) |
 | ⚡ **Static Astro build** | Pre-rendered to static HTML and deployable to any static host |
 | 🛡️ **Shop Guarantees** | Stress-tested before payment, 12-month parts warranty, 30-day service guarantee |
 
@@ -90,10 +90,11 @@ images in `public/`; they are copied to the build output as-is.
 | 2 | 🖱️ **Mouse** | Logitech B100 (**$4**) | Logitech M185 (**$11**) | Redragon M601 (**$16**) |
 | 3 | 🖥️ **Monitors** | 22" 75Hz FHD (**$90**) | 24" 144Hz FHD (**$160**) | 27" 165Hz QHD (**$260**) |
 | 4 | 🎧 **Headsets** | Havit H2002D (**$10**) | Redragon H510 Zeus (**$32**) | Logitech H390 (**$30**) |
-| 5 | 💾 **SSD & RAM** | Kingston 8GB DDR4 (**$20**) | Kingston NV2 512GB (**$38**) | Samsung 1TB SATA (**$75**) |
-| 6 | 🔌 **Cables & Hubs** | HDMI 1.8m (**$2**) | USB 3.0 Hub 4-port (**$6**) | LAN Cat6 5m (**$3**) |
-| 7 | 🔋 **UPS & Power** | UPS 650VA (**$45**) | UPS 1000VA (**$75**) | UPS 1500VA (**$130**) |
-| 8 | 🔧 **Repair Service** | Cleaning (**$5**) | Windows Install (**$8**) | RAM/SSD Upgrade (**$5**) |
+| 5 | 💾 **RAM** | Kingston 8GB DDR4 (**$20**) | — | — |
+| 6 | 💿 **SSD** | Kingston NV2 512GB (**$38**) | — | — |
+| 7 | 🧠 **CPU** | Intel Core i5 (**$130**) | — | — |
+| 8 | 🎮 **GPU** | RTX 4060 (**$300**) | — | — |
+| 9 | 🔧 **Repair Service** | Cleaning (**$5**) | Windows Install (**$8**) | RAM/SSD Upgrade (**$5**) |
 
 </details>
 

@@ -1,7 +1,7 @@
 /* =====================================================
    ផ្នែកទី ១: T = អត្ថបទពីរភាសា (km = ខ្មែរ, en = English)
    - HTML ណាដែលមាន data-i="h1" នឹងយកអត្ថបទពី T[lang].h1
-   - n1..n8 = ឈ្មោះ Category, d1..d8 = ពិពណ៌នា Category
+   - n1..n9 = ឈ្មោះ Category, d1..d9 = ពិពណ៌នា Category
    ===================================================== */
 import { T, D, P } from "../data/storefront-data.js";
 
@@ -149,8 +149,19 @@ function filt() {
     n = 0; // n = ចំនួនលទ្ធផលដែលរកឃើញ
   document.querySelectorAll(".grid .item").forEach(function (e, i) {
     var j = i + 1,
-      // ប្រមូលអត្ថបទទាំងអស់ដែលអាចស្វែងរកបាន
-      hay = [T.km["n" + j], T.km["d" + j], T.en["n" + j], T.en["d" + j]]
+      products = P[i] || [],
+      // ស្វែងរកទាំងឈ្មោះ Category និងព័ត៌មានផលិតផល
+      hay = [
+        T.km["n" + j],
+        T.km["d" + j],
+        T.en["n" + j],
+        T.en["d" + j],
+        products
+          .map(function (p) {
+            return [p[0], p[1], p[2], "$" + p[3], p[5].join(" ")].join(" ");
+          })
+          .join(" "),
+      ]
         .join(" ")
         .toLowerCase();
     var ok = !q || hay.indexOf(q) > -1; // ត្រូវគ្នា ឬមិនទាន់វាយអ្វី
@@ -213,7 +224,7 @@ function render() {
   document.getElementById("cx").addEventListener("click", closeM);
 }
 
-// ពេលចុចកាត Category: ប្តូរ hash ទៅ #cat-1..#cat-8 (view() នឹងបង្ហាញទំព័រ)
+// ពេលចុចកាត Category: ប្តូរ hash ទៅ #cat-1..#cat-9 (view() នឹងបង្ហាញទំព័រ)
 function openM(i) {
   location.hash = "cat-" + (i + 1);
 }
@@ -318,12 +329,12 @@ function renderAll() {
 var catIdx = -1; // Category ដែលកំពុងមើល (-1 = មិនមែនទំព័រ Category)
 
 /* =====================================================
-   ផ្នែកទី ១០: ទំព័រ Category (#cat-1 .. #cat-8)
+   ផ្នែកទី ១០: ទំព័រ Category (#cat-1 .. #cat-9)
    គូរកាតផលិតផល ៣ ក្នុង Category (រូប, ឈ្មោះ, specs, តម្លៃ, ប៊ូតុង)
    ===================================================== */
 function renderCat() {
   var t = T[lang],
-    i = catIdx; // i = លេខ Category (0..7)
+    i = catIdx; // i = លេខ Category (0..8)
 
   // ដាក់ចំណងជើង Category
   document.getElementById("cath").textContent = t["n" + (i + 1)];
@@ -370,11 +381,11 @@ function renderCat() {
             return "<li>" + s + "</li>";
           })
           .join("") +
-        // តម្លៃ + ការធានា (Category ទី 8 = សេវា ប្រើ warr2)
+        // តម្លៃ + ការធានា (Category ទី 9 = សេវា ប្រើ warr2)
         '</ul><div class="pfoot"><strong>$' +
         p[3] +
         "</strong><span>" +
-        (i === 7 ? t.warr2 : t.warr) +
+        (i === 8 ? t.warr2 : t.warr) +
         // ប៊ូតុង Telegram និងទូរស័ព្ទ
         '</span></div><div class="row"><a class="btn" href="' +
         telegramLink(
@@ -424,12 +435,12 @@ function renderCat() {
 /* =====================================================
    ផ្នែកទី ១១: view() = ជ្រើសទំព័រតាម URL hash
    - #all       => ទំព័រ "ផលិតផលទាំងអស់"
-   - #cat-1..8  => ទំព័រ Category
+   - #cat-1..9  => ទំព័រ Category
    - ផ្សេងទៀត  => ទំព័រដើម (main)
    ===================================================== */
 function view() {
   var h = location.hash,
-    m = /^#cat-([1-8])$/.exec(h), // m = ត្រូវនឹង #cat-1..#cat-8 ឬអត់
+    m = /^#cat-([1-9])$/.exec(h), // m = ត្រូវនឹង #cat-1..#cat-9 ឬអត់
     a = h === "#all";
 
   // លាក់/បង្ហាញទំព័រនីមួយៗ
