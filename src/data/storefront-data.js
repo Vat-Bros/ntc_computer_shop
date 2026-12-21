@@ -198,7 +198,7 @@ export var P = [
       "ក្តារចុចទំហំតូច មានកន្លែងទ្រាកដៃ",
       "Compact keyboard with wrist rest",
       8,
-      "assets/aula-box63.jpg",
+      "assets/aula-box63-1.jpg",
       ["Compact layout", "Dedicated function keys", "Wrist rest included"],
       ["assets/aula-box63-1.jpg", "assets/aula-box63-2.jpg", "assets/aula-box63-3.jpg"],
     ],
