@@ -184,6 +184,10 @@ export var D = {
   }
 };
 
+/**
+ * @typedef {[name: string, descriptionKm: string, descriptionEn: string, price: number, image: string, specs: string[], gallery: string[]]} Product
+ */
+
 /* P = បញ្ជីផលិតផលទាំងអស់
    P[index] = ប្រភេទផលិតផលមួយ
    P[index][0] = តម្លៃមូលដ្ឋាន
@@ -191,6 +195,7 @@ export var D = {
    P[index][2] = តម្លៃកម្រិតខ្ពស់
    product = [ឈ្មោះ, ពិពណ៌នាខ្មែរ, ពិពណ៌នា English, តម្លៃដុល្លារ, រូបភាព, specs, gallery]
 */
+/** @type {Product[][]} */
 export var P = [
   [
     [
