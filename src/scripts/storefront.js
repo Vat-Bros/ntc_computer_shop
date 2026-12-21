@@ -332,12 +332,13 @@ function renderCat() {
     .map(function (p, j) {
       var pics = p[6],
         imageIndex = Math.max(0, pics.indexOf(p[4]));
+      var selectedPhoto = pics[imageIndex];
 
       return (
         '<article class="pcard"><div class="pic"><span class="tier">' +
         t["t" + j] + // ស្លាក Basic / Popular / Premium
         '</span><div class="product-gallery"><img class="gallery-main" src="' +
-        pics[imageIndex] +
+        selectedPhoto +
         '" alt="' +
         p[0] +
         '" loading="lazy"><div class="gallery-thumbs">' +
@@ -376,7 +377,7 @@ function renderCat() {
         // ប៊ូតុង Telegram និងទូរស័ព្ទ
         '</span></div><div class="row"><a class="btn" href="' +
         telegramLink(
-          productInquiry(p[0], lang === "km" ? p[1] : p[2], p[5], p[3], pics)
+          productInquiry(p[0], lang === "km" ? p[1] : p[2], p[5], p[3], [selectedPhoto])
         ) +
         '" target="_blank" rel="noopener">' +
         t.ask +
@@ -396,6 +397,24 @@ function renderCat() {
           thumb.classList.remove("active");
         });
         button.classList.add("active");
+
+        var card = gallery.closest(".pcard"),
+          inquiry = card.querySelector(".row .btn"),
+          name = card.querySelector("h3").textContent,
+          product = P[catIdx].find(function (item) {
+            return item[0] === name;
+          });
+        if (product) {
+          inquiry.href = telegramLink(
+            productInquiry(
+              product[0],
+              lang === "km" ? product[1] : product[2],
+              product[5],
+              product[3],
+              [button.dataset.src]
+            )
+          );
+        }
       });
     });
   });
