@@ -179,7 +179,7 @@ export var D = {
     Storage: "1TB NVMe SSD",
     Graphics: "RTX 4060 Ti 8GB",
     t: 1150,
-  },
+  }
 };
 
 /* P = បញ្ជីផលិតផលទាំងអស់
@@ -223,13 +223,13 @@ export var P = [
   // P[1] = ម៉ៅស៍ Mouse
   [
     [
-      "Logitech B100",
-      "មានខ្សែ USB",
-      "Wired USB",
-      4,
-      "assets/mouse.jpg",
+      "Harvit MS966WB",
+      "មានខ្សែ USB, Bluethooth, Wierless",
+      "Wired USB, Bluethooth, Wierless",
+      39,
+      "assets/havit-ms966wb-1.avif",
       ["Wired USB", "1000 DPI", "Comfortable for both hands"],
-      ["assets/mouse.jpg"],
+      ["assets/havit-ms966wb-1.avif", "assets/havit-ms966wb-2.avif", "assets/havit-ms966wb-3.avif"],
     ],
     [
       "Logitech M185",
@@ -283,6 +283,15 @@ export var P = [
   // P[3] = កាសស្តាប់ Headset
   [
     [
+      "Aula G7 Pro",
+      "មាន Mic, USB",
+      "With mic, USB",
+      10,
+      "assets/headset.jpg",
+      ["USB plug", "Adjustable mic", "Padded ear cups"],
+      ["assets/aula-g7-pro-1.jpg", "assets/aula-g7-pro-2.jpg", "assets/aula-g7-pro-3.jpg"],
+    ],
+        [
       "Aula G7 Pro",
       "មាន Mic, USB",
       "With mic, USB",

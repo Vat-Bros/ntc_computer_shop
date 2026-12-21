@@ -12,6 +12,13 @@ import { T, D, P } from "../data/storefront-data.js";
 var lang = "km",
   cur = "office";
 
+var TELEGRAM_URL = "https://t.me/vatbros";
+
+function telegramLink(model, price) {
+  var text = "Model: " + model + "\nPrice: $" + price;
+  return TELEGRAM_URL + "?text=" + encodeURIComponent(text);
+}
+
 // អានភាសាដែលបានរក្សាទុកពីលើកមុន (localStorage)
 try {
   var s = localStorage.getItem("lang");
@@ -50,6 +57,14 @@ function show(k) {
 
   // បង្ហាញតម្លៃសរុប
   document.getElementById("tot").textContent = "$" + d.t;
+
+  var pcName =
+    k === "office"
+      ? "Office PC"
+      : k === "gaming"
+        ? "Gaming PC"
+        : "Editing PC";
+  document.getElementById("pc-telegram").href = telegramLink(pcName, d.t);
 
   // ប្តូរ tab ដែលកំពុងជ្រើស
   document.querySelectorAll(".tabs button").forEach(function (b) {
@@ -153,7 +168,17 @@ function render() {
         );
       })
       .join("") +
-    '<a class="btn" href="https://t.me/yourshop" target="_blank" rel="noopener">' +
+    '<a class="btn" href="' +
+    TELEGRAM_URL +
+    "?text=" +
+    encodeURIComponent(
+      c
+        .map(function (p) {
+          return "Model: " + p[0] + "\nPrice: $" + p[3];
+        })
+        .join("\n\n")
+    ) +
+    '" target="_blank" rel="noopener">' +
     t.ask +
     "</a>";
   document.getElementById("cx").addEventListener("click", closeM);
@@ -298,7 +323,9 @@ function renderCat() {
         "</strong><span>" +
         (i === 7 ? t.warr2 : t.warr) +
         // ប៊ូតុង Telegram និងទូរស័ព្ទ
-        '</span></div><div class="row"><a class="btn" href="https://t.me/yourshop" target="_blank" rel="noopener">' +
+        '</span></div><div class="row"><a class="btn" href="' +
+        telegramLink(p[0], p[3]) +
+        '" target="_blank" rel="noopener">' +
         t.ask +
         '</a><a class="btn alt" href="tel:+85512345678">' +
         t.call +
