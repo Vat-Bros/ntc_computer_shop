@@ -12,12 +12,67 @@ import { T, D, P } from "../data/storefront-data.js";
 var lang = "km",
   cur = "office";
 
-var TELEGRAM_URL = "https://t.me/ntc_computer";
+var TELEGRAM_URL = "https://t.me/vatbros";
+
+function productPhotoUrl(photo) {
+  return new URL(photo, document.baseURI).href;
+}
 
 function telegramLink(model, price) {
   var text = "Model: " + model + "\nPrice: $" + price;
   return TELEGRAM_URL + "?text=" + encodeURIComponent(text);
 }
+
+function downloadPhotos(photos) {
+  photos.forEach(function (photo) {
+    var link = document.createElement("a");
+    link.href = productPhotoUrl(photo);
+    link.download = photo.split("/").pop();
+    link.hidden = true;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  });
+}
+
+async function sharePhotos(photos) {
+  if (typeof navigator.share !== "function" || typeof navigator.canShare !== "function") {
+    downloadPhotos(photos);
+    window.alert(T[lang].photo_share_fallback);
+    return;
+  }
+
+  var files = await Promise.all(
+    photos.map(async function (photo) {
+      var response = await fetch(productPhotoUrl(photo));
+      if (!response.ok) throw new Error("Could not load product photo: " + photo);
+      var blob = await response.blob();
+      return new File([blob], photo.split("/").pop(), { type: blob.type });
+    })
+  );
+
+  if (!navigator.canShare({ files: files })) {
+    downloadPhotos(photos);
+    window.alert(T[lang].photo_share_fallback);
+    return;
+  }
+
+  await navigator.share({ files: files });
+}
+
+document.addEventListener("click", function (event) {
+  var link = event.target.closest("a[data-share-photos]");
+  if (!link) return;
+  event.preventDefault();
+
+  var photos = link.dataset.sharePhotos.split(",");
+  sharePhotos(photos).catch(function (error) {
+    if (error && error.name === "AbortError") return;
+    console.error("Could not share product photo.", error);
+    downloadPhotos(photos);
+    window.alert(T[lang].photo_share_error);
+  });
+});
 
 // អានភាសាដែលបានរក្សាទុកពីលើកមុន (localStorage)
 try {
@@ -64,7 +119,9 @@ function show(k) {
       : k === "gaming"
         ? "Gaming PC"
         : "Editing PC";
-  document.getElementById("pc-telegram").href = telegramLink(pcName, d.t);
+  var telegramButton = document.getElementById("pc-telegram");
+  telegramButton.href = telegramLink(pcName, d.t);
+  telegramButton.dataset.sharePhotos = "assets/pc-" + k + ".jpg";
 
   // ប្តូរ tab ដែលកំពុងជ្រើស
   document.querySelectorAll(".tabs button").forEach(function (b) {
@@ -168,7 +225,13 @@ function render() {
         );
       })
       .join("") +
-    '<a class="btn" href="' +
+    '<a class="btn" data-share-photos="' +
+    c
+      .map(function (p) {
+        return p[4];
+      })
+      .join(",") +
+    '" href="' +
     TELEGRAM_URL +
     "?text=" +
     encodeURIComponent(
@@ -232,35 +295,58 @@ document.querySelectorAll(".grid .item").forEach(function (e, i) {
 function renderAll() {
   var t = T[lang];
   document.getElementById("alllist").innerHTML = P.map(function (c, i) {
-    var image = c[0][6][0];
+    var image = c[0][6][0],
+      productsId = "all-products-" + i;
     return (
-      '<div class="allc"><div class="allc-head"><div class="pic"><img src="' +
+      '<div class="allc"><div class="allc-head"><button class="allc-toggle" type="button" aria-expanded="false" aria-controls="' +
+      productsId +
+      '" aria-label="' +
+      t["n" + (i + 1)] +
+      '"><div class="pic"><img src="' +
       image +
-      '" alt="" loading="lazy">' +
-      '</div><div class="allc-title"><h3><a href="#cat-' +
+      '" alt="' +
+      t["n" + (i + 1)] +
+      '" loading="lazy"></div><span class="allc-chevron" aria-hidden="true">⌄</span></button><div class="allc-title"><h3><a href="#cat-' +
       (i + 1) +
       '">' +
       t["n" + (i + 1)] +
       " →</a></h3><p>" +
       t["d" + (i + 1)] +
-      "</p></div></div>" +
+      "</p></div></div><div class=\"allc-products\" id=\"" +
+      productsId +
+      '" hidden>' +
       // បញ្ជីផលិតផលក្នុង Category
       c
         .map(function (p) {
           return (
-            '<div class="prow"><div><b>' +
+            '<details class="all-product" name="all-products-' +
+            i +
+            '"><summary class="prow"><div><b>' +
             p[0] +
             "</b><span>" +
             (lang === "km" ? p[1] : p[2]) +
-            "</span></div><strong>$" +
+            '</span></div><div class="all-product-price"><strong>$' +
             p[3] +
-            "</strong></div>"
+            '</strong><span class="all-product-chevron" aria-hidden="true">⌄</span></div></summary><div class="all-product-photo"><img src="' +
+            p[4] +
+            '" alt="' +
+            p[0] +
+            '" loading="lazy"></div></details>'
           );
         })
         .join("") +
-      "</div>"
+      "</div></div>"
     );
   }).join("");
+
+  document.querySelectorAll(".allc-toggle").forEach(function (button) {
+    button.addEventListener("click", function () {
+      var expanded = button.getAttribute("aria-expanded") === "true",
+        products = document.getElementById(button.getAttribute("aria-controls"));
+      button.setAttribute("aria-expanded", String(!expanded));
+      products.hidden = expanded;
+    });
+  });
 }
 
 var catIdx = -1; // Category ដែលកំពុងមើល (-1 = មិនមែនទំព័រ Category)
@@ -323,7 +409,9 @@ function renderCat() {
         "</strong><span>" +
         (i === 7 ? t.warr2 : t.warr) +
         // ប៊ូតុង Telegram និងទូរស័ព្ទ
-        '</span></div><div class="row"><a class="btn" href="' +
+        '</span></div><div class="row"><a class="btn" data-share-photos="' +
+        pics[imageIndex] +
+        '" href="' +
         telegramLink(p[0], p[3]) +
         '" target="_blank" rel="noopener">' +
         t.ask +
@@ -339,6 +427,9 @@ function renderCat() {
     gallery.querySelectorAll(".gallery-thumb").forEach(function (button) {
       button.addEventListener("click", function () {
         main.src = button.dataset.src;
+        gallery
+          .closest(".pcard")
+          .querySelector("[data-share-photos]").dataset.sharePhotos = button.dataset.src;
         gallery.querySelectorAll(".gallery-thumb").forEach(function (thumb) {
           thumb.classList.remove("active");
         });

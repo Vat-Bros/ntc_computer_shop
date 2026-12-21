@@ -72,6 +72,10 @@ export var T = {
     close: "បិទ",
     ask: "សួរតម្លៃតាម Telegram",
     photo_missing: "រូបភាពផលិតផលមិនទាន់មាន",
+    photo_share_fallback:
+      "កម្មវិធីរុករកនេះមិនអាចចែករំលែករូបភាពដោយផ្ទាល់បានទេ។ រូបភាពត្រូវបានទាញយក សូមភ្ជាប់វាទៅ Telegram ដោយខ្លួនឯង។",
+    photo_share_error:
+      "មិនអាចបើកការចែករំលែករូបភាពបានទេ។ រូបភាពត្រូវបានទាញយក សូមភ្ជាប់វាទៅ Telegram ដោយខ្លួនឯង។",
     ph: "ស្វែងរក Accessories (ឧ. ម៉ៅស៍, SSD, monitor)",
     nores: "រកមិនឃើញផលិតផលទេ។ សូមសាកល្បងពាក្យផ្សេង ឬទូរស័ព្ទមកយើង។",
   },
@@ -141,6 +145,10 @@ export var T = {
     close: "Close",
     ask: "Ask on Telegram",
     photo_missing: "Product photo unavailable",
+    photo_share_fallback:
+      "This browser can't share photo files directly. The photo was downloaded; attach it to Telegram manually.",
+    photo_share_error:
+      "Couldn't open photo sharing. The photo was downloaded; attach it to Telegram manually.",
     ph: "Search accessories (e.g. mouse, SSD, monitor)",
     nores: "No products found. Try another word, or call us.",
   },

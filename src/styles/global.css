@@ -580,6 +580,36 @@ footer {
   min-height: 120px;
   border-bottom: 1px solid var(--line);
 }
+.allc-toggle {
+  position: relative;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.allc-toggle .pic {
+  height: 120px;
+}
+.allc-chevron {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1;
+  transition: transform 0.15s;
+}
+.allc-toggle[aria-expanded="true"] .allc-chevron {
+  transform: rotate(180deg);
+}
 .allc-head .pic {
   height: 120px;
   border-radius: 0;
@@ -592,8 +622,48 @@ footer {
   color: var(--muted);
   font-size: 13px;
 }
-.allc .prow {
+.allc .all-product {
   margin: 0 20px;
+  border-bottom: 1px dashed var(--line);
+}
+.allc .all-product summary {
+  list-style: none;
+  cursor: pointer;
+}
+.allc .all-product summary::-webkit-details-marker {
+  display: none;
+}
+.allc .all-product .prow {
+  margin: 0;
+  border-bottom: 0;
+}
+.all-product-price {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.all-product-chevron {
+  color: var(--blue);
+  font-size: 20px;
+  transition: transform 0.15s;
+}
+.allc .all-product[open] .all-product-chevron {
+  transform: rotate(180deg);
+}
+.all-product-photo {
+  display: flex;
+  justify-content: center;
+  padding: 12px;
+  background: var(--bg);
+}
+.all-product-photo img {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  max-height: 280px;
+  object-fit: contain;
+  border-radius: 8px;
 }
 #allview {
   padding-top: 32px;
