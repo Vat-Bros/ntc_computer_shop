@@ -15,7 +15,7 @@
 <br>
 
 [![📞 Call Us](https://img.shields.io/badge/📞_Call_Us-+855_12_443_134-14213D?style=flat-square)](tel:+85512443134)
-[![✈️ Telegram](https://img.shields.io/badge/Telegram-@vatbros-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/vatbros)
+[![✈️ Telegram](https://img.shields.io/badge/Telegram-@ntc__computer-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/ntc_computer)
 [![📘 Facebook](https://img.shields.io/badge/Facebook-NTC_Computer-1877F2?style=flat-square&logo=facebook&logoColor=white)](https://www.facebook.com/people/NTC-Computer-%E1%9E%80%E1%9F%92%E1%9E%9A%E1%9E%BB%E1%9E%84%E1%9E%9F%E1%9E%B7%E1%9E%9A%E1%9E%B8%E1%9E%9F%E1%9F%84%E1%9E%97%E1%9F%90%E1%9E%8E/100082955631178/)
 [![🌐 Website](https://img.shields.io/badge/Website-Visit_NTC_Computer-0A66C2?style=flat-square&logo=google-chrome&logoColor=white)](https://vat-bros.github.io/ntc_computer_shop/)
 
