@@ -18,65 +18,20 @@ function productPhotoUrl(photo) {
   return new URL(photo, document.baseURI).href;
 }
 
-function telegramLink(model, price) {
-  var text = "Model: " + model + "\nPrice: $" + price;
-  return TELEGRAM_URL + "?text=" + encodeURIComponent(text);
+function telegramLink(message) {
+  return TELEGRAM_URL + "?text=" + encodeURIComponent(message);
 }
 
-function downloadPhotos(photos) {
-  photos.forEach(function (photo) {
-    var link = document.createElement("a");
-    link.href = productPhotoUrl(photo);
-    link.download = photo.split("/").pop();
-    link.hidden = true;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-  });
+function productInquiry(model, details, specs, price, photos) {
+  return [
+    "Model: " + model,
+    "Details: " + details,
+    "Specifications: " + specs.join(", "),
+    "Price: $" + price,
+    "Photos:",
+    photos.map(productPhotoUrl).join("\n"),
+  ].join("\n");
 }
-
-async function sharePhotos(photos, text, telegramUrl) {
-  if (typeof navigator.share !== "function" || typeof navigator.canShare !== "function") {
-    downloadPhotos(photos);
-    window.open(telegramUrl, "_blank", "noopener");
-    window.alert(T[lang].photo_share_fallback);
-    return;
-  }
-
-  var files = await Promise.all(
-    photos.map(async function (photo) {
-      var response = await fetch(productPhotoUrl(photo));
-      if (!response.ok) throw new Error("Could not load product photo: " + photo);
-      var blob = await response.blob();
-      return new File([blob], photo.split("/").pop(), { type: blob.type });
-    })
-  );
-
-  if (!navigator.canShare({ files: files, text: text })) {
-    downloadPhotos(photos);
-    window.open(telegramUrl, "_blank", "noopener");
-    window.alert(T[lang].photo_share_fallback);
-    return;
-  }
-
-  await navigator.share({ title: "NTC Computer", text: text, files: files });
-}
-
-document.addEventListener("click", function (event) {
-  var link = event.target.closest("a[data-share-photos]");
-  if (!link) return;
-  event.preventDefault();
-
-  var photos = link.dataset.sharePhotos.split(",");
-  var text = decodeURIComponent(link.dataset.shareText || "");
-  sharePhotos(photos, text, link.href).catch(function (error) {
-    if (error && error.name === "AbortError") return;
-    console.error("Could not share product photo.", error);
-    downloadPhotos(photos);
-    window.open(link.href, "_blank", "noopener");
-    window.alert(T[lang].photo_share_error);
-  });
-});
 
 // អានភាសាដែលបានរក្សាទុកពីលើកមុន (localStorage)
 try {
@@ -124,8 +79,22 @@ function show(k) {
         ? "Gaming PC"
         : "Editing PC";
   var telegramButton = document.getElementById("pc-telegram");
-  telegramButton.href = telegramLink(pcName, d.t);
-  telegramButton.dataset.sharePhotos = "assets/pc-" + k + ".jpg";
+  var pcSpecs = Object.keys(d)
+    .filter(function (part) {
+      return part !== "t";
+    })
+    .map(function (part) {
+      return part + ": " + (d[part] === "@" ? T[lang].igpu : d[part]);
+    })
+    .join("\n");
+  telegramButton.href = telegramLink(
+    [
+      "Model: " + pcName,
+      "Details:\n" + pcSpecs,
+      "Price: $" + d.t,
+      "Photo:\n" + productPhotoUrl("assets/pc-" + k + ".jpg"),
+    ].join("\n")
+  );
 
   // ប្តូរ tab ដែលកំពុងជ្រើស
   document.querySelectorAll(".tabs button").forEach(function (b) {
@@ -229,27 +198,11 @@ function render() {
         );
       })
       .join("") +
-    '<a class="btn" data-share-photos="' +
-    c
-      .map(function (p) {
-        return p[4];
-      })
-      .join(",") +
-    '" data-share-text="' +
-    encodeURIComponent(
+    '<a class="btn" href="' +
+    telegramLink(
       c
         .map(function (p) {
-          return "Model: " + p[0] + "\nPrice: $" + p[3];
-        })
-        .join("\n\n")
-    ) +
-    '" href="' +
-    TELEGRAM_URL +
-    "?text=" +
-    encodeURIComponent(
-      c
-        .map(function (p) {
-          return "Model: " + p[0] + "\nPrice: $" + p[3];
+          return productInquiry(p[0], lang === "km" ? p[1] : p[2], p[5], p[3], p[6]);
         })
         .join("\n\n")
     ) +
@@ -421,12 +374,10 @@ function renderCat() {
         "</strong><span>" +
         (i === 7 ? t.warr2 : t.warr) +
         // ប៊ូតុង Telegram និងទូរស័ព្ទ
-        '</span></div><div class="row"><a class="btn" data-share-photos="' +
-        pics[imageIndex] +
-        '" data-share-text="' +
-        encodeURIComponent("Model: " + p[0] + "\nPrice: $" + p[3]) +
-        '" href="' +
-        telegramLink(p[0], p[3]) +
+        '</span></div><div class="row"><a class="btn" href="' +
+        telegramLink(
+          productInquiry(p[0], lang === "km" ? p[1] : p[2], p[5], p[3], pics)
+        ) +
         '" target="_blank" rel="noopener">' +
         t.ask +
         '</a><a class="btn alt" href="tel:+85512345678">' +
@@ -441,9 +392,6 @@ function renderCat() {
     gallery.querySelectorAll(".gallery-thumb").forEach(function (button) {
       button.addEventListener("click", function () {
         main.src = button.dataset.src;
-        gallery
-          .closest(".pcard")
-          .querySelector("[data-share-photos]").dataset.sharePhotos = button.dataset.src;
         gallery.querySelectorAll(".gallery-thumb").forEach(function (thumb) {
           thumb.classList.remove("active");
         });
