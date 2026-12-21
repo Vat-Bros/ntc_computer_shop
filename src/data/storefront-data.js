@@ -6,7 +6,7 @@ export var T = {
   // ភាសាខ្មែរ: ប្រើនៅពេល lang = "km"
   km: {
     // ព័ត៌មានទំព័រដើម
-    title: "NTC Computer Shop – កុំព្យូទ័រ PC និង Accessories",
+    title: "NTC COMPUTER – កុំព្យូទ័រ PC និង Accessories",
     nav_why: "ហេតុអ្វីយើង",
     nav_visit: "មកហាង",
     h1: "កុំព្យូទ័រ PC ដំឡើង និងតេស្តនៅក្នុងហាងរបស់យើង។",
@@ -57,7 +57,7 @@ export var T = {
     phone_l: "ទូរស័ព្ទ / Telegram",
     pay_l: "វិធីបង់ប្រាក់",
     pay: "សាច់ប្រាក់ ABA Wing KHQR",
-    foot: "© 2026 BitByte PC Shop។ តម្លៃជាដុល្លារអាមេរិក និងអាចផ្លាស់ប្តូរបាន។",
+    foot: "© 2026 NTC COMPUTER។ តម្លៃជាដុល្លារអាមេរិក និងអាចផ្លាស់ប្តូរបាន។",
     igpu: "ភ្ជាប់មកជាមួយ CPU",
     btn: "English",
     more: "ចុចមើលផលិតផលបន្ថែម →",
@@ -77,7 +77,7 @@ export var T = {
   },
   // ភាសាអង់គ្លេស: ប្រើនៅពេល lang = "en"
   en: {
-    title: "BitByte PC Shop – Desktop PCs & Accessories",
+    title: "NTC COMPUTER – Desktop PCs & Accessories",
     nav_why: "Why us",
     nav_visit: "Visit",
     h1: "Desktop PCs, built and tested in our shop.",
@@ -126,7 +126,7 @@ export var T = {
     phone_l: "Phone / Telegram",
     pay_l: "Payment",
     pay: "Cash, ABA, Wing, KHQR",
-    foot: "© 2026 BitByte PC Shop. Prices in USD and may change.",
+    foot: "© 2026 NTC COMPUTER. Prices in USD and may change.",
     igpu: "Integrated",
     btn: "ខ្មែរ",
     more: "Tap to see more →",
@@ -139,7 +139,7 @@ export var T = {
     warr2: "30-day work guarantee",
     all_h: "All products",
     close: "Close",
-    ask: "Ask price on Telegram",
+    ask: "Ask on Telegram",
     photo_missing: "Product photo unavailable",
     ph: "Search accessories (e.g. mouse, SSD, monitor)",
     nores: "No products found. Try another word, or call us.",
