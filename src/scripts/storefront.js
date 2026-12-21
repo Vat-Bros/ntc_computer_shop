@@ -12,7 +12,8 @@ import { T, D, P } from "../data/storefront-data.js";
 var lang = "km",
   cur = "office";
 
-var TELEGRAM_URL = "https://t.me/vatbros";
+var TELEGRAM_URL = "https://t.me/ntc_computer";
+var PHONE_NUMBER = "+85512443134";
 
 function productPhotoUrl(photo) {
   return new URL(photo, document.baseURI).href;
@@ -381,7 +382,7 @@ function renderCat() {
         ) +
         '" target="_blank" rel="noopener">' +
         t.ask +
-        '</a><a class="btn alt" href="tel:+85512345678">' +
+        '</a><a class="btn alt" href="tel:' + PHONE_NUMBER + '">' +
         t.call +
         "</a></div></div></article>"
       );
