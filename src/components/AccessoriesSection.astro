@@ -24,10 +24,13 @@ const categories = P.map((products, index) => ({
           <div class="info">
             <h3 data-i={category.nameKey}></h3>
             <p data-i={category.descriptionKey}></p>
-            <span class="price"><span data-i="from"></span> ${category.price}</span>
+            <span class="price">
+              <span data-i="from"></span> ${category.price}
+            </span>
           </div>
         </div>
       ))}
     </div>
+    <div class="cgrid" id="search-results" hidden></div>
   </div>
 </section>

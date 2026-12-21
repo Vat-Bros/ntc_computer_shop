@@ -141,37 +141,151 @@ document.getElementById("lang").addEventListener("click", function () {
 });
 
 /* =====================================================
-   ផ្នែកទី ៤: ស្វែងរក Category (filt)
-   - រកក្នុងឈ្មោះ + ពិពណ៌នា ទាំងខ្មែរ និង English
+   ផ្នែកទី ៤: ស្វែងរក Category និងផលិតផល (filt)
+   - បើត្រូវនឹង Category បង្ហាញកាត Category; បើមិនដូច្នោះទេបង្ហាញផលិតផល
    ===================================================== */
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+function productCard(p, categoryIndex, tierIndex) {
+  var t = T[lang],
+    pics = p[6] || [p[4]],
+    selectedPhoto = pics.includes(p[4]) ? p[4] : pics[0],
+    description = lang === "km" ? p[1] : p[2],
+    tier = typeof tierIndex === "number" ? '<span class="tier">' + escapeHtml(t["t" + tierIndex]) + "</span>" : "";
+
+  return (
+    '<article class="pcard"><div class="pic">' +
+    tier +
+    '<div class="product-gallery"><img class="gallery-main" src="' +
+    escapeHtml(selectedPhoto) +
+    '" alt="' +
+    escapeHtml(p[0]) +
+    '" loading="lazy"><div class="gallery-thumbs">' +
+    pics
+      .map(function (src, imageIndex) {
+        return (
+          '<button type="button" class="gallery-thumb' +
+          (src === selectedPhoto ? " active" : "") +
+          '" data-src="' +
+          escapeHtml(src) +
+          '" aria-label="View image ' +
+          (imageIndex + 1) +
+          '"><img src="' +
+          escapeHtml(src) +
+          '" alt="" loading="lazy"></button>'
+        );
+      })
+      .join("") +
+    "</div></div></div><div class=\"pbody\"><h3>" +
+    escapeHtml(p[0]) +
+    "</h3><p>" +
+    escapeHtml(description) +
+    "</p><ul>" +
+    p[5]
+      .map(function (spec) {
+        return "<li>" + escapeHtml(spec) + "</li>";
+      })
+      .join("") +
+    '</ul><div class="pfoot"><strong>$' +
+    escapeHtml(p[3]) +
+    "</strong><span>" +
+    escapeHtml(categoryIndex === 8 ? t.warr2 : t.warr) +
+    '</span></div><div class="row"><a class="btn" href="' +
+    telegramLink(productInquiry(p[0], description, p[5], p[3], [selectedPhoto])) +
+    '" target="_blank" rel="noopener">' +
+    escapeHtml(t.ask) +
+    '</a><a class="btn alt" href="tel:' +
+    PHONE_NUMBER +
+    '">' +
+    escapeHtml(t.call) +
+    "</a></div></div></article>"
+  );
+}
+
+function bindProductGalleries(root) {
+  root.querySelectorAll(".product-gallery").forEach(function (gallery) {
+    var main = gallery.querySelector(".gallery-main");
+    gallery.querySelectorAll(".gallery-thumb").forEach(function (button) {
+      button.addEventListener("click", function () {
+        main.src = button.dataset.src;
+        gallery.querySelectorAll(".gallery-thumb").forEach(function (thumb) {
+          thumb.classList.remove("active");
+        });
+        button.classList.add("active");
+
+        var card = gallery.closest(".pcard"),
+          inquiry = card.querySelector(".row .btn"),
+          name = card.querySelector("h3").textContent,
+          product = P.flat().find(function (item) {
+            return item[0] === name;
+          });
+        if (product) {
+          var description = lang === "km" ? product[1] : product[2];
+          inquiry.href = telegramLink(
+            productInquiry(
+              product[0],
+              description,
+              product[5],
+              product[3],
+              [button.dataset.src]
+            )
+          );
+        }
+      });
+    });
+  });
+}
+
 function filt() {
   var q = document.getElementById("q").value.trim().toLowerCase(),
-    n = 0; // n = ចំនួនលទ្ធផលដែលរកឃើញ
-  document.querySelectorAll(".grid .item").forEach(function (e, i) {
-    var j = i + 1,
-      products = P[i] || [],
-      // ស្វែងរកទាំងឈ្មោះ Category និងព័ត៌មានផលិតផល
-      hay = [
-        T.km["n" + j],
-        T.km["d" + j],
-        T.en["n" + j],
-        T.en["d" + j],
-        products
-          .map(function (p) {
-            return [p[0], p[1], p[2], "$" + p[3], p[5].join(" ")].join(" ");
-          })
-          .join(" "),
-      ]
-        .join(" ")
-        .toLowerCase();
-    var ok = !q || hay.indexOf(q) > -1; // ត្រូវគ្នា ឬមិនទាន់វាយអ្វី
-    e.hidden = !ok; // លាក់ធាតុដែលមិនត្រូវគ្នា
-    if (ok) n++;
+    categories = document.querySelector(".grid"),
+    results = document.getElementById("search-results"),
+    categoryCards = categories.querySelectorAll(".item"),
+    categoryMatches = [],
+    matches = [];
+
+  if (q) {
+    P.forEach(function (_, i) {
+      var j = i + 1,
+        hay = [T.km["n" + j], T.km["d" + j], T.en["n" + j], T.en["d" + j]]
+          .join(" ")
+          .toLowerCase();
+      if (hay.indexOf(q) > -1) categoryMatches.push(i);
+    });
+
+    if (!categoryMatches.length) {
+      P.forEach(function (products, i) {
+        products.forEach(function (p) {
+          var hay = [p[0], p[1], p[2], "$" + p[3], p[5].join(" ")].join(" ").toLowerCase();
+          if (hay.indexOf(q) > -1) matches.push({ product: p, categoryIndex: i });
+        });
+      });
+    }
+  }
+
+  categoryCards.forEach(function (card, i) {
+    card.hidden = !!q && categoryMatches.length > 0 && categoryMatches.indexOf(i) < 0;
   });
-  // បើគ្មានលទ្ធផល បង្ហាញសារ "រកមិនឃើញ"
+  categories.hidden = !!q && !categoryMatches.length;
+  results.hidden = !q || categoryMatches.length > 0;
+
+  results.innerHTML = matches
+    .map(function (match) {
+      return productCard(match.product, match.categoryIndex);
+    })
+    .join("");
+  bindProductGalleries(results);
+
   var r = document.getElementById("nores");
   r.textContent = T[lang].nores;
-  r.hidden = n > 0;
+  r.hidden = !q || categoryMatches.length > 0 || matches.length > 0;
 }
 document.getElementById("q").addEventListener("input", filt);
 
@@ -342,94 +456,10 @@ function renderCat() {
   // P[i].map(...) = ដើរគ្រប់ផលិតផលក្នុង Category (j = 0,1,2)
   document.getElementById("catlist").innerHTML = P[i]
     .map(function (p, j) {
-      var pics = p[6],
-        imageIndex = Math.max(0, pics.indexOf(p[4]));
-      var selectedPhoto = pics[imageIndex];
-
-      return (
-        '<article class="pcard"><div class="pic"><span class="tier">' +
-        t["t" + j] + // ស្លាក Basic / Popular / Premium
-        '</span><div class="product-gallery"><img class="gallery-main" src="' +
-        selectedPhoto +
-        '" alt="' +
-        p[0] +
-        '" loading="lazy"><div class="gallery-thumbs">' +
-        pics
-          .map(function (src, k) {
-            return (
-              '<button type="button" class="gallery-thumb' +
-              (k === imageIndex ? " active" : "") +
-              '" data-src="' +
-              src +
-              '" aria-label="View image ' +
-              (k + 1) +
-              '"><img src="' +
-              src +
-              '" alt="" loading="lazy"></button>'
-            );
-          })
-          .join("") +
-        "</div></div>" +
-        // ផ្នែកព័ត៌មាន: ឈ្មោះ, ពិពណ៌នា, specs
-        '</div><div class="pbody"><h3>' +
-        p[0] +
-        "</h3><p>" +
-        (lang === "km" ? p[1] : p[2]) +
-        "</p><ul>" +
-        p[5]
-          .map(function (s) {
-            return "<li>" + s + "</li>";
-          })
-          .join("") +
-        // តម្លៃ + ការធានា (Category ទី 9 = សេវា ប្រើ warr2)
-        '</ul><div class="pfoot"><strong>$' +
-        p[3] +
-        "</strong><span>" +
-        (i === 8 ? t.warr2 : t.warr) +
-        // ប៊ូតុង Telegram និងទូរស័ព្ទ
-        '</span></div><div class="row"><a class="btn" href="' +
-        telegramLink(
-          productInquiry(p[0], lang === "km" ? p[1] : p[2], p[5], p[3], [selectedPhoto])
-        ) +
-        '" target="_blank" rel="noopener">' +
-        t.ask +
-        '</a><a class="btn alt" href="tel:' + PHONE_NUMBER + '">' +
-        t.call +
-        "</a></div></div></article>"
-      );
+      return productCard(p, i, j);
     })
     .join("");
-
-  document.querySelectorAll(".product-gallery").forEach(function (gallery) {
-    var main = gallery.querySelector(".gallery-main");
-    gallery.querySelectorAll(".gallery-thumb").forEach(function (button) {
-      button.addEventListener("click", function () {
-        main.src = button.dataset.src;
-        gallery.querySelectorAll(".gallery-thumb").forEach(function (thumb) {
-          thumb.classList.remove("active");
-        });
-        button.classList.add("active");
-
-        var card = gallery.closest(".pcard"),
-          inquiry = card.querySelector(".row .btn"),
-          name = card.querySelector("h3").textContent,
-          product = P[catIdx].find(function (item) {
-            return item[0] === name;
-          });
-        if (product) {
-          inquiry.href = telegramLink(
-            productInquiry(
-              product[0],
-              lang === "km" ? product[1] : product[2],
-              product[5],
-              product[3],
-              [button.dataset.src]
-            )
-          );
-        }
-      });
-    });
-  });
+  bindProductGalleries(document.getElementById("catlist"));
 }
 
 /* =====================================================

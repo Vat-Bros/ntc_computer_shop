@@ -248,6 +248,10 @@ h2 {
   grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
   gap: 16px;
 }
+.grid[hidden],
+.cgrid[hidden] {
+  display: none;
+}
 .item {
   background: var(--surface);
   border: 1px solid var(--line);
