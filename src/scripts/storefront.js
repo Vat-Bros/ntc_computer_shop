@@ -12,7 +12,7 @@ import { T, D, P } from "../data/storefront-data.js";
 var lang = "km",
   cur = "office";
 
-var TELEGRAM_URL = "https://t.me/ntc_computer";
+var TELEGRAM_URL = "https://t.me/vatbros";
 var PHONE_NUMBER = "+85512443134";
 
 function productPhotoUrl(photo) {

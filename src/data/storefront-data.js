@@ -218,6 +218,17 @@ export var P = [
       ["Wired USB", "1000 DPI", "Comfortable for both hands"],
       ["assets/havit-ms966wb-1.avif", "assets/havit-ms966wb-2.avif", "assets/havit-ms966wb-3.avif"],
     ],
+    [
+      "Logitech G304",
+      "ឥតខ្សែ LIGHTSPEED 2.4GHz, សេនស័រ HERO 12,000 DPI",
+      "LIGHTSPEED Wireless, HERO Sensor, 12,000 DPI",
+      42,
+      "assets/logitech-g304-1.jpg",
+      ["LIGHTSPEED 2.4GHz", "12,000 DPI", "6 Buttons"],
+      ["assets/logitech-g304-1.jpg", "assets/logitech-g304-2.jpg", "assets/logitech-g304-3.jpg"],
+    ],
+
+
   ],
   [
     [
