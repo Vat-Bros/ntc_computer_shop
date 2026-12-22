@@ -214,9 +214,9 @@ export var P = [
       "មានខ្សែ USB, Bluethooth, Wierless",
       "Wired USB, Bluethooth, Wierless",
       39,
-      "assets/havit-ms966wb-1.avif",
+      "assets/havit-ms966wb-1.jpg",
       ["Wired USB", "1000 DPI", "Comfortable for both hands"],
-      ["assets/havit-ms966wb-1.avif", "assets/havit-ms966wb-2.avif", "assets/havit-ms966wb-3.avif"],
+      ["assets/havit-ms966wb-1.jpg", "assets/havit-ms966wb-2.jpg", "assets/havit-ms966wb-3.jpg"],
     ],
     [
       "Logitech G304",
@@ -253,15 +253,49 @@ export var P = [
     ],
   ],
   [
+
+
+    [
+      "ADATA XPG Spectrix D50 16GB DDR4",
+      "RAM 16GB DDR4 3200MHz RGB, មាន heatsink ដែក សម្រាប់ Desktop",
+      "16GB DDR4 3200MHz RGB, Metal Heatsink, Desktop DIMM",
+      159,
+      "assets/xpg-spectrix-d50-1.jpg",
+      ["16GB DDR4", "3200MHz", "XPG RGB"],
+      ["assets/xpg-spectrix-d50-1.jpg"],
+    ],
+    [
+      "ADATA XPG Lancer Blade 16GB DDR5",
+      "RAM 16GB DDR5 6000MT/s RGB, ល្បឿនលឿន សម្រាប់ PC ជំនាន់ថ្មី",
+      "16GB DDR5 6000MT/s RGB, XMP / EXPO Ready",
+      275,
+      "assets/xpg-lancer-blade-ddr5-1.jpg",
+      ["16GB DDR5", "6000MT/s", "RGB"],
+      ["assets/xpg-lancer-blade-ddr5-1.jpg"],
+    ],
     [
       "Kingston 8GB DDR4",
-      "RAM សម្រាប់ PC",
-      "Desktop RAM",
-      20,
-      "assets/memory-1.jpg",
-      ["8GB", "DDR4 3200MHz", "Desktop DIMM"],
-      ["assets/memory-1.jpg"],
+      "RAM 8GB DDR4 3200MT/s, 1.2V, ប្រើសម្រាប់កុំព្យូទ័រ",
+      "8GB DDR4 3200MT/s, 1.2V, Desktop / Laptop",
+      71,
+      "assets/kingston-8gb-ddr4-1.jpg",
+      ["8GB DDR4", "3200MT/s", "1.2V"],
+      [
+        "assets/kingston-8gb-ddr4-1.jpg",
+        "assets/kingston-8gb-ddr4-2.jpg",
+        "assets/kingston-8gb-ddr4-3.jpg",
+      ],
     ],
+    [
+      "ADATA XPG Spectrix D35G 16GB DDR4",
+      "RAM 16GB DDR4 3200MHz RGB, ទម្រង់ទាប សម្រាប់កុំព្យូទ័រហ្គេម",
+      "16GB DDR4 3200MHz RGB, Low-Profile, XMP 2.0",
+      119,
+      "assets/xpg-spectrix-d35g-1.jpg",
+      ["16GB DDR4", "3200MHz", "Low-Profile RGB"],
+      ["assets/xpg-spectrix-d35g-1.jpg"],
+    ],
+
   ],
   [
     [
