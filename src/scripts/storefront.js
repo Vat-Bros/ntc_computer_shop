@@ -3,7 +3,7 @@
    - HTML ណាដែលមាន data-i="h1" នឹងយកអត្ថបទពី T[lang].h1
    - n1..n9 = ឈ្មោះ Category, d1..d9 = ពិពណ៌នា Category
    ===================================================== */
-import { T, D, P } from "../data/storefront-data.js";
+import { T, D, CATALOG } from "../data/storefront-data.js";
 
 /* =====================================================
    ផ្នែកទី ៣: ភាសា និងបង្ហាញ PC Build
@@ -24,11 +24,13 @@ function telegramLink(message) {
 }
 
 function productCodes(product) {
-  return Array.isArray(product[7]) ? product[7] : [product[7]];
+  return product.variants ? product.variants.map(function (variant) {
+    return variant.sku;
+  }) : [product.sku];
 }
 
 function productCode(product, photo) {
-  var photos = product[6] || [product[4]],
+  var photos = product.gallery || [product.image],
     photoIndex = photos.indexOf(photo);
   var codes = productCodes(product);
   return codes[photoIndex >= 0 ? photoIndex : 0] || codes[0] || "";
@@ -39,14 +41,16 @@ function productCodeBadge(code) {
 }
 
 function productPrices(product) {
-  return Array.isArray(product[9]) ? product[9] : [product[3]];
+  return product.variants ? product.variants.map(function (variant) {
+    return variant.price;
+  }) : [product.price];
 }
 
 function productPrice(product, photo) {
-  var photos = product[6] || [product[4]],
+  var photos = product.gallery || [product.image],
     photoIndex = photos.indexOf(photo);
   var prices = productPrices(product);
-  return prices[photoIndex >= 0 ? photoIndex : 0] || prices[0] || product[3];
+  return prices[photoIndex >= 0 ? photoIndex : 0] || prices[0] || product.price;
 }
 
 function productInquiry(model, details, specs, price, photos, code) {
@@ -182,11 +186,11 @@ function escapeHtml(value) {
 
 function productCard(p, categoryIndex, tierIndex) {
   var t = T[lang],
-    pics = p[6] || [p[4]],
-    selectedPhoto = pics.includes(p[4]) ? p[4] : pics[0],
+    pics = p.gallery || [p.image],
+    selectedPhoto = pics.includes(p.image) ? p.image : pics[0],
     selectedCode = productCode(p, selectedPhoto),
     selectedPrice = productPrice(p, selectedPhoto),
-    description = lang === "km" ? p[1] : p[2],
+    description = lang === "km" ? p.descKh : p.descEn,
     tier = typeof tierIndex === "number" ? '<span class="tier">' + escapeHtml(t["t" + tierIndex]) + "</span>" : "";
 
   return (
@@ -195,7 +199,7 @@ function productCard(p, categoryIndex, tierIndex) {
     '<div class="product-gallery"><img class="gallery-main" src="' +
     escapeHtml(selectedPhoto) +
     '" alt="' +
-    escapeHtml(p[0]) +
+    escapeHtml(p.name) +
     '" loading="lazy"><div class="gallery-thumbs">' +
     pics
       .map(function (src, imageIndex) {
@@ -213,14 +217,14 @@ function productCard(p, categoryIndex, tierIndex) {
       })
       .join("") +
     "</div></div></div><div class=\"pbody\"><h3 data-name=\"" +
-    escapeHtml(p[0]) +
+    escapeHtml(p.name) +
     '">' +
-    escapeHtml(p[0]) +
+    escapeHtml(p.name) +
     productCodeBadge(selectedCode) +
     "</h3><p>" +
     escapeHtml(description) +
     "</p><ul>" +
-    p[5]
+    p.specs
       .map(function (spec) {
         return "<li>" + escapeHtml(spec) + "</li>";
       })
@@ -230,7 +234,7 @@ function productCard(p, categoryIndex, tierIndex) {
     "</strong><span>" +
     escapeHtml(categoryIndex === 8 ? t.warr2 : t.warr) +
     '</span></div><div class="row"><a class="btn" href="' +
-    telegramLink(productInquiry(p[0], description, p[5], selectedPrice, [selectedPhoto], selectedCode)) +
+    telegramLink(productInquiry(p.name, description, p.specs, selectedPrice, [selectedPhoto], selectedCode)) +
     '" target="_blank" rel="noopener">' +
     escapeHtml(t.ask) +
     '</a><a class="btn alt" href="tel:' +
@@ -255,11 +259,13 @@ function bindProductGalleries(root) {
         var card = gallery.closest(".pcard"),
           inquiry = card.querySelector(".row .btn"),
           name = card.querySelector("h3").dataset.name,
-          product = P.flat().find(function (item) {
-            return item[0] === name;
+          product = CATALOG.flatMap(function (category) {
+            return category.items;
+          }).find(function (item) {
+            return item.name === name;
           });
         if (product) {
-          var description = lang === "km" ? product[1] : product[2];
+          var description = lang === "km" ? product.descKh : product.descEn;
           var code = productCode(product, button.dataset.src);
           var price = productPrice(product, button.dataset.src);
           var codeLabel = card.querySelector(".product-code");
@@ -268,9 +274,9 @@ function bindProductGalleries(root) {
           if (priceLabel) priceLabel.textContent = "$" + price;
           inquiry.href = telegramLink(
             productInquiry(
-              product[0],
+              product.name,
               description,
-              product[5],
+              product.specs,
               price,
               [button.dataset.src],
               code
@@ -291,7 +297,7 @@ function filt() {
     matches = [];
 
   if (q) {
-    P.forEach(function (_, i) {
+    CATALOG.forEach(function (_, i) {
       var j = i + 1,
         hay = [T.km["n" + j], T.km["d" + j], T.en["n" + j], T.en["d" + j]]
           .join(" ")
@@ -300,9 +306,9 @@ function filt() {
     });
 
     if (!categoryMatches.length) {
-      P.forEach(function (products, i) {
-        products.forEach(function (p) {
-          var hay = [p[0], p[1], p[2], "$" + p[3], productPrices(p).map(function (price) { return "$" + price; }).join(" "), p[5].join(" "), productCodes(p).join(" ")].join(" ").toLowerCase();
+      CATALOG.forEach(function (category, i) {
+        category.items.forEach(function (p) {
+          var hay = [p.name, p.descKh, p.descEn, "$" + p.price, productPrices(p).map(function (price) { return "$" + price; }).join(" "), p.specs.join(" "), productCodes(p).join(" ")].join(" ").toLowerCase();
           if (hay.indexOf(q) > -1) matches.push({ product: p, categoryIndex: i });
         });
       });
@@ -339,7 +345,7 @@ var openIdx = -1,
 // គូរខ្លឹមសារក្នុង popup
 function render() {
   var t = T[lang],
-    c = P[openIdx], // ផលិតផលក្នុង Category នេះ
+    c = CATALOG[openIdx].items, // ផលិតផលក្នុង Category នេះ
     it = document.querySelectorAll(".grid .item")[openIdx];
   box.innerHTML =
     '<button class="x" id="cx" type="button" aria-label="' +
@@ -354,11 +360,11 @@ function render() {
       .map(function (p) {
         return (
           '<div class="prow"><div><b>' +
-          p[0] +
+          p.name +
           "</b>" +
           productCodeBadge(productCodes(p).join(", ")) +
           "<span>" +
-          escapeHtml(lang === "km" ? p[1] : p[2]) +
+          escapeHtml(lang === "km" ? p.descKh : p.descEn) +
           "</span></div><strong>$" +
           escapeHtml(productPrices(p).join(" / $")) +
           "</strong></div>"
@@ -369,7 +375,7 @@ function render() {
     telegramLink(
       c
         .map(function (p) {
-          return productInquiry(p[0], lang === "km" ? p[1] : p[2], p[5], productPrices(p).join(" / "), p[6], productCodes(p).join(", "));
+          return productInquiry(p.name, lang === "km" ? p.descKh : p.descEn, p.specs, productPrices(p).join(" / "), p.gallery, productCodes(p).join(", "));
         })
         .join("\n\n")
     ) +
@@ -426,8 +432,8 @@ document.querySelectorAll(".grid .item").forEach(function (e, i) {
    ===================================================== */
 function renderAll() {
   var t = T[lang];
-  document.getElementById("alllist").innerHTML = P.map(function (c, i) {
-    var image = c[0][6][0],
+  document.getElementById("alllist").innerHTML = CATALOG.map(function (category, i) {
+    var image = category.items[0].image,
       productsId = "all-products-" + i;
     return (
       '<div class="allc"><div class="allc-head"><button class="allc-toggle" type="button" aria-expanded="false" aria-controls="' +
@@ -448,23 +454,23 @@ function renderAll() {
       productsId +
       '" hidden>' +
       // បញ្ជីផលិតផលក្នុង Category
-      c
+      category.items
         .map(function (p) {
           return (
             '<details class="all-product" name="all-products-' +
             i +
             '"><summary class="prow"><div><b>' +
-            p[0] +
+            p.name +
             "</b>" +
             productCodeBadge(productCodes(p).join(", ")) +
             "<span>" +
-            escapeHtml(lang === "km" ? p[1] : p[2]) +
+            escapeHtml(lang === "km" ? p.descKh : p.descEn) +
             '</span></div><div class="all-product-price"><strong>$' +
             escapeHtml(productPrices(p).join(" / $")) +
             '</strong><span class="all-product-chevron" aria-hidden="true">⌄</span></div></summary><div class="all-product-photo"><img src="' +
-            p[4] +
+            p.image +
             '" alt="' +
-            p[0] +
+            p.name +
             '" loading="lazy"></div></details>'
           );
         })
@@ -496,8 +502,8 @@ function renderCat() {
   // ដាក់ចំណងជើង Category
   document.getElementById("cath").textContent = t["n" + (i + 1)];
 
-  // P[i].map(...) = ដើរគ្រប់ផលិតផលក្នុង Category (j = 0,1,2)
-  document.getElementById("catlist").innerHTML = P[i]
+  // ដើរគ្រប់ផលិតផលក្នុង Category
+  document.getElementById("catlist").innerHTML = CATALOG[i].items
     .map(function (p, j) {
       return productCard(p, i, j);
     })

@@ -185,185 +185,222 @@ export var D = {
 };
 
 /**
- * @typedef {[name: string, descriptionKm: string, descriptionEn: string, price: number, image: string, specs: string[], gallery: string[], code: string|string[], addedDate: string, prices?: number[]]} Product
+ * @typedef {{sku: string, name: string, descKh: string, descEn: string, price: number, image: string, specs: string[], gallery: string[], updatedAt: string, variants?: {sku: string, price: number}[]}} Product
  */
 
-/* P = បញ្ជីផលិតផលទាំងអស់
-   P[index] = ប្រភេទផលិតផលមួយ
-   P[index][0] = តម្លៃមូលដ្ឋាន
-   P[index][1] = តម្លៃពេញនិយម
-   P[index][2] = តម្លៃកម្រិតខ្ពស់
-   product = [ឈ្មោះ, ពិពណ៌នាខ្មែរ, ពិពណ៌នា English, តម្លៃដុល្លារ, រូបភាព, specs, gallery]
-*/
-/** @type {Product[][]} */
-export var P = [
-  [
-    [
-      "Aula Box63",
-      "ក្តារចុចទំហំតូច មានកន្លែងទ្រាកដៃ",
-      "Compact keyboard with wrist rest",
-      8,
-      "assets/aula-box63-1.jpg",
-      ["Compact layout", "Dedicated function keys", "Wrist rest included"],
-      ["assets/aula-box63-1.jpg", "assets/aula-box63-2.jpg", "assets/aula-box63-3.jpg"],
-      "KB-001",
-      "2026-12-23",
+/** @type {{category: string, items: Product[]}[]} */
+export var CATALOG = [
+  {
+    category: "Keyboards",
+    items: [
+      {
+        sku: "KB-001",
+        name: "Aula Box63",
+        descKh: "ក្តារចុចទំហំតូច មានកន្លែងទ្រាកដៃ",
+        descEn: "Compact keyboard with wrist rest",
+        price: 8,
+        image: "assets/aula-box63-1.jpg",
+        specs: ["Compact layout", "Dedicated function keys", "Wrist rest included"],
+        gallery: [
+          "assets/aula-box63-1.jpg",
+          "assets/aula-box63-2.jpg",
+          "assets/aula-box63-3.jpg",
+        ],
+        updatedAt: "2026-12-23",
+      },
     ],
-  ],
-  [
-    [
-      "Harvit MS966WB",
-      "មានខ្សែ USB, Bluethooth, Wierless",
-      "Wired USB, Bluethooth, Wierless",
-      39,
-      "assets/havit-ms966wb-1.jpg",
-      ["Wired USB", "1000 DPI", "Comfortable for both hands"],
-      ["assets/havit-ms966wb-1.jpg", "assets/havit-ms966wb-2.jpg", "assets/havit-ms966wb-3.jpg"],
-      "05174",
-      "2026-12-23",
+  },
+  {
+    category: "Mice",
+    items: [
+      {
+        sku: "05174",
+        name: "Havit MS966WB",
+        descKh: "មានខ្សែ USB, Bluetooth, Wireless",
+        descEn: "Wired USB, Bluetooth, Wireless",
+        price: 39,
+        image: "assets/havit-ms966wb-1.jpg",
+        specs: ["Wired USB", "1000 DPI", "Comfortable for both hands"],
+        gallery: [
+          "assets/havit-ms966wb-1.jpg",
+          "assets/havit-ms966wb-2.jpg",
+          "assets/havit-ms966wb-3.jpg",
+        ],
+        updatedAt: "2026-12-23",
+      },
+      {
+        sku: "005451",
+        name: "Logitech G304",
+        descKh: "ឥតខ្សែ LIGHTSPEED 2.4GHz, សេនស័រ HERO 12,000 DPI",
+        descEn: "LIGHTSPEED Wireless, HERO Sensor, 12,000 DPI",
+        price: 42,
+        variants: [
+          { sku: "005451", price: 41 },
+          { sku: "005452", price: 42 },
+          { sku: "005453", price: 43 },
+        ],
+        image: "assets/logitech-g304-1.jpg",
+        specs: ["LIGHTSPEED 2.4GHz", "12,000 DPI", "6 Buttons"],
+        gallery: [
+          "assets/logitech-g304-1.jpg",
+          "assets/logitech-g304-2.jpg",
+          "assets/logitech-g304-3.jpg",
+        ],
+        updatedAt: "2026-12-23",
+      },
     ],
-    [
-      "Logitech G304",
-      "ឥតខ្សែ LIGHTSPEED 2.4GHz, សេនស័រ HERO 12,000 DPI",
-      "LIGHTSPEED Wireless, HERO Sensor, 12,000 DPI",
-      42,
-      "assets/logitech-g304-1.jpg",
-      ["LIGHTSPEED 2.4GHz", "12,000 DPI", "6 Buttons"],
-      ["assets/logitech-g304-1.jpg", "assets/logitech-g304-2.jpg", "assets/logitech-g304-3.jpg"],
-      ["005451", "005452", "005453"],
-      "2026-12-23",
-      [41, 42, 43],
+  },
+  {
+    category: "Monitors",
+    items: [
+      {
+        sku: "MN-001",
+        name: '22" 75Hz FHD',
+        descKh: "អេក្រង់ការិយាល័យ",
+        descEn: "Office display",
+        price: 90,
+        image: "assets/monitor-1.jpg",
+        specs: ["22 inch", "1920x1080", "75Hz, HDMI + VGA"],
+        gallery: ["assets/monitor-1.jpg"],
+        updatedAt: "2026-12-23",
+      },
     ],
-  ],
-  [
-    [
-      '22" 75Hz FHD',
-      "អេក្រង់ការិយាល័យ",
-      "Office display",
-      90,
-      "assets/monitor-1.jpg",
-      ["22 inch", "1920x1080", "75Hz, HDMI + VGA"],
-      ["assets/monitor-1.jpg"],
-      "MN-001",
-      "2026-12-23",
+  },
+  {
+    category: "Headsets",
+    items: [
+      {
+        sku: "HS-001",
+        name: "Aula G7 Pro",
+        descKh: "មាន Mic, USB",
+        descEn: "With mic, USB",
+        price: 33,
+        image: "assets/aula-g7-pro-1.jpg",
+        specs: ["USB plug", "Adjustable mic", "Padded ear cups"],
+        gallery: [
+          "assets/aula-g7-pro-1.jpg",
+          "assets/aula-g7-pro-2.jpg",
+          "assets/aula-g7-pro-3.jpg",
+        ],
+        updatedAt: "2026-12-23",
+      },
     ],
-  ],
-  [
-    [
-      "Aula G7 Pro",
-      "មាន Mic, USB",
-      "With mic, USB",
-      33,
-      "assets/aula-g7-pro-1.jpg",
-      ["USB plug", "Adjustable mic", "Padded ear cups"],
-      ["assets/aula-g7-pro-1.jpg", "assets/aula-g7-pro-2.jpg", "assets/aula-g7-pro-3.jpg"],
-      "HS-001",
-      "2026-12-23",
+  },
+  {
+    category: "RAM",
+    items: [
+      {
+        sku: "RAM-001",
+        name: "ADATA XPG Spectrix D50 16GB DDR4",
+        descKh: "RAM 16GB DDR4 3200MHz RGB, មាន heatsink ដែក សម្រាប់ Desktop",
+        descEn: "16GB DDR4 3200MHz RGB, Metal Heatsink, Desktop DIMM",
+        price: 159,
+        image: "assets/xpg-spectrix-d50-1.jpg",
+        specs: ["16GB DDR4", "3200MHz", "XPG RGB"],
+        gallery: ["assets/xpg-spectrix-d50-1.jpg"],
+        updatedAt: "2026-12-23",
+      },
+      {
+        sku: "RAM-002",
+        name: "ADATA XPG Lancer Blade 16GB DDR5",
+        descKh: "RAM 16GB DDR5 6000MT/s RGB, ល្បឿនលឿន សម្រាប់ PC ជំនាន់ថ្មី",
+        descEn: "16GB DDR5 6000MT/s RGB, XMP / EXPO Ready",
+        price: 275,
+        image: "assets/xpg-lancer-blade-ddr5-1.jpg",
+        specs: ["16GB DDR5", "6000MT/s", "RGB"],
+        gallery: ["assets/xpg-lancer-blade-ddr5-1.jpg"],
+        updatedAt: "2026-12-23",
+      },
+      {
+        sku: "RAM-003",
+        name: "Kingston 8GB DDR4",
+        descKh: "RAM 8GB DDR4 3200MT/s, 1.2V, ប្រើសម្រាប់កុំព្យូទ័រ",
+        descEn: "8GB DDR4 3200MT/s, 1.2V, Desktop / Laptop",
+        price: 71,
+        image: "assets/kingston-8gb-ddr4-1.jpg",
+        specs: ["8GB DDR4", "3200MT/s", "1.2V"],
+        gallery: [
+          "assets/kingston-8gb-ddr4-1.jpg",
+          "assets/kingston-8gb-ddr4-2.jpg",
+          "assets/kingston-8gb-ddr4-3.jpg",
+        ],
+        updatedAt: "2026-12-23",
+      },
+      {
+        sku: "RAM-004",
+        name: "ADATA XPG Spectrix D35G 16GB DDR4",
+        descKh: "RAM 16GB DDR4 3200MHz RGB, ទម្រង់ទាប សម្រាប់កុំព្យូទ័រហ្គេម",
+        descEn: "16GB DDR4 3200MHz RGB, Low-Profile, XMP 2.0",
+        price: 119,
+        image: "assets/xpg-spectrix-d35g-1.jpg",
+        specs: ["16GB DDR4", "3200MHz", "Low-Profile RGB"],
+        gallery: ["assets/xpg-spectrix-d35g-1.jpg"],
+        updatedAt: "2026-12-23",
+      },
     ],
-  ],
-  [
-
-
-    [
-      "ADATA XPG Spectrix D50 16GB DDR4",
-      "RAM 16GB DDR4 3200MHz RGB, មាន heatsink ដែក សម្រាប់ Desktop",
-      "16GB DDR4 3200MHz RGB, Metal Heatsink, Desktop DIMM",
-      159,
-      "assets/xpg-spectrix-d50-1.jpg",
-      ["16GB DDR4", "3200MHz", "XPG RGB"],
-      ["assets/xpg-spectrix-d50-1.jpg"],
-      "RAM-001",
-      "2026-12-23",
+  },
+  {
+    category: "Storage",
+    items: [
+      {
+        sku: "SSD-001",
+        name: "Kingston NV2 512GB",
+        descKh: "NVMe SSD លឿន",
+        descEn: "Fast NVMe SSD",
+        price: 38,
+        image: "assets/memory-2.jpg",
+        specs: ["512GB", "PCIe NVMe M.2", "Fast boot and loading"],
+        gallery: ["assets/memory-2.jpg"],
+        updatedAt: "2026-12-23",
+      },
     ],
-    [
-      "ADATA XPG Lancer Blade 16GB DDR5",
-      "RAM 16GB DDR5 6000MT/s RGB, ល្បឿនលឿន សម្រាប់ PC ជំនាន់ថ្មី",
-      "16GB DDR5 6000MT/s RGB, XMP / EXPO Ready",
-      275,
-      "assets/xpg-lancer-blade-ddr5-1.jpg",
-      ["16GB DDR5", "6000MT/s", "RGB"],
-      ["assets/xpg-lancer-blade-ddr5-1.jpg"],
-      "RAM-002",
-      "2026-12-23",
+  },
+  {
+    category: "CPU",
+    items: [
+      {
+        sku: "CPU-001",
+        name: "Intel Core i5",
+        descKh: "CPU សម្រាប់ PC",
+        descEn: "Desktop processor",
+        price: 130,
+        image: "assets/pc-gaming.jpg",
+        specs: ["12th generation", "Desktop processor", "Integrated graphics available"],
+        gallery: ["assets/pc-gaming.jpg"],
+        updatedAt: "2026-12-23",
+      },
     ],
-    [
-      "Kingston 8GB DDR4",
-      "RAM 8GB DDR4 3200MT/s, 1.2V, ប្រើសម្រាប់កុំព្យូទ័រ",
-      "8GB DDR4 3200MT/s, 1.2V, Desktop / Laptop",
-      71,
-      "assets/kingston-8gb-ddr4-1.jpg",
-      ["8GB DDR4", "3200MT/s", "1.2V"],
-      [
-        "assets/kingston-8gb-ddr4-1.jpg",
-        "assets/kingston-8gb-ddr4-2.jpg",
-        "assets/kingston-8gb-ddr4-3.jpg",
-      ],
-      "RAM-003",
-      "2026-12-23",
+  },
+  {
+    category: "GPU",
+    items: [
+      {
+        sku: "GPU-001",
+        name: "RTX 4060",
+        descKh: "GPU សម្រាប់ Gaming",
+        descEn: "Gaming graphics card",
+        price: 300,
+        image: "assets/pc-gaming.jpg",
+        specs: ["8GB graphics memory", "Gaming graphics", "Editing workstation ready"],
+        gallery: ["assets/pc-gaming.jpg"],
+        updatedAt: "2026-12-23",
+      },
     ],
-    [
-      "ADATA XPG Spectrix D35G 16GB DDR4",
-      "RAM 16GB DDR4 3200MHz RGB, ទម្រង់ទាប សម្រាប់កុំព្យូទ័រហ្គេម",
-      "16GB DDR4 3200MHz RGB, Low-Profile, XMP 2.0",
-      119,
-      "assets/xpg-spectrix-d35g-1.jpg",
-      ["16GB DDR4", "3200MHz", "Low-Profile RGB"],
-      ["assets/xpg-spectrix-d35g-1.jpg"],
-      "RAM-004",
-      "2026-12-23",
+  },
+  {
+    category: "Services",
+    items: [
+      {
+        sku: "SV-001",
+        name: "Cleaning",
+        descKh: "សម្អាតធូលី PC",
+        descEn: "PC dust cleaning",
+        price: 5,
+        image: "assets/repair-1.jpg",
+        specs: ["Dust and fan cleaning", "Fresh thermal paste", "About 1 hour"],
+        gallery: ["assets/repair-1.jpg"],
+        updatedAt: "2026-12-23",
+      },
     ],
-
-  ],
-  [
-    [
-      "Kingston NV2 512GB",
-      "NVMe SSD លឿន",
-      "Fast NVMe SSD",
-      38,
-      "assets/memory-2.jpg",
-      ["512GB", "PCIe NVMe M.2", "Fast boot and loading"],
-      ["assets/memory-2.jpg"],
-      "SSD-001",
-      "2026-12-23",
-    ],
-  ],
-  [
-    [
-      "Intel Core i5",
-      "CPU សម្រាប់ PC",
-      "Desktop processor",
-      130,
-      "assets/pc-gaming.jpg",
-      ["12th generation", "Desktop processor", "Integrated graphics available"],
-      ["assets/pc-gaming.jpg"],
-      "CPU-001",
-      "2026-12-23",
-    ],
-  ],
-  [
-    [
-      "RTX 4060",
-      "GPU សម្រាប់ Gaming",
-      "Gaming graphics card",
-      300,
-      "assets/pc-gaming.jpg",
-      ["8GB graphics memory", "Gaming graphics", "Editing workstation ready"],
-      ["assets/pc-gaming.jpg"],
-      "GPU-001",
-      "2026-12-23",
-    ],
-  ],
-  [
-    [
-      "Cleaning",
-      "សម្អាតធូលី PC",
-      "PC dust cleaning",
-      5,
-      "assets/repair-1.jpg",
-      ["Dust and fan cleaning", "Fresh thermal paste", "About 1 hour"],
-      ["assets/repair-1.jpg"],
-      "SV-001",
-      "2026-12-23",
-    ],
-  ],
+  },
 ];
