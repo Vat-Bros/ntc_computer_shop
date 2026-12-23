@@ -34,6 +34,10 @@ function productCode(product, photo) {
   return codes[photoIndex >= 0 ? photoIndex : 0] || codes[0] || "";
 }
 
+function productCodeBadge(code) {
+  return '<span class="product-code">' + escapeHtml(code) + "</span>";
+}
+
 function productPrices(product) {
   return Array.isArray(product[9]) ? product[9] : [product[3]];
 }
@@ -192,9 +196,6 @@ function productCard(p, categoryIndex, tierIndex) {
     escapeHtml(selectedPhoto) +
     '" alt="' +
     escapeHtml(p[0]) +
-    '<span class="product-code">' +
-    escapeHtml(selectedCode) +
-    "</span>" +
     '" loading="lazy"><div class="gallery-thumbs">' +
     pics
       .map(function (src, imageIndex) {
@@ -215,9 +216,8 @@ function productCard(p, categoryIndex, tierIndex) {
     escapeHtml(p[0]) +
     '">' +
     escapeHtml(p[0]) +
-    '<span class="product-code">' +
-    escapeHtml(selectedCode) +
-    "</span></h3><p>" +
+    productCodeBadge(selectedCode) +
+    "</h3><p>" +
     escapeHtml(description) +
     "</p><ul>" +
     p[5]
@@ -355,9 +355,9 @@ function render() {
         return (
           '<div class="prow"><div><b>' +
           p[0] +
-          '</b><span class="product-code">' +
-          escapeHtml(productCodes(p).join(", ")) +
-          "</span><span>" +
+          "</b>" +
+          productCodeBadge(productCodes(p).join(", ")) +
+          "<span>" +
           escapeHtml(lang === "km" ? p[1] : p[2]) +
           "</span></div><strong>$" +
           escapeHtml(productPrices(p).join(" / $")) +
@@ -455,9 +455,9 @@ function renderAll() {
             i +
             '"><summary class="prow"><div><b>' +
             p[0] +
-            '</b><span class="product-code">' +
-            escapeHtml(productCodes(p).join(", ")) +
-            "</span><span>" +
+            "</b>" +
+            productCodeBadge(productCodes(p).join(", ")) +
+            "<span>" +
             escapeHtml(lang === "km" ? p[1] : p[2]) +
             '</span></div><div class="all-product-price"><strong>$' +
             escapeHtml(productPrices(p).join(" / $")) +

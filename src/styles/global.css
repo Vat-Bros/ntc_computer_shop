@@ -8,6 +8,8 @@
   --accent: #ff9f1c;
   --accent-ink: #14213d;
   --blue: #14213d;
+  --product-code: #c62f52;
+  --product-code-bg: #fceef2;
   color-scheme: light;
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);
@@ -24,6 +26,10 @@
     --line: #2c3854;
     --tint: #243050;
     --blue: #ff9f1c;
+    --product-code: #ff5578;
+    --product-code-bg: #351923;
+    --product-code: #ff5578;
+    --product-code-bg: #351923;
     color-scheme: dark;
   }
 }
@@ -430,7 +436,7 @@ footer {
   line-height: 1.5;
 }
 .prow .product-code {
-  display: inline;
+  display: inline-block;
   margin: 2px 0 0;
   color: var(--blue);
   font-size: 12px;
@@ -535,11 +541,17 @@ footer {
 .product-code {
   display: inline-block;
   margin-left: 8px;
-  color: var(--muted);
+  padding: 3px 8px;
+  border: 1px solid var(--product-code);
+  border-radius: 999px;
+  background: var(--product-code-bg);
+  color: var(--product-code);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.04em;
+  line-height: 1.2;
   vertical-align: middle;
+  white-space: nowrap;
 }
 .pbody p {
   margin: 0;
