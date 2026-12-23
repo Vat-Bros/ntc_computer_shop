@@ -13,7 +13,7 @@ var lang = "km",
   cur = "office";
 
 var TELEGRAM_URL = "https://t.me/vatbros";
-var PHONE_NUMBER = "+85512443134";
+var PHONE_NUMBER = "+855979728684";
 
 function productPhotoUrl(photo) {
   return new URL(photo, document.baseURI).href;
@@ -23,9 +23,32 @@ function telegramLink(message) {
   return TELEGRAM_URL + "?text=" + encodeURIComponent(message);
 }
 
-function productInquiry(model, details, specs, price, photos) {
+function productCodes(product) {
+  return Array.isArray(product[7]) ? product[7] : [product[7]];
+}
+
+function productCode(product, photo) {
+  var photos = product[6] || [product[4]],
+    photoIndex = photos.indexOf(photo);
+  var codes = productCodes(product);
+  return codes[photoIndex >= 0 ? photoIndex : 0] || codes[0] || "";
+}
+
+function productPrices(product) {
+  return Array.isArray(product[9]) ? product[9] : [product[3]];
+}
+
+function productPrice(product, photo) {
+  var photos = product[6] || [product[4]],
+    photoIndex = photos.indexOf(photo);
+  var prices = productPrices(product);
+  return prices[photoIndex >= 0 ? photoIndex : 0] || prices[0] || product[3];
+}
+
+function productInquiry(model, details, specs, price, photos, code) {
   return [
     "Model: " + model,
+    "Code: " + code,
     "Details: " + details,
     "Specifications: " + specs.join(", "),
     "Price: $" + price,
@@ -157,6 +180,8 @@ function productCard(p, categoryIndex, tierIndex) {
   var t = T[lang],
     pics = p[6] || [p[4]],
     selectedPhoto = pics.includes(p[4]) ? p[4] : pics[0],
+    selectedCode = productCode(p, selectedPhoto),
+    selectedPrice = productPrice(p, selectedPhoto),
     description = lang === "km" ? p[1] : p[2],
     tier = typeof tierIndex === "number" ? '<span class="tier">' + escapeHtml(t["t" + tierIndex]) + "</span>" : "";
 
@@ -167,6 +192,9 @@ function productCard(p, categoryIndex, tierIndex) {
     escapeHtml(selectedPhoto) +
     '" alt="' +
     escapeHtml(p[0]) +
+    '<span class="product-code">' +
+    escapeHtml(selectedCode) +
+    "</span>" +
     '" loading="lazy"><div class="gallery-thumbs">' +
     pics
       .map(function (src, imageIndex) {
@@ -183,9 +211,13 @@ function productCard(p, categoryIndex, tierIndex) {
         );
       })
       .join("") +
-    "</div></div></div><div class=\"pbody\"><h3>" +
+    "</div></div></div><div class=\"pbody\"><h3 data-name=\"" +
     escapeHtml(p[0]) +
-    "</h3><p>" +
+    '">' +
+    escapeHtml(p[0]) +
+    '<span class="product-code">' +
+    escapeHtml(selectedCode) +
+    "</span></h3><p>" +
     escapeHtml(description) +
     "</p><ul>" +
     p[5]
@@ -194,11 +226,11 @@ function productCard(p, categoryIndex, tierIndex) {
       })
       .join("") +
     '</ul><div class="pfoot"><strong>$' +
-    escapeHtml(p[3]) +
+      escapeHtml(selectedPrice) +
     "</strong><span>" +
     escapeHtml(categoryIndex === 8 ? t.warr2 : t.warr) +
     '</span></div><div class="row"><a class="btn" href="' +
-    telegramLink(productInquiry(p[0], description, p[5], p[3], [selectedPhoto])) +
+    telegramLink(productInquiry(p[0], description, p[5], selectedPrice, [selectedPhoto], selectedCode)) +
     '" target="_blank" rel="noopener">' +
     escapeHtml(t.ask) +
     '</a><a class="btn alt" href="tel:' +
@@ -222,19 +254,26 @@ function bindProductGalleries(root) {
 
         var card = gallery.closest(".pcard"),
           inquiry = card.querySelector(".row .btn"),
-          name = card.querySelector("h3").textContent,
+          name = card.querySelector("h3").dataset.name,
           product = P.flat().find(function (item) {
             return item[0] === name;
           });
         if (product) {
           var description = lang === "km" ? product[1] : product[2];
+          var code = productCode(product, button.dataset.src);
+          var price = productPrice(product, button.dataset.src);
+          var codeLabel = card.querySelector(".product-code");
+          var priceLabel = card.querySelector(".pfoot strong");
+          if (codeLabel) codeLabel.textContent = code;
+          if (priceLabel) priceLabel.textContent = "$" + price;
           inquiry.href = telegramLink(
             productInquiry(
               product[0],
               description,
               product[5],
-              product[3],
-              [button.dataset.src]
+              price,
+              [button.dataset.src],
+              code
             )
           );
         }
@@ -263,7 +302,7 @@ function filt() {
     if (!categoryMatches.length) {
       P.forEach(function (products, i) {
         products.forEach(function (p) {
-          var hay = [p[0], p[1], p[2], "$" + p[3], p[5].join(" ")].join(" ").toLowerCase();
+          var hay = [p[0], p[1], p[2], "$" + p[3], productPrices(p).map(function (price) { return "$" + price; }).join(" "), p[5].join(" "), productCodes(p).join(" ")].join(" ").toLowerCase();
           if (hay.indexOf(q) > -1) matches.push({ product: p, categoryIndex: i });
         });
       });
@@ -316,10 +355,12 @@ function render() {
         return (
           '<div class="prow"><div><b>' +
           p[0] +
-          "</b><span>" +
-          (lang === "km" ? p[1] : p[2]) +
+          '</b><span class="product-code">' +
+          escapeHtml(productCodes(p).join(", ")) +
+          "</span><span>" +
+          escapeHtml(lang === "km" ? p[1] : p[2]) +
           "</span></div><strong>$" +
-          p[3] +
+          escapeHtml(productPrices(p).join(" / $")) +
           "</strong></div>"
         );
       })
@@ -328,7 +369,7 @@ function render() {
     telegramLink(
       c
         .map(function (p) {
-          return productInquiry(p[0], lang === "km" ? p[1] : p[2], p[5], p[3], p[6]);
+          return productInquiry(p[0], lang === "km" ? p[1] : p[2], p[5], productPrices(p).join(" / "), p[6], productCodes(p).join(", "));
         })
         .join("\n\n")
     ) +
@@ -414,10 +455,12 @@ function renderAll() {
             i +
             '"><summary class="prow"><div><b>' +
             p[0] +
-            "</b><span>" +
-            (lang === "km" ? p[1] : p[2]) +
+            '</b><span class="product-code">' +
+            escapeHtml(productCodes(p).join(", ")) +
+            "</span><span>" +
+            escapeHtml(lang === "km" ? p[1] : p[2]) +
             '</span></div><div class="all-product-price"><strong>$' +
-            p[3] +
+            escapeHtml(productPrices(p).join(" / $")) +
             '</strong><span class="all-product-chevron" aria-hidden="true">⌄</span></div></summary><div class="all-product-photo"><img src="' +
             p[4] +
             '" alt="' +

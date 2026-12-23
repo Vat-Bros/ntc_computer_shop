@@ -185,7 +185,7 @@ export var D = {
 };
 
 /**
- * @typedef {[name: string, descriptionKm: string, descriptionEn: string, price: number, image: string, specs: string[], gallery: string[]]} Product
+ * @typedef {[name: string, descriptionKm: string, descriptionEn: string, price: number, image: string, specs: string[], gallery: string[], code: string|string[], addedDate: string, prices?: number[]]} Product
  */
 
 /* P = បញ្ជីផលិតផលទាំងអស់
@@ -206,6 +206,8 @@ export var P = [
       "assets/aula-box63-1.jpg",
       ["Compact layout", "Dedicated function keys", "Wrist rest included"],
       ["assets/aula-box63-1.jpg", "assets/aula-box63-2.jpg", "assets/aula-box63-3.jpg"],
+      "KB-001",
+      "2026-12-23",
     ],
   ],
   [
@@ -217,6 +219,8 @@ export var P = [
       "assets/havit-ms966wb-1.jpg",
       ["Wired USB", "1000 DPI", "Comfortable for both hands"],
       ["assets/havit-ms966wb-1.jpg", "assets/havit-ms966wb-2.jpg", "assets/havit-ms966wb-3.jpg"],
+      "05174",
+      "2026-12-23",
     ],
     [
       "Logitech G304",
@@ -226,9 +230,10 @@ export var P = [
       "assets/logitech-g304-1.jpg",
       ["LIGHTSPEED 2.4GHz", "12,000 DPI", "6 Buttons"],
       ["assets/logitech-g304-1.jpg", "assets/logitech-g304-2.jpg", "assets/logitech-g304-3.jpg"],
+      ["005451", "005452", "005453"],
+      "2026-12-23",
+      [41, 42, 43],
     ],
-
-
   ],
   [
     [
@@ -239,6 +244,8 @@ export var P = [
       "assets/monitor-1.jpg",
       ["22 inch", "1920x1080", "75Hz, HDMI + VGA"],
       ["assets/monitor-1.jpg"],
+      "MN-001",
+      "2026-12-23",
     ],
   ],
   [
@@ -250,6 +257,8 @@ export var P = [
       "assets/aula-g7-pro-1.jpg",
       ["USB plug", "Adjustable mic", "Padded ear cups"],
       ["assets/aula-g7-pro-1.jpg", "assets/aula-g7-pro-2.jpg", "assets/aula-g7-pro-3.jpg"],
+      "HS-001",
+      "2026-12-23",
     ],
   ],
   [
@@ -263,6 +272,8 @@ export var P = [
       "assets/xpg-spectrix-d50-1.jpg",
       ["16GB DDR4", "3200MHz", "XPG RGB"],
       ["assets/xpg-spectrix-d50-1.jpg"],
+      "RAM-001",
+      "2026-12-23",
     ],
     [
       "ADATA XPG Lancer Blade 16GB DDR5",
@@ -272,6 +283,8 @@ export var P = [
       "assets/xpg-lancer-blade-ddr5-1.jpg",
       ["16GB DDR5", "6000MT/s", "RGB"],
       ["assets/xpg-lancer-blade-ddr5-1.jpg"],
+      "RAM-002",
+      "2026-12-23",
     ],
     [
       "Kingston 8GB DDR4",
@@ -285,6 +298,8 @@ export var P = [
         "assets/kingston-8gb-ddr4-2.jpg",
         "assets/kingston-8gb-ddr4-3.jpg",
       ],
+      "RAM-003",
+      "2026-12-23",
     ],
     [
       "ADATA XPG Spectrix D35G 16GB DDR4",
@@ -294,6 +309,8 @@ export var P = [
       "assets/xpg-spectrix-d35g-1.jpg",
       ["16GB DDR4", "3200MHz", "Low-Profile RGB"],
       ["assets/xpg-spectrix-d35g-1.jpg"],
+      "RAM-004",
+      "2026-12-23",
     ],
 
   ],
@@ -306,6 +323,8 @@ export var P = [
       "assets/memory-2.jpg",
       ["512GB", "PCIe NVMe M.2", "Fast boot and loading"],
       ["assets/memory-2.jpg"],
+      "SSD-001",
+      "2026-12-23",
     ],
   ],
   [
@@ -317,6 +336,8 @@ export var P = [
       "assets/pc-gaming.jpg",
       ["12th generation", "Desktop processor", "Integrated graphics available"],
       ["assets/pc-gaming.jpg"],
+      "CPU-001",
+      "2026-12-23",
     ],
   ],
   [
@@ -328,6 +349,8 @@ export var P = [
       "assets/pc-gaming.jpg",
       ["8GB graphics memory", "Gaming graphics", "Editing workstation ready"],
       ["assets/pc-gaming.jpg"],
+      "GPU-001",
+      "2026-12-23",
     ],
   ],
   [
@@ -339,6 +362,8 @@ export var P = [
       "assets/repair-1.jpg",
       ["Dust and fan cleaning", "Fresh thermal paste", "About 1 hour"],
       ["assets/repair-1.jpg"],
+      "SV-001",
+      "2026-12-23",
     ],
   ],
 ];
