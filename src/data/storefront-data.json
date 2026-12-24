@@ -200,11 +200,7 @@
           "descEn": "Wired USB, Bluetooth, Wireless",
           "price": 39,
           "image": "assets/havit-ms966wb-1.jpg",
-          "specs": [
-            "Wired USB",
-            "1000 DPI",
-            "Comfortable for both hands"
-          ],
+          "specs": ["Wired USB", "1000 DPI", "Comfortable for both hands"],
           "gallery": [
             "assets/havit-ms966wb-1.jpg",
             "assets/havit-ms966wb-2.jpg",
@@ -217,7 +213,7 @@
           "name": "Logitech G304",
           "descKh": "ឥតខ្សែ LIGHTSPEED 2.4GHz, សេនស័រ HERO 12,000 DPI",
           "descEn": "LIGHTSPEED Wireless, HERO Sensor, 12,000 DPI",
-          "price": 42,
+          "price": 41,
           "variants": [
             {
               "sku": "005451",
@@ -233,11 +229,7 @@
             }
           ],
           "image": "assets/logitech-g304-1.jpg",
-          "specs": [
-            "LIGHTSPEED 2.4GHz",
-            "12,000 DPI",
-            "6 Buttons"
-          ],
+          "specs": ["LIGHTSPEED 2.4GHz", "12,000 DPI", "6 Buttons"],
           "gallery": [
             "assets/logitech-g304-1.jpg",
             "assets/logitech-g304-2.jpg",
@@ -257,14 +249,8 @@
           "descEn": "Office display",
           "price": 90,
           "image": "assets/monitor-1.jpg",
-          "specs": [
-            "22 inch",
-            "1920x1080",
-            "75Hz, HDMI + VGA"
-          ],
-          "gallery": [
-            "assets/monitor-1.jpg"
-          ],
+          "specs": ["22 inch", "1920x1080", "75Hz, HDMI + VGA"],
+          "gallery": ["assets/monitor-1.jpg"],
           "updatedAt": "2026-12-23"
         }
       ]
@@ -273,17 +259,13 @@
       "category": "Headsets",
       "items": [
         {
-          "sku": "HS-001",
+          "sku": "005876",
           "name": "Aula G7 Pro",
           "descKh": "មាន Mic, USB",
           "descEn": "With mic, USB",
           "price": 33,
           "image": "assets/aula-g7-pro-1.jpg",
-          "specs": [
-            "USB plug",
-            "Adjustable mic",
-            "Padded ear cups"
-          ],
+          "specs": ["USB plug", "Adjustable mic", "Padded ear cups"],
           "gallery": [
             "assets/aula-g7-pro-1.jpg",
             "assets/aula-g7-pro-2.jpg",
@@ -298,15 +280,8 @@
           "descEn": "Wireless 2.4GHz, Dolby Atmos spatial audio, broadcast-grade mic",
           "price": 129,
           "image": "assets/corsair-hs80-1.jpg",
-          "specs": [
-            "Wireless 2.4GHz",
-            "Dolby Atmos",
-            "Memory foam ear pads"
-          ],
-          "gallery": [
-            "assets/corsair-hs80-1.jpg",
-            "assets/corsair-hs80-2.jpg"
-          ],
+          "specs": ["Wireless 2.4GHz", "Dolby Atmos", "Memory foam ear pads"],
+          "gallery": ["assets/corsair-hs80-1.jpg", "assets/corsair-hs80-2.jpg"],
           "updatedAt": "2026-12-24"
         },
         {
@@ -321,9 +296,7 @@
             "Base Station included",
             "Bluetooth"
           ],
-          "gallery": [
-            "assets/astro-a50x-1.jpg"
-          ],
+          "gallery": ["assets/astro-a50x-1.jpg"],
           "updatedAt": "2026-12-24"
         }
       ]
@@ -338,14 +311,8 @@
           "descEn": "16GB DDR4 3200MHz RGB, Metal Heatsink, Desktop DIMM",
           "price": 159,
           "image": "assets/xpg-spectrix-d50-1.jpg",
-          "specs": [
-            "16GB DDR4",
-            "3200MHz",
-            "XPG RGB"
-          ],
-          "gallery": [
-            "assets/xpg-spectrix-d50-1.jpg"
-          ],
+          "specs": ["16GB DDR4", "3200MHz", "XPG RGB"],
+          "gallery": ["assets/xpg-spectrix-d50-1.jpg"],
           "updatedAt": "2026-12-23"
         },
         {
@@ -355,14 +322,8 @@
           "descEn": "16GB DDR5 6000MT/s RGB, XMP / EXPO Ready",
           "price": 275,
           "image": "assets/xpg-lancer-blade-ddr5-1.jpg",
-          "specs": [
-            "16GB DDR5",
-            "6000MT/s",
-            "RGB"
-          ],
-          "gallery": [
-            "assets/xpg-lancer-blade-ddr5-1.jpg"
-          ],
+          "specs": ["16GB DDR5", "6000MT/s", "RGB"],
+          "gallery": ["assets/xpg-lancer-blade-ddr5-1.jpg"],
           "updatedAt": "2026-12-23"
         },
         {
@@ -372,11 +333,7 @@
           "descEn": "8GB DDR4 3200MT/s, 1.2V, Desktop / Laptop",
           "price": 71,
           "image": "assets/kingston-8gb-ddr4-1.jpg",
-          "specs": [
-            "8GB DDR4",
-            "3200MT/s",
-            "1.2V"
-          ],
+          "specs": ["8GB DDR4", "3200MT/s", "1.2V"],
           "gallery": [
             "assets/kingston-8gb-ddr4-1.jpg",
             "assets/kingston-8gb-ddr4-2.jpg",
@@ -391,14 +348,8 @@
           "descEn": "16GB DDR4 3200MHz RGB, Low-Profile, XMP 2.0",
           "price": 119,
           "image": "assets/xpg-spectrix-d35g-1.jpg",
-          "specs": [
-            "16GB DDR4",
-            "3200MHz",
-            "Low-Profile RGB"
-          ],
-          "gallery": [
-            "assets/xpg-spectrix-d35g-1.jpg"
-          ],
+          "specs": ["16GB DDR4", "3200MHz", "Low-Profile RGB"],
+          "gallery": ["assets/xpg-spectrix-d35g-1.jpg"],
           "updatedAt": "2026-12-23"
         }
       ]
@@ -413,14 +364,8 @@
           "descEn": "Fast NVMe SSD",
           "price": 38,
           "image": "assets/memory-2.jpg",
-          "specs": [
-            "512GB",
-            "PCIe NVMe M.2",
-            "Fast boot and loading"
-          ],
-          "gallery": [
-            "assets/memory-2.jpg"
-          ],
+          "specs": ["512GB", "PCIe NVMe M.2", "Fast boot and loading"],
+          "gallery": ["assets/memory-2.jpg"],
           "updatedAt": "2026-12-23"
         }
       ]
@@ -440,9 +385,7 @@
             "Desktop processor",
             "Integrated graphics available"
           ],
-          "gallery": [
-            "assets/pc-gaming.jpg"
-          ],
+          "gallery": ["assets/pc-gaming.jpg"],
           "updatedAt": "2026-12-23"
         }
       ]
@@ -462,9 +405,7 @@
             "Gaming graphics",
             "Editing workstation ready"
           ],
-          "gallery": [
-            "assets/pc-gaming.jpg"
-          ],
+          "gallery": ["assets/pc-gaming.jpg"],
           "updatedAt": "2026-12-23"
         }
       ]
@@ -484,9 +425,7 @@
             "Fresh thermal paste",
             "About 1 hour"
           ],
-          "gallery": [
-            "assets/repair-1.jpg"
-          ],
+          "gallery": ["assets/repair-1.jpg"],
           "updatedAt": "2026-12-23"
         }
       ]
