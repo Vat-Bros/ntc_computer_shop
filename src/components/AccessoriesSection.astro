@@ -1,5 +1,7 @@
 ---
-import { CATALOG } from "../data/storefront-data.js";
+import storefrontData from "../data/storefront-data.json";
+
+const { CATALOG } = storefrontData;
 
 const categories = CATALOG.map((category, index) => ({
   nameKey: `n${index + 1}`,

@@ -3,7 +3,9 @@
    - HTML ណាដែលមាន data-i="h1" នឹងយកអត្ថបទពី T[lang].h1
    - n1..n9 = ឈ្មោះ Category, d1..d9 = ពិពណ៌នា Category
    ===================================================== */
-import { T, D, CATALOG } from "../data/storefront-data.js";
+import storefrontData from "../data/storefront-data.json";
+
+const { T, D, CATALOG } = storefrontData;
 
 /* =====================================================
    ផ្នែកទី ៣: ភាសា និងបង្ហាញ PC Build
