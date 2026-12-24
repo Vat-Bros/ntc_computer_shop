@@ -284,6 +284,30 @@ export var CATALOG = [
         ],
         updatedAt: "2026-12-23",
       },
+      {
+        sku: "HS-007",
+        name: "Corsair HS80 RGB Wireless",
+        descKh: "ឥតខ្សែ 2.4GHz, សំឡេង Dolby Atmos, Mic ច្បាស់",
+        descEn: "Wireless 2.4GHz, Dolby Atmos spatial audio, broadcast-grade mic",
+        price: 129,
+        image: "assets/corsair-hs80-1.jpg",
+        specs: ["Wireless 2.4GHz", "Dolby Atmos", "Memory foam ear pads"],
+        gallery: ["assets/corsair-hs80-1.jpg","assets/corsair-hs80-2.jpg"],
+        updatedAt: "2026-12-24",
+      },
+      {
+        sku: "HS-008",
+        name: "Astro A50 X Wireless",
+        descKh: "ឥតខ្សែ LIGHTSPEED ជាមួយ Base Station, គាំទ្រ PC/PS5/Xbox",
+        descEn: "LIGHTSPEED Wireless with HDMI Base Station, multi-platform",
+        price: 379,
+        image: "assets/astro-a50x-1.jpg",
+        specs: ["LIGHTSPEED Wireless", "Base Station included", "Bluetooth"],
+        gallery: ["assets/astro-a50x-1.jpg"],
+        updatedAt: "2026-12-24",
+      },
+
+
     ],
   },
   {
