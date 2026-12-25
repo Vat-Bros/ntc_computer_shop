@@ -67,7 +67,9 @@
       "close": "បិទ",
       "ask": "សួរតម្លៃតាម Telegram",
       "ph": "ស្វែងរក Accessories (ឧ. ម៉ៅស៍, SSD, monitor)",
-      "nores": "រកមិនឃើញផលិតផលទេ។ សូមសាកល្បងពាក្យផ្សេង ឬទូរស័ព្ទមកយើង។"
+      "nores": "រកមិនឃើញផលិតផលទេ។ សូមសាកល្បងពាក្យផ្សេង ឬទូរស័ព្ទមកយើង។",
+      "condition_new": "ថ្មី",
+      "condition_second_hand": "មួយទឹក"
     },
     "en": {
       "title": "NTC COMPUTER – Desktop PCs & Accessories",
@@ -136,7 +138,9 @@
       "close": "Close",
       "ask": "Ask on Telegram",
       "ph": "Search accessories (e.g. mouse, SSD, monitor)",
-      "nores": "No products found. Try another word, or call us."
+      "nores": "No products found. Try another word, or call us.",
+      "condition_new": "New",
+      "condition_second_hand": "Second-hand"
     }
   },
   "D": {
@@ -186,6 +190,7 @@
             "assets/aula-box63-2.jpg",
             "assets/aula-box63-3.jpg"
           ],
+          "condition": "new",
           "updatedAt": "2026-12-23"
         }
       ]
@@ -206,6 +211,7 @@
             "assets/havit-ms966wb-2.jpg",
             "assets/havit-ms966wb-3.jpg"
           ],
+          "condition": "new",
           "updatedAt": "2026-12-23"
         },
         {
@@ -235,6 +241,7 @@
             "assets/logitech-g304-2.jpg",
             "assets/logitech-g304-3.jpg"
           ],
+          "condition": "new",
           "updatedAt": "2026-12-23"
         }
       ]
@@ -251,6 +258,7 @@
           "image": "assets/monitor-1.jpg",
           "specs": ["22 inch", "1920x1080", "75Hz, HDMI + VGA"],
           "gallery": ["assets/monitor-1.jpg"],
+          "condition": "new",
           "updatedAt": "2026-12-23"
         },
         {
@@ -262,6 +270,7 @@
           "image": "assets/monitor-1.jpg",
           "specs": ["22 inch", "1920x1080", "75Hz, HDMI + VGA"],
           "gallery": ["assets/mis-pro-mp223-1.webp","assets/mis-pro-mp223-2.webp", "assets/mis-pro-mp223-3.webp", "assets/mis-pro-mp223-4.webp"],
+          "condition": "new",
           "updatedAt": "2026-12-23"
         }
       ]
@@ -282,6 +291,7 @@
             "assets/aula-g7-pro-2.jpg",
             "assets/aula-g7-pro-3.jpg"
           ],
+          "condition": "new",
           "updatedAt": "2026-12-23"
         },
         {
@@ -293,6 +303,7 @@
           "image": "assets/corsair-hs80-1.jpg",
           "specs": ["Wireless 2.4GHz", "Dolby Atmos", "Memory foam ear pads"],
           "gallery": ["assets/corsair-hs80-1.jpg", "assets/corsair-hs80-2.jpg"],
+          "condition": "new",
           "updatedAt": "2026-12-24"
         },
         {
@@ -308,6 +319,7 @@
             "Bluetooth"
           ],
           "gallery": ["assets/astro-a50x-1.jpg"],
+          "condition": "new",
           "updatedAt": "2026-12-24"
         }
       ]
@@ -324,6 +336,7 @@
           "image": "assets/xpg-spectrix-d50-1.jpg",
           "specs": ["16GB DDR4", "3200MHz", "XPG RGB"],
           "gallery": ["assets/xpg-spectrix-d50-1.jpg"],
+          "condition": "new",
           "updatedAt": "2026-12-23"
         },
         {
@@ -335,6 +348,7 @@
           "image": "assets/xpg-lancer-blade-ddr5-1.jpg",
           "specs": ["16GB DDR5", "6000MT/s", "RGB"],
           "gallery": ["assets/xpg-lancer-blade-ddr5-1.jpg"],
+          "condition": "new",
           "updatedAt": "2026-12-23"
         },
         {
@@ -350,6 +364,7 @@
             "assets/kingston-8gb-ddr4-2.jpg",
             "assets/kingston-8gb-ddr4-3.jpg"
           ],
+          "condition": "new",
           "updatedAt": "2026-12-23"
         },
         {
@@ -361,6 +376,7 @@
           "image": "assets/xpg-spectrix-d35g-1.jpg",
           "specs": ["16GB DDR4", "3200MHz", "Low-Profile RGB"],
           "gallery": ["assets/xpg-spectrix-d35g-1.jpg"],
+          "condition": "new",
           "updatedAt": "2026-12-23"
         }
       ]
@@ -377,6 +393,7 @@
           "image": "assets/memory-2.jpg",
           "specs": ["512GB", "PCIe NVMe M.2", "Fast boot and loading"],
           "gallery": ["assets/memory-2.jpg"],
+          "condition": "new",
           "updatedAt": "2026-12-23"
         }
       ]
@@ -397,6 +414,7 @@
             "Integrated graphics available"
           ],
           "gallery": ["assets/pc-gaming.jpg"],
+          "condition": "new",
           "updatedAt": "2026-12-23"
         }
       ]
@@ -417,6 +435,7 @@
             "Editing workstation ready"
           ],
           "gallery": ["assets/pc-gaming.jpg"],
+          "condition": "new",
           "updatedAt": "2026-12-23"
         }
       ]
@@ -437,6 +456,7 @@
             "About 1 hour"
           ],
           "gallery": ["assets/repair-1.jpg"],
+          "condition": "new",
           "updatedAt": "2026-12-23"
         }
       ]

@@ -26,39 +26,73 @@ function telegramLink(message) {
 }
 
 function productCodes(product) {
-  return product.variants ? product.variants.map(function (variant) {
-    return variant.sku;
-  }) : [product.sku];
+  return product.variants
+    ? product.variants.map(function (variant) {
+        return variant.sku;
+      })
+    : [product.sku];
+}
+
+function productVariant(product, photo) {
+  if (!product.variants) return null;
+
+  var photos = product.gallery || [product.image],
+    photoIndex = photos.indexOf(photo);
+  return product.variants[photoIndex >= 0 ? photoIndex : 0];
 }
 
 function productCode(product, photo) {
-  var photos = product.gallery || [product.image],
-    photoIndex = photos.indexOf(photo);
-  var codes = productCodes(product);
-  return codes[photoIndex >= 0 ? photoIndex : 0] || codes[0] || "";
+  var variant = productVariant(product, photo);
+  return variant ? variant.sku : product.sku;
 }
 
-function productCodeBadge(code) {
-  return '<span class="product-code">' + escapeHtml(code) + "</span>";
+function productCodeBadge(code, condition) {
+  return (
+    '<span class="product-code ' +
+    (condition || "new") +
+    '">' +
+    escapeHtml(code) +
+    "</span>"
+  );
+}
+
+function productCondition(product, photo) {
+  var variant = productVariant(product, photo);
+  return (variant && variant.condition) || product.condition || "new";
+}
+
+function productConditionLabel(condition) {
+  return condition === "second-hand" ? T[lang].condition_second_hand : T[lang].condition_new;
+}
+
+function productConditionBadge(condition) {
+  return (
+    '<span class="product-condition ' +
+    condition +
+    '">' +
+    escapeHtml(productConditionLabel(condition)) +
+    "</span>"
+  );
 }
 
 function productPrices(product) {
-  return product.variants ? product.variants.map(function (variant) {
-    return variant.price;
-  }) : [product.price];
+  return product.variants
+    ? product.variants.map(function (variant) {
+        return variant.price;
+      })
+    : [product.price];
 }
 
 function productPrice(product, photo) {
-  var photos = product.gallery || [product.image],
-    photoIndex = photos.indexOf(photo);
-  var prices = productPrices(product);
-  return prices[photoIndex >= 0 ? photoIndex : 0] || prices[0] || product.price;
+  var variant = productVariant(product, photo);
+  return variant ? variant.price : product.price;
 }
 
-function productInquiry(model, details, specs, price, photos, code) {
+function productInquiry(model, details, specs, price, photos, code, condition) {
   return [
     "Model: " + model,
     "Code: " + code,
+    "Condition: " + (condition || "new"),
     "Details: " + details,
     "Specifications: " + specs.join(", "),
     "Price: $" + price,
@@ -192,6 +226,7 @@ function productCard(p, categoryIndex, tierIndex) {
     selectedPhoto = pics.includes(p.image) ? p.image : pics[0],
     selectedCode = productCode(p, selectedPhoto),
     selectedPrice = productPrice(p, selectedPhoto),
+    selectedCondition = productCondition(p, selectedPhoto),
     description = lang === "km" ? p.descKh : p.descEn,
     tier = typeof tierIndex === "number" ? '<span class="tier">' + escapeHtml(t["t" + tierIndex]) + "</span>" : "";
 
@@ -222,7 +257,8 @@ function productCard(p, categoryIndex, tierIndex) {
     escapeHtml(p.name) +
     '">' +
     escapeHtml(p.name) +
-    productCodeBadge(selectedCode) +
+    productCodeBadge(selectedCode, selectedCondition) +
+    productConditionBadge(selectedCondition) +
     "</h3><p>" +
     escapeHtml(description) +
     "</p><ul>" +
@@ -236,7 +272,17 @@ function productCard(p, categoryIndex, tierIndex) {
     "</strong><span>" +
     escapeHtml(categoryIndex === 8 ? t.warr2 : t.warr) +
     '</span></div><div class="row"><a class="btn" href="' +
-    telegramLink(productInquiry(p.name, description, p.specs, selectedPrice, [selectedPhoto], selectedCode)) +
+    telegramLink(
+      productInquiry(
+        p.name,
+        description,
+        p.specs,
+        selectedPrice,
+        [selectedPhoto],
+        selectedCode,
+        selectedCondition
+      )
+    ) +
     '" target="_blank" rel="noopener">' +
     escapeHtml(t.ask) +
     '</a><a class="btn alt" href="tel:' +
@@ -272,8 +318,17 @@ function bindProductGalleries(root) {
           var price = productPrice(product, button.dataset.src);
           var codeLabel = card.querySelector(".product-code");
           var priceLabel = card.querySelector(".pfoot strong");
-          if (codeLabel) codeLabel.textContent = code;
+          var conditionLabel = card.querySelector(".product-condition");
+          var condition = productCondition(product, button.dataset.src);
+          if (codeLabel) {
+            codeLabel.textContent = code;
+            codeLabel.className = "product-code " + condition;
+          }
           if (priceLabel) priceLabel.textContent = "$" + price;
+          if (conditionLabel) {
+            conditionLabel.textContent = productConditionLabel(condition);
+            conditionLabel.className = "product-condition " + condition;
+          }
           inquiry.href = telegramLink(
             productInquiry(
               product.name,
@@ -281,7 +336,8 @@ function bindProductGalleries(root) {
               product.specs,
               price,
               [button.dataset.src],
-              code
+              code,
+              condition
             )
           );
         }
@@ -310,7 +366,26 @@ function filt() {
     if (!categoryMatches.length) {
       CATALOG.forEach(function (category, i) {
         category.items.forEach(function (p) {
-          var hay = [p.name, p.descKh, p.descEn, "$" + p.price, productPrices(p).map(function (price) { return "$" + price; }).join(" "), p.specs.join(" "), productCodes(p).join(" ")].join(" ").toLowerCase();
+          var hay = [
+            p.name,
+            p.descKh,
+            p.descEn,
+            "$" + p.price,
+            productPrices(p)
+              .map(function (price) {
+                return "$" + price;
+              })
+              .join(" "),
+            p.specs.join(" "),
+            productCodes(p).join(" "),
+            productCondition(p),
+            T.km.condition_new,
+            T.km.condition_second_hand,
+            T.en.condition_new,
+            T.en.condition_second_hand,
+          ]
+            .join(" ")
+            .toLowerCase();
           if (hay.indexOf(q) > -1) matches.push({ product: p, categoryIndex: i });
         });
       });
@@ -364,7 +439,8 @@ function render() {
           '<div class="prow"><div><b>' +
           p.name +
           "</b>" +
-          productCodeBadge(productCodes(p).join(", ")) +
+          productCodeBadge(productCodes(p).join(", "), productCondition(p)) +
+          productConditionBadge(productCondition(p)) +
           "<span>" +
           escapeHtml(lang === "km" ? p.descKh : p.descEn) +
           "</span></div><strong>$" +
@@ -377,7 +453,15 @@ function render() {
     telegramLink(
       c
         .map(function (p) {
-          return productInquiry(p.name, lang === "km" ? p.descKh : p.descEn, p.specs, productPrices(p).join(" / "), p.gallery, productCodes(p).join(", "));
+          return productInquiry(
+            p.name,
+            lang === "km" ? p.descKh : p.descEn,
+            p.specs,
+            productPrices(p).join(" / "),
+            p.gallery,
+            productCodes(p).join(", "),
+            productCondition(p)
+          );
         })
         .join("\n\n")
     ) +
@@ -464,7 +548,8 @@ function renderAll() {
             '"><summary class="prow"><div><b>' +
             p.name +
             "</b>" +
-            productCodeBadge(productCodes(p).join(", ")) +
+            productCodeBadge(productCodes(p).join(", "), productCondition(p)) +
+            productConditionBadge(productCondition(p)) +
             "<span>" +
             escapeHtml(lang === "km" ? p.descKh : p.descEn) +
             '</span></div><div class="all-product-price"><strong>$' +
