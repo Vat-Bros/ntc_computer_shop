@@ -252,6 +252,17 @@
           "specs": ["22 inch", "1920x1080", "75Hz, HDMI + VGA"],
           "gallery": ["assets/monitor-1.jpg"],
           "updatedAt": "2026-12-23"
+        },
+        {
+          "sku": "MN-001",
+          "name": "22\" 75Hz FHD",
+          "descKh": "អេក្រង់ការិយាល័យ",
+          "descEn": "Office display",
+          "price": 90,
+          "image": "assets/monitor-1.jpg",
+          "specs": ["22 inch", "1920x1080", "75Hz, HDMI + VGA"],
+          "gallery": ["assets/mis-pro-mp223-1.webp","assets/mis-pro-mp223-2.webp", "assets/mis-pro-mp223-3.webp", "assets/mis-pro-mp223-4.webp"],
+          "updatedAt": "2026-12-23"
         }
       ]
     },
