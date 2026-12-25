@@ -251,15 +251,25 @@
       "items": [
         {
           "sku": "MN-001",
-          "name": "22\" 75Hz FHD",
+          "name": "AOC 22B2HM",
           "descKh": "អេក្រង់ការិយាល័យ",
           "descEn": "Office display",
           "price": 90,
-          "image": "assets/monitor-1.jpg",
-          "specs": ["22 inch", "1920x1080", "75Hz, HDMI + VGA"],
-          "gallery": ["assets/monitor-1.jpg"],
-          "condition": "new",
-          "updatedAt": "2026-12-23"
+          "image": "assets/aoc-22b2hm-1.webp",
+          "specs": [
+            "21.5 inch VA Panel",
+            "1920x1080 (FHD)",
+            "75Hz, 4ms (GtG)",
+            "HDMI + VGA + Audio Out"
+          ],
+          "gallery": [
+            "assets/aoc-22b2hm-1.webp",
+            "assets/aoc-22b2hm-2.webp",
+            "assets/aoc-22b2hm-3.webp",
+            "assets/aoc-22b2hm-4.webp"
+          ],
+          "condition": "second-hand",
+          "updatedAt": "2026-12-25"
         },
         {
           "sku": "MN-001",
@@ -269,8 +279,13 @@
           "price": 90,
           "image": "assets/monitor-1.jpg",
           "specs": ["22 inch", "1920x1080", "75Hz, HDMI + VGA"],
-          "gallery": ["assets/mis-pro-mp223-1.webp","assets/mis-pro-mp223-2.webp", "assets/mis-pro-mp223-3.webp", "assets/mis-pro-mp223-4.webp"],
-          "condition": "new",
+          "gallery": [
+            "assets/mis-pro-mp223-1.webp",
+            "assets/mis-pro-mp223-2.webp",
+            "assets/mis-pro-mp223-3.webp",
+            "assets/mis-pro-mp223-4.webp"
+          ],
+          "condition": "second-hand",
           "updatedAt": "2026-12-23"
         }
       ]

@@ -245,7 +245,7 @@ h2 {
 }
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 .grid[hidden],
@@ -280,12 +280,25 @@ h2 {
   object-fit: cover;
   display: block;
 }
+.grid .pic {
+  height: 156px;
+  padding: 12px;
+}
+.grid .pic img {
+  object-fit: contain;
+  border-radius: 6px;
+}
 .pic .fill {
   fill: var(--accent);
   stroke: none;
 }
 .info {
   padding: 14px 16px 16px;
+}
+.grid .info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
 }
 .item h3 {
   margin: 0;
@@ -301,6 +314,10 @@ h2 {
   display: block;
   margin-top: 8px;
   font-weight: 800;
+}
+.grid .price {
+  margin-top: auto;
+  padding-top: 8px;
 }
 .facts {
   display: grid;
@@ -459,7 +476,7 @@ footer {
 .pcard .pic {
   padding: 0;
   height: 230px;
-  background: #edf2f7;
+  background: var(--tint);
 }
 .product-gallery,
 .gallery-main {
@@ -472,7 +489,8 @@ footer {
 }
 .gallery-main {
   display: block;
-  object-fit: cover;
+  object-fit: contain;
+  padding: 14px;
 }
 .gallery-thumbs {
   position: absolute;
@@ -648,6 +666,12 @@ footer {
 }
 .allc-toggle .pic {
   height: 120px;
+  padding: 8px;
+  background: var(--tint);
+}
+.allc-toggle .pic img {
+  object-fit: contain;
+  border-radius: 6px;
 }
 .allc-chevron {
   position: absolute;
@@ -758,6 +782,9 @@ footer {
   .contact {
     grid-template-columns: 1fr;
   }
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .allc-head {
     grid-template-columns: 140px 1fr;
   }
@@ -812,6 +839,9 @@ footer {
 @media (max-width: 380px) {
   .wrap {
     padding: 0 16px;
+  }
+  .grid {
+    grid-template-columns: 1fr;
   }
   .hero {
     padding-block: 32px;
