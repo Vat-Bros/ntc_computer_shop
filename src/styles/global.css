@@ -524,6 +524,7 @@ footer {
 }
 .tier {
   position: absolute;
+  z-index: 1;
   top: 12px;
   left: 12px;
   background: var(--accent);
