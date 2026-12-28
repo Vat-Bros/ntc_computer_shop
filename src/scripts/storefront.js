@@ -183,6 +183,7 @@ function apply() {
 
   document.getElementById("lang").textContent = t.btn;
   document.getElementById("q").placeholder = t.ph;
+  document.getElementById("all-q").placeholder = t.all_ph;
 
   filt(); // ធ្វើបច្ចុប្បន្នភាពការស្វែងរក
   if (openIdx >= 0) render(); // បើ popup កំពុងបើក គូរឡើងវិញ
@@ -519,62 +520,78 @@ document.querySelectorAll(".grid .item").forEach(function (e, i) {
 function renderAll() {
   var t = T[lang];
   document.getElementById("alllist").innerHTML = CATALOG.map(function (category, i) {
-    var image = category.items[0].image,
-      productsId = "all-products-" + i;
     return (
-      '<div class="allc"><div class="allc-head"><button class="allc-toggle" type="button" aria-expanded="false" aria-controls="' +
-      productsId +
-      '" aria-label="' +
-      t["n" + (i + 1)] +
-      '"><div class="pic"><img src="' +
-      image +
-      '" alt="' +
-      t["n" + (i + 1)] +
-      '" loading="lazy"></div><span class="allc-chevron" aria-hidden="true">⌄</span></button><div class="allc-title"><h3><a href="#cat-' +
+      '<section class="all-category"><div class="all-category-heading"><h3><a href="#cat-' +
       (i + 1) +
       '">' +
-      t["n" + (i + 1)] +
+      escapeHtml(t["n" + (i + 1)]) +
       " →</a></h3><p>" +
-      t["d" + (i + 1)] +
-      "</p></div></div><div class=\"allc-products\" id=\"" +
-      productsId +
-      '" hidden>' +
-      // បញ្ជីផលិតផលក្នុង Category
+      escapeHtml(t["d" + (i + 1)]) +
+      "</p></div><div class=\"cgrid all-products-grid\">" +
       category.items
         .map(function (p) {
-          return (
-            '<details class="all-product" name="all-products-' +
-            i +
-            '"><summary class="prow"><div><b>' +
-            p.name +
-            "</b>" +
-            productCodeBadge(productCodes(p).join(", "), productCondition(p)) +
-            productConditionBadge(productCondition(p)) +
-            "<span>" +
-            escapeHtml(lang === "km" ? p.descKh : p.descEn) +
-            '</span></div><div class="all-product-price"><strong>$' +
-            escapeHtml(productPrices(p).join(" / $")) +
-            '</strong><span class="all-product-chevron" aria-hidden="true">⌄</span></div></summary><div class="all-product-photo"><img src="' +
-            p.image +
-            '" alt="' +
-            p.name +
-            '" loading="lazy"></div></details>'
-          );
+          return productCard(p, i);
         })
         .join("") +
-      "</div></div>"
+      "</div></section>"
     );
   }).join("");
 
-  document.querySelectorAll(".allc-toggle").forEach(function (button) {
-    button.addEventListener("click", function () {
-      var expanded = button.getAttribute("aria-expanded") === "true",
-        products = document.getElementById(button.getAttribute("aria-controls"));
-      button.setAttribute("aria-expanded", String(!expanded));
-      products.hidden = expanded;
-    });
-  });
+  bindProductGalleries(document.getElementById("alllist"));
+  filterAll();
 }
+
+function filterAll() {
+  var q = document.getElementById("all-q").value.trim().toLowerCase(),
+    sections = document.querySelectorAll(".all-category"),
+    matches = 0;
+
+  sections.forEach(function (section, i) {
+    var categoryName = i + 1,
+      categoryText = [
+        T.km["n" + categoryName],
+        T.km["d" + categoryName],
+        T.en["n" + categoryName],
+        T.en["d" + categoryName],
+      ]
+        .join(" ")
+        .toLowerCase(),
+      categoryMatches = !!q && categoryText.indexOf(q) > -1,
+      cards = section.querySelectorAll(".pcard");
+
+    CATALOG[i].items.forEach(function (p, j) {
+      var hay = [
+        p.name,
+        p.descKh,
+        p.descEn,
+        "$" + p.price,
+        productPrices(p)
+          .map(function (price) {
+            return "$" + price;
+          })
+          .join(" "),
+        p.specs.join(" "),
+        productCodes(p).join(" "),
+        productCondition(p),
+        T.km.condition_new,
+        T.km.condition_second_hand,
+        T.en.condition_new,
+        T.en.condition_second_hand,
+      ]
+        .join(" ")
+        .toLowerCase();
+      var visible = !q || categoryMatches || hay.indexOf(q) > -1;
+      cards[j].hidden = !visible;
+      if (visible) matches++;
+    });
+
+    section.hidden = q && !section.querySelector(".pcard:not([hidden])");
+  });
+
+  document.getElementById("all-nores").hidden = !q || matches > 0;
+}
+
+document.getElementById("all-q").addEventListener("input", filterAll);
 
 var catIdx = -1; // Category ដែលកំពុងមើល (-1 = មិនមែនទំព័រ Category)
 
