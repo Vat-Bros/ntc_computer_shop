@@ -179,16 +179,16 @@
           "descKh": "ក្តារចុចទំហំតូច មានកន្លែងទ្រាកដៃ",
           "descEn": "Compact keyboard with wrist rest",
           "price": 8,
-          "image": "assets/aula-box63-1.jpg",
+          "image": "assets/aula-box63-1.webp",
           "specs": [
             "Compact layout",
             "Dedicated function keys",
             "Wrist rest included"
           ],
           "gallery": [
-            "assets/aula-box63-1.jpg",
-            "assets/aula-box63-2.jpg",
-            "assets/aula-box63-3.jpg"
+            "assets/aula-box63-1.webp",
+            "assets/aula-box63-2.webp",
+            "assets/aula-box63-3.webp"
           ],
           "condition": "new",
           "updatedAt": "2026-12-23"
@@ -204,12 +204,12 @@
           "descKh": "មានខ្សែ USB, Bluetooth, Wireless",
           "descEn": "Wired USB, Bluetooth, Wireless",
           "price": 39,
-          "image": "assets/havit-ms966wb-1.jpg",
+          "image": "assets/havit-ms966wb-1.webp",
           "specs": ["Wired USB", "1000 DPI", "Comfortable for both hands"],
           "gallery": [
-            "assets/havit-ms966wb-1.jpg",
-            "assets/havit-ms966wb-2.jpg",
-            "assets/havit-ms966wb-3.jpg"
+            "assets/havit-ms966wb-1.webp",
+            "assets/havit-ms966wb-2.webp",
+            "assets/havit-ms966wb-3.webp"
           ],
           "condition": "new",
           "updatedAt": "2026-12-23"
@@ -234,12 +234,12 @@
               "price": 43
             }
           ],
-          "image": "assets/logitech-g304-1.jpg",
+          "image": "assets/logitech-g304-1.webp",
           "specs": ["LIGHTSPEED 2.4GHz", "12,000 DPI", "6 Buttons"],
           "gallery": [
-            "assets/logitech-g304-1.jpg",
-            "assets/logitech-g304-2.jpg",
-            "assets/logitech-g304-3.jpg"
+            "assets/logitech-g304-1.webp",
+            "assets/logitech-g304-2.webp",
+            "assets/logitech-g304-3.webp"
           ],
           "condition": "new",
           "updatedAt": "2026-12-23"
@@ -277,7 +277,7 @@
           "descKh": "អេក្រង់ការិយាល័យ",
           "descEn": "Office display",
           "price": 90,
-          "image": "assets/monitor-1.jpg",
+          "image": "assets/monitor-1.webp",
           "specs": ["22 inch", "1920x1080", "75Hz, HDMI + VGA"],
           "gallery": [
             "assets/mis-pro-mp223-1.webp",
@@ -299,12 +299,12 @@
           "descKh": "មាន Mic, USB",
           "descEn": "With mic, USB",
           "price": 33,
-          "image": "assets/aula-g7-pro-1.jpg",
+          "image": "assets/aula-g7-pro-1.webp",
           "specs": ["USB plug", "Adjustable mic", "Padded ear cups"],
           "gallery": [
-            "assets/aula-g7-pro-1.jpg",
-            "assets/aula-g7-pro-2.jpg",
-            "assets/aula-g7-pro-3.jpg"
+            "assets/aula-g7-pro-1.webp",
+            "assets/aula-g7-pro-2.webp",
+            "assets/aula-g7-pro-3.webp"
           ],
           "condition": "new",
           "updatedAt": "2026-12-23"
@@ -315,9 +315,9 @@
           "descKh": "ឥតខ្សែ 2.4GHz, សំឡេង Dolby Atmos, Mic ច្បាស់",
           "descEn": "Wireless 2.4GHz, Dolby Atmos spatial audio, broadcast-grade mic",
           "price": 129,
-          "image": "assets/corsair-hs80-1.jpg",
+          "image": "assets/corsair-hs80-1.webp",
           "specs": ["Wireless 2.4GHz", "Dolby Atmos", "Memory foam ear pads"],
-          "gallery": ["assets/corsair-hs80-1.jpg", "assets/corsair-hs80-2.jpg"],
+          "gallery": ["assets/corsair-hs80-1.webp", "assets/corsair-hs80-2.webp"],
           "condition": "new",
           "updatedAt": "2026-12-24"
         },
@@ -327,13 +327,13 @@
           "descKh": "ឥតខ្សែ LIGHTSPEED ជាមួយ Base Station, គាំទ្រ PC/PS5/Xbox",
           "descEn": "LIGHTSPEED Wireless with HDMI Base Station, multi-platform",
           "price": 379,
-          "image": "assets/astro-a50x-1.jpg",
+          "image": "assets/astro-a50x-1.webp",
           "specs": [
             "LIGHTSPEED Wireless",
             "Base Station included",
             "Bluetooth"
           ],
-          "gallery": ["assets/astro-a50x-1.jpg"],
+          "gallery": ["assets/astro-a50x-1.webp"],
           "condition": "new",
           "updatedAt": "2026-12-24"
         }
@@ -348,9 +348,9 @@
           "descKh": "RAM 16GB DDR4 3200MHz RGB, មាន heatsink ដែក សម្រាប់ Desktop",
           "descEn": "16GB DDR4 3200MHz RGB, Metal Heatsink, Desktop DIMM",
           "price": 159,
-          "image": "assets/xpg-spectrix-d50-1.jpg",
+          "image": "assets/xpg-spectrix-d50-1.webp",
           "specs": ["16GB DDR4", "3200MHz", "XPG RGB"],
-          "gallery": ["assets/xpg-spectrix-d50-1.jpg"],
+          "gallery": ["assets/xpg-spectrix-d50-1.webp"],
           "condition": "new",
           "updatedAt": "2026-12-23"
         },
@@ -360,9 +360,9 @@
           "descKh": "RAM 16GB DDR5 6000MT/s RGB, ល្បឿនលឿន សម្រាប់ PC ជំនាន់ថ្មី",
           "descEn": "16GB DDR5 6000MT/s RGB, XMP / EXPO Ready",
           "price": 275,
-          "image": "assets/xpg-lancer-blade-ddr5-1.jpg",
+          "image": "assets/xpg-lancer-blade-ddr5-1.webp",
           "specs": ["16GB DDR5", "6000MT/s", "RGB"],
-          "gallery": ["assets/xpg-lancer-blade-ddr5-1.jpg"],
+          "gallery": ["assets/xpg-lancer-blade-ddr5-1.webp"],
           "condition": "new",
           "updatedAt": "2026-12-23"
         },
@@ -372,12 +372,12 @@
           "descKh": "RAM 8GB DDR4 3200MT/s, 1.2V, ប្រើសម្រាប់កុំព្យូទ័រ",
           "descEn": "8GB DDR4 3200MT/s, 1.2V, Desktop / Laptop",
           "price": 71,
-          "image": "assets/kingston-8gb-ddr4-1.jpg",
+          "image": "assets/kingston-8gb-ddr4-1.webp",
           "specs": ["8GB DDR4", "3200MT/s", "1.2V"],
           "gallery": [
-            "assets/kingston-8gb-ddr4-1.jpg",
-            "assets/kingston-8gb-ddr4-2.jpg",
-            "assets/kingston-8gb-ddr4-3.jpg"
+            "assets/kingston-8gb-ddr4-1.webp",
+            "assets/kingston-8gb-ddr4-2.webp",
+            "assets/kingston-8gb-ddr4-3.webp"
           ],
           "condition": "new",
           "updatedAt": "2026-12-23"
@@ -388,9 +388,9 @@
           "descKh": "RAM 16GB DDR4 3200MHz RGB, ទម្រង់ទាប សម្រាប់កុំព្យូទ័រហ្គេម",
           "descEn": "16GB DDR4 3200MHz RGB, Low-Profile, XMP 2.0",
           "price": 119,
-          "image": "assets/xpg-spectrix-d35g-1.jpg",
+          "image": "assets/xpg-spectrix-d35g-1.webp",
           "specs": ["16GB DDR4", "3200MHz", "Low-Profile RGB"],
-          "gallery": ["assets/xpg-spectrix-d35g-1.jpg"],
+          "gallery": ["assets/xpg-spectrix-d35g-1.webp"],
           "condition": "new",
           "updatedAt": "2026-12-23"
         }
@@ -465,13 +465,13 @@
           "descKh": "សម្អាតធូលី PC",
           "descEn": "PC dust cleaning",
           "price": 5,
-          "image": "assets/repair-1.jpg",
+          "image": "assets/repair-1.webp",
           "specs": [
             "Dust and fan cleaning",
             "Fresh thermal paste",
             "About 1 hour"
           ],
-          "gallery": ["assets/repair-1.jpg"],
+          "gallery": ["assets/repair-1.webp"],
           "condition": "new",
           "updatedAt": "2026-12-23"
         }

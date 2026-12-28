@@ -115,9 +115,9 @@ function show(k) {
   cur = k;
   var d = D[k];
 
-  // ដាក់រូប PC តាមឈ្មោះ assets/pc-office.jpg ជាដើម
+  // ដាក់រូប PC តាមឈ្មោះ assets/pc-office.webp ជាដើម
   var photo = document.getElementById("pcphoto");
-  photo.src = "assets/pc-" + k + ".jpg";
+  photo.src = "assets/pc-" + k + ".webp";
   photo.alt =
     k === "office"
       ? "Office desktop PC"
@@ -160,7 +160,7 @@ function show(k) {
       "Model: " + pcName,
       "Details:\n" + pcSpecs,
       "Price: $" + d.t,
-      "Photo:\n" + productPhotoUrl("assets/pc-" + k + ".jpg"),
+      "Photo:\n" + productPhotoUrl("assets/pc-" + k + ".webp"),
     ].join("\n")
   );
 
