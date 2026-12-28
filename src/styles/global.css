@@ -281,12 +281,13 @@ h2 {
   display: block;
 }
 .grid .pic {
-  height: 156px;
-  padding: 12px;
+  height: 190px;
+  padding: 6px;
 }
 .grid .pic img {
   object-fit: contain;
   border-radius: 6px;
+  transform: scale(1.12);
 }
 .pic .fill {
   fill: var(--accent);
@@ -475,7 +476,7 @@ footer {
 }
 .pcard .pic {
   padding: 0;
-  height: 230px;
+  height: 260px;
   background: var(--tint);
 }
 .product-gallery,
@@ -490,7 +491,8 @@ footer {
 .gallery-main {
   display: block;
   object-fit: contain;
-  padding: 14px;
+  padding: 6px;
+  transform: scale(1.12);
 }
 .gallery-thumbs {
   position: absolute;
@@ -782,6 +784,9 @@ footer {
   .hero,
   .contact {
     grid-template-columns: 1fr;
+  }
+  .pcard .pic {
+    height: 220px;
   }
   .grid {
     grid-template-columns: 1fr;
