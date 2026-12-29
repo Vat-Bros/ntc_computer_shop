@@ -1,35 +1,31 @@
-/* =====================================================
-   ផ្នែកទី ១: T = អត្ថបទពីរភាសា (km = ខ្មែរ, en = English)
-   - HTML ណាដែលមាន data-i="h1" នឹងយកអត្ថបទពី T[lang].h1
-   - n1..n9 = ឈ្មោះ Category, d1..d9 = ពិពណ៌នា Category
-   ===================================================== */
+/* ទិន្នន័យភាសា និង Catalog ត្រូវបានទាញមកពីឯកសារ JSON */
 import storefrontData from "../data/storefront-data.json";
 
 const { T, D, CATALOG } = storefrontData;
 
-/* =====================================================
-   ផ្នែកទី ៣: ភាសា និងបង្ហាញ PC Build
-   ===================================================== */
-// lang = ភាសាបច្ចុប្បន្ន, cur = PC build ដែលកំពុងបង្ហាញ
+/* ភាសាបច្ចុប្បន្ន និងប្រភេទ PC ដែលកំពុងបង្ហាញ */
 var lang = "km",
   cur = "office";
 
 var TELEGRAM_URL = "https://t.me/ntc_computer";
 var PHONE_NUMBER = "+85599556799";
 
+// ប្តូរនៅលើ URL រូបដែលបង្ហាញជាសម្ព័ន្ធ Telegram
 function productPhotoUrl(photo) {
   return new URL(photo, document.baseURI).href;
 }
 
+// បង្កើតតំណ Telegram ដោយបញ្ចូលសារតាមសុវត្ថិភាពក្នុង URL
 function telegramLink(message) {
   return TELEGRAM_URL + "?text=" + encodeURIComponent(message);
 }
 
+// បង្ហាញលេខកូដទំនិញពីផលិតផល ឬរូបដែលបានជ្រើស
 function productCodes(product) {
   return product.variants
     ? product.variants.map(function (variant) {
-        return variant.sku;
-      })
+      return variant.sku;
+    })
     : [product.sku];
 }
 
@@ -41,6 +37,7 @@ function productVariant(product, photo) {
   return product.variants[photoIndex >= 0 ? photoIndex : 0];
 }
 
+// ទាញលេខកូដរបស់ទំនិញដែលបានជ្រើស
 function productCode(product, photo) {
   var variant = productVariant(product, photo);
   return variant ? variant.sku : product.sku;
@@ -48,12 +45,17 @@ function productCode(product, photo) {
 
 function productCodeBadge(code, condition) {
   return (
-    '<span class="product-code ' +
-    (condition || "new") +
+    '<span class="product-code' +
+    (condition ? " " + escapeHtml(condition) : "") +
     '">' +
     escapeHtml(code) +
     "</span>"
   );
+}
+
+// ប្រភេទទី 9 គឺជាប្រភេទសេវា មិនមែនទំនិញថ្មី ឬមួយទឹក
+function isRepairService(categoryIndex) {
+  return categoryIndex === 8;
 }
 
 function productCondition(product, photo) {
@@ -66,6 +68,7 @@ function productConditionLabel(condition) {
 }
 
 function productConditionBadge(condition) {
+  if (!condition) return "";
   return (
     '<span class="product-condition ' +
     condition +
@@ -78,8 +81,8 @@ function productConditionBadge(condition) {
 function productPrices(product) {
   return product.variants
     ? product.variants.map(function (variant) {
-        return variant.price;
-      })
+      return variant.price;
+    })
     : [product.price];
 }
 
@@ -89,16 +92,18 @@ function productPrice(product, photo) {
 }
 
 function productInquiry(model, details, specs, price, photos, code, condition) {
-  return [
+  var lines = [
     "Model: " + model,
     "Code: " + code,
-    "Condition: " + (condition || "new"),
+  ];
+  if (condition) lines.push("Condition: " + condition);
+  return lines.concat([
     "Details: " + details,
     "Specifications: " + specs.join(", "),
     "Price: $" + price,
     "Photos:",
     photos.map(productPhotoUrl).join("\n"),
-  ].join("\n");
+  ]).join("\n");
 }
 
 // អានភាសាដែលបានរក្សាទុកពីលើកមុន (localStorage)
@@ -107,8 +112,7 @@ try {
   if (s === "en" || s === "km") lang = s;
 } catch (e) { }
 
-var parts = document.getElementById("parts"),
-  total = document.getElementById("total");
+var parts = document.getElementById("parts");
 
 // បង្ហាញ PC Build (k = "office" | "gaming" | "editing")
 function show(k) {
@@ -213,6 +217,7 @@ document.getElementById("lang").addEventListener("click", function () {
    - បើត្រូវនឹង Category បង្ហាញកាត Category; បើមិនដូច្នោះទេបង្ហាញផលិតផល
    ===================================================== */
 function escapeHtml(value) {
+  // បន្សែអក្សរពិសេស មុនបញ្ចូលទិន្នន័យទៅជា HTML
   return String(value)
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
@@ -221,14 +226,29 @@ function escapeHtml(value) {
     .replace(/'/g, "&#039;");
 }
 
+function productName(product) {
+  return lang === "km" && product.nameKh ? product.nameKh : product.name;
+}
+
+// ស្វែងរកដោយពិនិត្យពាក្យនីមួយៗ ដើម្បីគាំទ្រឃ្លាច្រើនពាក្យ
+function searchMatches(text, query) {
+  var normalizedText = String(text).normalize("NFKC").toLowerCase(),
+    words = String(query).normalize("NFKC").trim().toLowerCase().split(/\s+/);
+
+  return words.every(function (word) {
+    return normalizedText.indexOf(word) >= 0;
+  });
+}
+
 function productCard(p, categoryIndex, tierIndex) {
   var t = T[lang],
     pics = p.gallery || [p.image],
     selectedPhoto = pics.includes(p.image) ? p.image : pics[0],
     selectedCode = productCode(p, selectedPhoto),
     selectedPrice = productPrice(p, selectedPhoto),
-    selectedCondition = productCondition(p, selectedPhoto),
+    selectedCondition = isRepairService(categoryIndex) ? null : productCondition(p, selectedPhoto),
     description = lang === "km" ? p.descKh : p.descEn,
+    name = productName(p),
     tier = typeof tierIndex === "number" ? '<span class="tier">' + escapeHtml(t["t" + tierIndex]) + "</span>" : "";
 
   return (
@@ -237,7 +257,7 @@ function productCard(p, categoryIndex, tierIndex) {
     '<div class="product-gallery"><img class="gallery-main" src="' +
     escapeHtml(selectedPhoto) +
     '" alt="' +
-    escapeHtml(p.name) +
+    escapeHtml(name) +
     '" loading="lazy"><div class="gallery-thumbs">' +
     pics
       .map(function (src, imageIndex) {
@@ -257,7 +277,7 @@ function productCard(p, categoryIndex, tierIndex) {
     "</div></div></div><div class=\"pbody\"><h3 data-name=\"" +
     escapeHtml(p.name) +
     '">' +
-    escapeHtml(p.name) +
+    escapeHtml(name) +
     productCodeBadge(selectedCode, selectedCondition) +
     productConditionBadge(selectedCondition) +
     "</h3><p>" +
@@ -269,13 +289,13 @@ function productCard(p, categoryIndex, tierIndex) {
       })
       .join("") +
     '</ul><div class="pfoot"><strong>$' +
-      escapeHtml(selectedPrice) +
+    escapeHtml(selectedPrice) +
     "</strong><span>" +
-    escapeHtml(categoryIndex === 8 ? t.warr2 : t.warr) +
+    escapeHtml(isRepairService(categoryIndex) ? t.warr2 : t.warr) +
     '</span></div><div class="row"><a class="btn" href="' +
     telegramLink(
       productInquiry(
-        p.name,
+        name,
         description,
         p.specs,
         selectedPrice,
@@ -320,19 +340,30 @@ function bindProductGalleries(root) {
           var codeLabel = card.querySelector(".product-code");
           var priceLabel = card.querySelector(".pfoot strong");
           var conditionLabel = card.querySelector(".product-condition");
-          var condition = productCondition(product, button.dataset.src);
+          var categoryIndex = CATALOG.findIndex(function (category) {
+            return category.items.indexOf(product) >= 0;
+          });
+          var condition = isRepairService(categoryIndex)
+            ? null
+            : productCondition(product, button.dataset.src);
           if (codeLabel) {
             codeLabel.textContent = code;
-            codeLabel.className = "product-code " + condition;
+            codeLabel.className = condition
+              ? "product-code " + condition
+              : "product-code";
           }
           if (priceLabel) priceLabel.textContent = "$" + price;
           if (conditionLabel) {
-            conditionLabel.textContent = productConditionLabel(condition);
-            conditionLabel.className = "product-condition " + condition;
+            if (condition) {
+              conditionLabel.textContent = productConditionLabel(condition);
+              conditionLabel.className = "product-condition " + condition;
+            } else {
+              conditionLabel.remove();
+            }
           }
           inquiry.href = telegramLink(
             productInquiry(
-              product.name,
+              productName(product),
               description,
               product.specs,
               price,
@@ -361,7 +392,7 @@ function filt() {
         hay = [T.km["n" + j], T.km["d" + j], T.en["n" + j], T.en["d" + j]]
           .join(" ")
           .toLowerCase();
-      if (hay.indexOf(q) > -1) categoryMatches.push(i);
+      if (searchMatches(hay, q)) categoryMatches.push(i);
     });
 
     if (!categoryMatches.length) {
@@ -369,6 +400,7 @@ function filt() {
         category.items.forEach(function (p) {
           var hay = [
             p.name,
+            p.nameKh || "",
             p.descKh,
             p.descEn,
             "$" + p.price,
@@ -379,15 +411,15 @@ function filt() {
               .join(" "),
             p.specs.join(" "),
             productCodes(p).join(" "),
-            productCondition(p),
-            T.km.condition_new,
-            T.km.condition_second_hand,
-            T.en.condition_new,
-            T.en.condition_second_hand,
+            isRepairService(i) ? "" : productCondition(p),
+            isRepairService(i) ? "" : T.km.condition_new,
+            isRepairService(i) ? "" : T.km.condition_second_hand,
+            isRepairService(i) ? "" : T.en.condition_new,
+            isRepairService(i) ? "" : T.en.condition_second_hand,
           ]
             .join(" ")
             .toLowerCase();
-          if (hay.indexOf(q) > -1) matches.push({ product: p, categoryIndex: i });
+          if (searchMatches(hay, q)) matches.push({ product: p, categoryIndex: i });
         });
       });
     }
@@ -438,10 +470,10 @@ function render() {
       .map(function (p) {
         return (
           '<div class="prow"><div><b>' +
-          p.name +
+          escapeHtml(productName(p)) +
           "</b>" +
-          productCodeBadge(productCodes(p).join(", "), productCondition(p)) +
-          productConditionBadge(productCondition(p)) +
+          productCodeBadge(productCodes(p).join(", "), isRepairService(openIdx) ? null : productCondition(p)) +
+          productConditionBadge(isRepairService(openIdx) ? null : productCondition(p)) +
           "<span>" +
           escapeHtml(lang === "km" ? p.descKh : p.descEn) +
           "</span></div><strong>$" +
@@ -455,13 +487,13 @@ function render() {
       c
         .map(function (p) {
           return productInquiry(
-            p.name,
+            productName(p),
             lang === "km" ? p.descKh : p.descEn,
             p.specs,
             productPrices(p).join(" / "),
             p.gallery,
             productCodes(p).join(", "),
-            productCondition(p)
+            isRepairService(openIdx) ? null : productCondition(p)
           );
         })
         .join("\n\n")
@@ -556,12 +588,13 @@ function filterAll() {
       ]
         .join(" ")
         .toLowerCase(),
-      categoryMatches = !!q && categoryText.indexOf(q) > -1,
+      categoryMatches = !!q && searchMatches(categoryText, q),
       cards = section.querySelectorAll(".pcard");
 
     CATALOG[i].items.forEach(function (p, j) {
       var hay = [
         p.name,
+        p.nameKh || "",
         p.descKh,
         p.descEn,
         "$" + p.price,
@@ -572,15 +605,15 @@ function filterAll() {
           .join(" "),
         p.specs.join(" "),
         productCodes(p).join(" "),
-        productCondition(p),
-        T.km.condition_new,
-        T.km.condition_second_hand,
-        T.en.condition_new,
-        T.en.condition_second_hand,
+        isRepairService(i) ? "" : productCondition(p),
+        isRepairService(i) ? "" : T.km.condition_new,
+        isRepairService(i) ? "" : T.km.condition_second_hand,
+        isRepairService(i) ? "" : T.en.condition_new,
+        isRepairService(i) ? "" : T.en.condition_second_hand,
       ]
         .join(" ")
         .toLowerCase();
-      var visible = !q || categoryMatches || hay.indexOf(q) > -1;
+      var visible = !q || categoryMatches || searchMatches(hay, q);
       cards[j].hidden = !visible;
       if (visible) matches++;
     });

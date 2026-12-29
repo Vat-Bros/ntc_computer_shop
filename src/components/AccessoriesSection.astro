@@ -7,10 +7,18 @@ const categories = CATALOG.map((category, index) => ({
   nameKey: `n${index + 1}`,
   descriptionKey: `d${index + 1}`,
   image: category.items[0].image,
-  price: Math.min(...category.items.map((product) => product.price)),
+  // គិតតែតម្លៃដែលមាន និងគាំទ្រទាំង variants ជាច្រើន
+  price: Math.min(
+    ...category.items.flatMap((product) =>
+      (product.variants || [product])
+        .map((item) => Number(item.price))
+        .filter((price) => Number.isFinite(price) && price >= 0),
+    ),
+  ),
 }));
 ---
 
+<!-- ផ្នែកស្វែងរក និងបង្ហាញប្រភេទផលិតផល -->
 <section id="acc">
   <div class="wrap">
     <h2 data-i="acc_h"></h2>

@@ -207,7 +207,11 @@
           "descEn": "Wired USB, Bluetooth, Wireless",
           "price": 39,
           "image": "assets/havit-ms966wb-1.webp",
-          "specs": ["Wired USB", "1000 DPI", "Comfortable for both hands"],
+          "specs": [
+            "Wired USB",
+            "1000 DPI",
+            "Comfortable for both hands"
+          ],
           "gallery": [
             "assets/havit-ms966wb-1.webp",
             "assets/havit-ms966wb-2.webp",
@@ -237,7 +241,11 @@
             }
           ],
           "image": "assets/logitech-g304-1.webp",
-          "specs": ["LIGHTSPEED 2.4GHz", "12,000 DPI", "6 Buttons"],
+          "specs": [
+            "LIGHTSPEED 2.4GHz",
+            "12,000 DPI",
+            "6 Buttons"
+          ],
           "gallery": [
             "assets/logitech-g304-1.webp",
             "assets/logitech-g304-2.webp",
@@ -280,7 +288,11 @@
           "descEn": "Office display",
           "price": 90,
           "image": "assets/monitor-1.webp",
-          "specs": ["22 inch", "1920x1080", "75Hz, HDMI + VGA"],
+          "specs": [
+            "22 inch",
+            "1920x1080",
+            "75Hz, HDMI + VGA"
+          ],
           "gallery": [
             "assets/mis-pro-mp223-1.webp",
             "assets/mis-pro-mp223-2.webp",
@@ -302,7 +314,11 @@
           "descEn": "With mic, USB",
           "price": 33,
           "image": "assets/aula-g7-pro-1.webp",
-          "specs": ["USB plug", "Adjustable mic", "Padded ear cups"],
+          "specs": [
+            "USB plug",
+            "Adjustable mic",
+            "Padded ear cups"
+          ],
           "gallery": [
             "assets/aula-g7-pro-1.webp",
             "assets/aula-g7-pro-2.webp",
@@ -318,8 +334,15 @@
           "descEn": "Wireless 2.4GHz, Dolby Atmos spatial audio, broadcast-grade mic",
           "price": 129,
           "image": "assets/corsair-hs80-1.webp",
-          "specs": ["Wireless 2.4GHz", "Dolby Atmos", "Memory foam ear pads"],
-          "gallery": ["assets/corsair-hs80-1.webp", "assets/corsair-hs80-2.webp"],
+          "specs": [
+            "Wireless 2.4GHz",
+            "Dolby Atmos",
+            "Memory foam ear pads"
+          ],
+          "gallery": [
+            "assets/corsair-hs80-1.webp",
+            "assets/corsair-hs80-2.webp"
+          ],
           "condition": "new",
           "updatedAt": "2026-12-24"
         },
@@ -335,7 +358,9 @@
             "Base Station included",
             "Bluetooth"
           ],
-          "gallery": ["assets/astro-a50x-1.webp"],
+          "gallery": [
+            "assets/astro-a50x-1.webp"
+          ],
           "condition": "new",
           "updatedAt": "2026-12-24"
         }
@@ -351,8 +376,14 @@
           "descEn": "16GB DDR4 3200MHz RGB, Metal Heatsink, Desktop DIMM",
           "price": 159,
           "image": "assets/xpg-spectrix-d50-1.webp",
-          "specs": ["16GB DDR4", "3200MHz", "XPG RGB"],
-          "gallery": ["assets/xpg-spectrix-d50-1.webp"],
+          "specs": [
+            "16GB DDR4",
+            "3200MHz",
+            "XPG RGB"
+          ],
+          "gallery": [
+            "assets/xpg-spectrix-d50-1.webp"
+          ],
           "condition": "new",
           "updatedAt": "2026-12-23"
         },
@@ -363,8 +394,14 @@
           "descEn": "16GB DDR5 6000MT/s RGB, XMP / EXPO Ready",
           "price": 275,
           "image": "assets/xpg-lancer-blade-ddr5-1.webp",
-          "specs": ["16GB DDR5", "6000MT/s", "RGB"],
-          "gallery": ["assets/xpg-lancer-blade-ddr5-1.webp"],
+          "specs": [
+            "16GB DDR5",
+            "6000MT/s",
+            "RGB"
+          ],
+          "gallery": [
+            "assets/xpg-lancer-blade-ddr5-1.webp"
+          ],
           "condition": "new",
           "updatedAt": "2026-12-23"
         },
@@ -375,7 +412,11 @@
           "descEn": "8GB DDR4 3200MT/s, 1.2V, Desktop / Laptop",
           "price": 71,
           "image": "assets/kingston-8gb-ddr4-1.webp",
-          "specs": ["8GB DDR4", "3200MT/s", "1.2V"],
+          "specs": [
+            "8GB DDR4",
+            "3200MT/s",
+            "1.2V"
+          ],
           "gallery": [
             "assets/kingston-8gb-ddr4-1.webp",
             "assets/kingston-8gb-ddr4-2.webp",
@@ -391,8 +432,14 @@
           "descEn": "16GB DDR4 3200MHz RGB, Low-Profile, XMP 2.0",
           "price": 119,
           "image": "assets/xpg-spectrix-d35g-1.webp",
-          "specs": ["16GB DDR4", "3200MHz", "Low-Profile RGB"],
-          "gallery": ["assets/xpg-spectrix-d35g-1.webp"],
+          "specs": [
+            "16GB DDR4",
+            "3200MHz",
+            "Low-Profile RGB"
+          ],
+          "gallery": [
+            "assets/xpg-spectrix-d35g-1.webp"
+          ],
           "condition": "new",
           "updatedAt": "2026-12-23"
         }
@@ -408,8 +455,14 @@
           "descEn": "Fast NVMe SSD",
           "price": 38,
           "image": "assets/kingston-nv2-512gb.webp",
-          "specs": ["512GB", "PCIe NVMe M.2", "Fast boot and loading"],
-          "gallery": ["assets/kingston-nv2-512gb.webp"],
+          "specs": [
+            "512GB",
+            "PCIe NVMe M.2",
+            "Fast boot and loading"
+          ],
+          "gallery": [
+            "assets/kingston-nv2-512gb.webp"
+          ],
           "condition": "new",
           "updatedAt": "2026-12-23"
         }
@@ -430,7 +483,9 @@
             "Desktop processor",
             "Integrated graphics available"
           ],
-          "gallery": ["assets/intel_core_i5_14gen.webp"],
+          "gallery": [
+            "assets/intel_core_i5_14gen.webp"
+          ],
           "condition": "new",
           "updatedAt": "2026-12-23"
         }
@@ -452,7 +507,9 @@
             "6144 CUDA cores, PCIe 5.0, DLSS 4 / 4.5",
             "3.2-slot triple-fan cooler, 750W recommended PSU"
           ],
-          "gallery": ["assets/rog-strix-rtx-5070-oc.webp"],
+          "gallery": [
+            "assets/rog-strix-rtx-5070-oc.webp"
+          ],
           "condition": "new",
           "updatedAt": "2026-12-28"
         }
@@ -464,18 +521,308 @@
         {
           "sku": "SV-001",
           "name": "Cleaning",
+          "nameKh": "សម្អាត PC",
           "descKh": "សម្អាតធូលី PC",
           "descEn": "PC dust cleaning",
-          "price": 5,
+          "price": 10,
           "image": "assets/repair-1.webp",
           "specs": [
             "Dust and fan cleaning",
             "Fresh thermal paste",
             "About 1 hour"
           ],
-          "gallery": ["assets/repair-1.webp"],
-          "condition": "new",
+          "gallery": [
+            "assets/repair-1.webp"
+          ],
           "updatedAt": "2026-12-23"
+        },
+        {
+          "sku": "SV-002",
+          "name": "Windows Installation",
+          "nameKh": "ដំឡើង Windows",
+          "descKh": "ដំឡើង Windows និង Driver",
+          "descEn": "Windows and driver installation",
+          "price": 5,
+          "image": "assets/repair-1.webp",
+          "specs": [
+            "Windows installation",
+            "Essential drivers",
+            "Basic software setup"
+          ],
+          "gallery": [
+            "assets/repair-1.webp"
+          ],
+          "updatedAt": "2026-12-29"
+        },
+        {
+          "sku": "SV-003",
+          "name": "Hardware Diagnosis",
+          "nameKh": "ស្វែងរកបញ្ហាហាដវែរ",
+          "descKh": "ស្វែងរកបញ្ហាហាដវែរ",
+          "descEn": "PC and laptop hardware diagnosis",
+          "price": 2.5,
+          "image": "assets/repair-1.webp",
+          "specs": [
+            "Basic hardware testing",
+            "Fault identification",
+            "Repair recommendation"
+          ],
+          "gallery": [
+            "assets/repair-1.webp"
+          ],
+          "updatedAt": "2026-12-29"
+        },
+        {
+          "sku": "SV-005",
+          "name": "PC or Laptop Upgrade",
+          "nameKh": "Upgrade PC ឬ Laptop",
+          "descKh": "ដំឡើង Upgrade PC ឬ Laptop",
+          "descEn": "PC or laptop upgrade installation",
+          "price": 5,
+          "image": "assets/repair-1.webp",
+          "specs": [
+            "Parts compatibility check",
+            "Hardware installation",
+            "Post-installation testing"
+          ],
+          "gallery": [
+            "assets/repair-1.webp"
+          ],
+          "updatedAt": "2026-12-29"
+        },
+        {
+          "sku": "SV-006",
+          "name": "Virus and Malware Removal",
+          "nameKh": "លុប Virus និង Malware",
+          "descKh": "ជួសជុល និងលុប Virus",
+          "descEn": "Virus and malware removal",
+          "price": 5,
+          "image": "assets/repair-1.webp",
+          "specs": [
+            "Malware scan",
+            "Virus and suspicious app removal",
+            "Security software setup"
+          ],
+          "gallery": [
+            "assets/repair-1.webp"
+          ],
+          "updatedAt": "2026-12-29"
+        },
+        {
+          "sku": "SV-007",
+          "name": "Data Backup",
+          "nameKh": "បម្រុងទុកទិន្នន័យ",
+          "descKh": "ថតទុក និងបម្រុងទិន្នន័យ",
+          "descEn": "Personal data backup",
+          "price": 5,
+          "image": "assets/repair-1.webp",
+          "specs": [
+            "Personal file backup",
+            "Data verification",
+            "Customer storage device required"
+          ],
+          "gallery": [
+            "assets/repair-1.webp"
+          ],
+          "updatedAt": "2026-12-29"
+        },
+        {
+          "sku": "SV-008",
+          "name": "Data Recovery",
+          "nameKh": "សង្គ្រោះទិន្នន័យ",
+          "descKh": "សង្គ្រោះឯកសារ និងទិន្នន័យ",
+          "descEn": "Recover lost or deleted data",
+          "price": 10,
+          "image": "assets/repair-1.webp",
+          "specs": [
+            "Deleted file recovery",
+            "Hard drive and SSD diagnosis",
+            "Recovery success depends on damage"
+          ],
+          "gallery": [
+            "assets/repair-1.webp"
+          ],
+          "updatedAt": "2026-12-29"
+        },
+        {
+          "sku": "SV-009",
+          "name": "PC Assembly",
+          "nameKh": "ដំឡើងកុំព្យូទ័រ",
+          "descKh": "ប្រមូលផ្ដុំ និងតេស្ត PC",
+          "descEn": "Desktop assembly and testing",
+          "price": 10,
+          "image": "assets/repair-1.webp",
+          "specs": [
+            "Parts assembly",
+            "BIOS and power testing",
+            "Basic driver setup"
+          ],
+          "gallery": [
+            "assets/repair-1.webp"
+          ],
+          "updatedAt": "2026-12-29"
+        },
+        {
+          "sku": "SV-010",
+          "name": "BIOS and Firmware Service",
+          "nameKh": "ជួសជុល BIOS និង Firmware",
+          "descKh": "ធ្វើបច្ចុប្បន្នភាព និងស្តារប្រព័ន្ធ BIOS",
+          "descEn": "BIOS update and firmware recovery",
+          "price": 5,
+          "image": "assets/repair-1.webp",
+          "specs": [
+            "BIOS configuration",
+            "Firmware update",
+            "Boot problem diagnosis"
+          ],
+          "gallery": [
+            "assets/repair-1.webp"
+          ],
+          "updatedAt": "2026-12-29"
+        },
+        {
+          "sku": "SV-011",
+          "name": "Software Troubleshooting",
+          "nameKh": "ជួសជុល Software",
+          "descKh": "ស្វែងរក និងជួសជុលបញ្ហាកម្មវិធី",
+          "descEn": "Operating system and software troubleshooting",
+          "price": 2.5,
+          "image": "assets/repair-1.webp",
+          "specs": [
+            "Application error diagnosis",
+            "System settings repair",
+            "Software reinstallation"
+          ],
+          "gallery": [
+            "assets/repair-1.webp"
+          ],
+          "updatedAt": "2026-12-29"
+        },
+        {
+          "sku": "SV-012",
+          "name": "Network and Wi-Fi Setup",
+          "nameKh": "ដំឡើង Network និង Wi-Fi",
+          "descKh": "ដំឡើងអ៊ីនធឺណិត និង Wi-Fi",
+          "descEn": "Network and wireless setup",
+          "price": 10,
+          "image": "assets/repair-1.webp",
+          "specs": [
+            "Wi-Fi and router setup",
+            "Network adapter troubleshooting",
+            "Internet connection testing"
+          ],
+          "gallery": [
+            "assets/repair-1.webp"
+          ],
+          "updatedAt": "2026-12-29"
+        },
+        {
+          "sku": "SV-013",
+          "name": "Laptop Fan and Cooling Repair",
+          "nameKh": "ជួសជុល Fan និង Cooling Laptop",
+          "descKh": "ជួសជុលការកក់ និងត្រជាក់ Laptop",
+          "descEn": "Laptop fan and cooling system repair",
+          "price": 15,
+          "image": "assets/repair-1.webp",
+          "specs": [
+            "Fan cleaning or replacement",
+            "Cooling problem diagnosis",
+            "Temperature testing"
+          ],
+          "gallery": [
+            "assets/repair-1.webp"
+          ],
+          "updatedAt": "2026-12-29"
+        },
+        {
+          "sku": "SV-014",
+          "name": "Laptop Screen Replacement",
+          "nameKh": "ប្តូរអេក្រង់ Laptop",
+          "descKh": "ជួសជុល និងប្តូរអេក្រង់ Laptop",
+          "descEn": "Laptop screen replacement",
+          "price": "",
+          "image": "assets/repair-1.webp",
+          "specs": [
+            "Screen size and model matching",
+            "Old screen removal",
+            "Display and cable testing"
+          ],
+          "gallery": [
+            "assets/repair-1.webp"
+          ],
+          "updatedAt": "2026-12-29"
+        },
+        {
+          "sku": "SV-015",
+          "name": "Laptop Battery Replacement",
+          "nameKh": "ប្តូរថ្ម Laptop",
+          "descKh": "ជួសជុល និងប្តូរថ្ម Laptop",
+          "descEn": "Laptop battery replacement",
+          "price": "",
+          "image": "assets/repair-1.webp",
+          "specs": [
+            "Battery compatibility check",
+            "Safe battery installation",
+            "Charging and health test"
+          ],
+          "gallery": [
+            "assets/repair-1.webp"
+          ],
+          "updatedAt": "2026-12-29"
+        },
+        {
+          "sku": "SV-016",
+          "name": "Keyboard and Touchpad Repair",
+          "nameKh": "ជួសជុល Keyboard និង Touchpad",
+          "descKh": "ជួសជុលចំណុចបញ្ចូល Laptop",
+          "descEn": "Laptop keyboard and touchpad repair",
+          "price": "",
+          "image": "assets/repair-1.webp",
+          "specs": [
+            "Keyboard or touchpad diagnosis",
+            "Cleaning or replacement",
+            "Input device testing"
+          ],
+          "gallery": [
+            "assets/repair-1.webp"
+          ],
+          "updatedAt": "2026-12-29"
+        },
+        {
+          "sku": "SV-017",
+          "name": "Liquid Damage Cleaning",
+          "nameKh": "សម្អាត PC ឬ Laptop ពីភាពសើម",
+          "descKh": "សម្អាត និងជួសជុលបន្ទាប់ពីបង់ទឹក",
+          "descEn": "Liquid spill cleaning and diagnosis",
+          "price": 10,
+          "image": "assets/repair-1.webp",
+          "specs": [
+            "Power-off safety inspection",
+            "Liquid damage cleaning",
+            "Component testing"
+          ],
+          "gallery": [
+            "assets/repair-1.webp"
+          ],
+          "updatedAt": "2026-12-29"
+        },
+        {
+          "sku": "SV-018",
+          "name": "Printer and Peripheral Setup",
+          "nameKh": "ដំឡើង Printer និងឧបករណ៍",
+          "descKh": "ដំឡើង និងភ្ជាប់ Printer",
+          "descEn": "Printer and peripheral setup",
+          "price": 10,
+          "image": "assets/repair-1.webp",
+          "specs": [
+            "Printer and driver setup",
+            "USB or network connection",
+            "Basic printing test"
+          ],
+          "gallery": [
+            "assets/repair-1.webp"
+          ],
+          "updatedAt": "2026-12-29"
         }
       ]
     }
