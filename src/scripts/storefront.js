@@ -15,7 +15,7 @@ var lang = "km",
   cur = "office";
 
 var TELEGRAM_URL = "https://t.me/vatbros";
-var PHONE_NUMBER = "+855979728684";
+var PHONE_NUMBER = "+85599556799";
 
 function productPhotoUrl(photo) {
   return new URL(photo, document.baseURI).href;
