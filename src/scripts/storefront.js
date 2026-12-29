@@ -188,6 +188,9 @@ function apply() {
   document.getElementById("lang").textContent = t.btn;
   document.getElementById("q").placeholder = t.ph;
   document.getElementById("all-q").placeholder = t.all_ph;
+  document.getElementById("visit-telegram").href = telegramLink(
+    t.visit_telegram_message
+  );
 
   filt(); // ធ្វើបច្ចុប្បន្នភាពការស្វែងរក
   if (openIdx >= 0) render(); // បើ popup កំពុងបើក គូរឡើងវិញ

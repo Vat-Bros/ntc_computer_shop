@@ -203,15 +203,18 @@ h1 {
   border: 1px solid var(--line);
 }
 #visit .row a[href^="https://t.me/"],
-#visit .row a[href*="facebook.com"] {
+#visit .row a[href*="facebook.com"],
+.pcard .row a[href^="https://t.me/"],
+.pcard .row a[href^="tel:"] {
   color: #fff;
   border-color: transparent;
 }
-#visit .row a[href^="tel:"] {
+#visit .row a[href^="tel:"],
+.pcard .row a[href^="tel:"] {
   background: #198754;
-  color: #fff;
 }
-#visit .row a[href^="https://t.me/"] {
+#visit .row a[href^="https://t.me/"],
+.pcard .row a[href^="https://t.me/"] {
   background: #229ed9;
 }
 #visit .row a[href*="facebook.com"] {
@@ -219,7 +222,9 @@ h1 {
 }
 #visit .row a[href^="tel:"]:hover,
 #visit .row a[href^="https://t.me/"]:hover,
-#visit .row a[href*="facebook.com"]:hover {
+#visit .row a[href*="facebook.com"]:hover,
+.pcard .row a[href^="tel:"]:hover,
+.pcard .row a[href^="https://t.me/"]:hover {
   filter: brightness(0.9);
 }
 .btn svg {
@@ -711,7 +716,6 @@ footer {
   display: block;
   object-fit: contain;
   padding: 6px;
-  transform: scale(1.12);
 }
 .gallery-thumbs {
   position: absolute;
@@ -839,11 +843,15 @@ footer {
   margin-top: auto;
 }
 .pfoot strong {
-  font-size: 26px;
+  font-size: 22px;
 }
 .pfoot span {
   color: var(--muted);
   font-size: 13px;
+}
+.pcard .row .btn {
+  padding: 8px 12px;
+  font-size: 14px;
 }
 #catview {
   padding-top: 32px;
@@ -987,6 +995,13 @@ footer {
   .wrap {
     padding: 0 16px;
   }
+  .pcard .pbody p,
+  .pcard .pbody li {
+    font-size: 13px;
+  }
+  .pcard .pbody li {
+    margin: 6px 0;
+  }
   .grid {
     grid-template-columns: 1fr;
   }
@@ -995,7 +1010,7 @@ footer {
   }
   .grid .pic,
   .pcard .pic {
-    height: 210px;
+    height: 260px;
   }
   .contact .row .btn {
     flex: 1 1 140px;
@@ -1008,7 +1023,7 @@ footer {
   }
   .grid .pic,
   .pcard .pic {
-    height: 180px;
+    height: 220px;
   }
   .btn {
     padding: 10px 16px;
