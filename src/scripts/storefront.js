@@ -14,7 +14,7 @@ const { T, D, CATALOG } = storefrontData;
 var lang = "km",
   cur = "office";
 
-var TELEGRAM_URL = "https://t.me/vatbros";
+var TELEGRAM_URL = "https://t.me/ntc_computer";
 var PHONE_NUMBER = "+85599556799";
 
 function productPhotoUrl(photo) {
