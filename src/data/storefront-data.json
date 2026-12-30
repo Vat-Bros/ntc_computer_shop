@@ -196,6 +196,38 @@
           ],
           "condition": "new",
           "updatedAt": "2026-12-23"
+        },
+        {
+          "sku": "KB-002",
+          "name": "Logitech K400 Plus",
+          "descKh": "ក្តារចុចរួមបន្ទះ Touchpad 2.4GHz សម្រាប់ TV និង PC",
+          "descEn": "Wireless keyboard with built-in touchpad for TV and PC",
+          "price": 48,
+          "variants": [
+            {
+              "sku": "003144",
+              "color": "white",
+              "price": 48
+            },
+            {
+              "sku": "001488",
+              "color": "black",
+              "price": 48
+            }
+          ],
+          "image": "assets/logitech-k400-plus-white.webp",
+          "specs": [
+            "2.4GHz wireless",
+            "Built-in touchpad",
+            "Media and shortcut keys",
+            "Up to 10m range"
+          ],
+          "gallery": [
+            "assets/logitech-k400-plus-white.webp",
+            "assets/logitech-k400-plus-black.webp"
+          ],
+          "condition": "new",
+          "updatedAt": "2026-12-30"
         }
       ]
     },
@@ -231,15 +263,18 @@
           "variants": [
             {
               "sku": "005451",
-              "price": 41
-            },
+              "price": 42            },
             {
               "sku": "005452",
               "price": 42
             },
             {
               "sku": "005453",
-              "price": 43
+              "price": 42
+            },
+                        {
+              "sku": "005454",
+              "price": 42
             }
           ],
           "image": "assets/logitech-g304-1.webp",
@@ -251,10 +286,43 @@
           "gallery": [
             "assets/logitech-g304-1.webp",
             "assets/logitech-g304-2.webp",
-            "assets/logitech-g304-3.webp"
+            "assets/logitech-g304-3.webp",
+            "assets/logitech-g304-4.webp"
           ],
           "condition": "new",
           "updatedAt": "2026-12-23"
+        },
+        {
+          "sku": "M350S",
+          "name": "Logitech Pebble Mouse 2 M350s",
+          "descKh": "ម៉ៅស៍កម្រិតស្ងាត់ Pebble Mouse 2, ស៊េរី M350s",
+          "descEn": "Pebble Mouse 2 M350s silent wireless mouse",
+          "price": 27,
+          "variants": [
+            {
+              "sku": "005672",
+              "color": "rose",
+              "price": 27
+            },
+            {
+              "sku": "005671",
+              "color": "black",
+              "price": 27
+            }
+          ],
+          "image": "assets/logitech_m350s_rose.webp",
+          "specs": [
+            "Silent clicks",
+            "Wireless Bluetooth or Logi Bolt",
+            "Compact slim design",
+            "Ambidextrous layout"
+          ],
+          "gallery": [
+            "assets/logitech_m350s_rose.webp",
+            "assets/logitech_m350s_black.webp"
+          ],
+          "condition": "new",
+          "updatedAt": "2026-12-30"
         }
       ]
     },
