@@ -323,6 +323,23 @@
           ],
           "condition": "new",
           "updatedAt": "2026-12-30"
+        },
+        {
+          "sku": "004528",
+          "name": "Logitech M650 Rose",
+          "descKh": "ម៉ៅស៍ Logitech M650 ពណ៌ Rose",
+          "descEn": "Logitech M650 wireless mouse in rose",
+          "price": 33,
+          "image": "assets/logitech-m650-rose.webp",
+          "specs": [
+            "Wireless mouse",
+            "Rose color"
+          ],
+          "gallery": [
+            "assets/logitech-m650-rose.webp"
+          ],
+          "condition": "new",
+          "updatedAt": "2026-12-30"
         }
       ]
     },
