@@ -228,6 +228,24 @@
           ],
           "condition": "new",
           "updatedAt": "2026-12-30"
+        },
+        {
+          "sku": "004875",
+          "name": "Logitech MK545 Advanced",
+          "descKh": "បន្ដុចឥតខ្សែ Logitech MK545 ជាមួយម៉ៅស៍",
+          "descEn": "Logitech MK545 Advanced wireless keyboard and mouse combo",
+          "price": 50,
+          "image": "assets/logitech-mk545-1.webp",
+          "specs": [
+            "2.4GHz wireless",
+            "Full-size keyboard",
+            "Wireless mouse"
+          ],
+          "gallery": [
+            "assets/logitech-mk545-1.webp"
+          ],
+          "condition": "new",
+          "updatedAt": "2026-12-31"
         }
       ]
     },
