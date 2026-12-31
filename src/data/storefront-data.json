@@ -340,6 +340,25 @@
           ],
           "condition": "new",
           "updatedAt": "2026-12-30"
+        },
+        {
+          "sku": "M240-ROSE",
+          "name": "Logitech M240 Silent Rose",
+          "descKh": "ម៉ៅស៍ Logitech M240 Silent ពណ៌ Rose",
+          "descEn": "Logitech M240 Silent wireless mouse in rose",
+          "price": 22,
+          "image": "assets/logitech-m240-rose.webp",
+          "specs": [
+            "Silent touch",
+            "Wireless 2.4GHz",
+            "Compact design",
+            "Rose color"
+          ],
+          "gallery": [
+            "assets/logitech-m240-rose.webp"
+          ],
+          "condition": "new",
+          "updatedAt": "2026-12-31"
         }
       ]
     },
@@ -413,6 +432,46 @@
           ],
           "condition": "new",
           "updatedAt": "2026-12-23"
+        },
+        {
+          "sku": "005874",
+          "name": "Aula S608",
+          "descKh": "កាស Gaming RGB មាន Mic និង USB",
+          "descEn": "RGB gaming headset with microphone and USB",
+          "price": 15,
+          "image": "assets/aula-s608-1.webp",
+          "specs": [
+            "RGB lighting",
+            "Adjustable microphone",
+            "USB plug",
+            "Gaming headset"
+          ],
+          "gallery": [
+            "assets/aula-s608-1.webp",
+            "assets/aula-s608-2.webp",
+            "assets/aula-s608-3.webp"
+          ],
+          "condition": "new",
+          "updatedAt": "2026-12-31"
+        },
+        {
+          "sku": "003722",
+          "name": "Fantech HG11 Rose",
+          "descKh": "កាស Gaming ពណ៌ Rose មាន Mic",
+          "descEn": "Rose gaming headset with microphone",
+          "price": 39,
+          "image": "assets/fantech-hg11-rose.webp",
+          "specs": [
+            "Gaming headset",
+            "Adjustable microphone",
+            "Comfortable ear cushions",
+            "Rose color"
+          ],
+          "gallery": [
+            "assets/fantech-hg11-rose.webp"
+          ],
+          "condition": "new",
+          "updatedAt": "2026-12-31"
         },
         {
           "sku": "HS-007",
