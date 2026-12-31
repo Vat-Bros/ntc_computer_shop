@@ -317,9 +317,99 @@ function productCard(p, categoryIndex, tierIndex) {
   );
 }
 
+function openImageLightbox(gallery, src, alt) {
+  var lightbox = document.getElementById("image-lightbox");
+  if (!lightbox) {
+    lightbox = document.createElement("div");
+    lightbox.id = "image-lightbox";
+    lightbox.className = "image-lightbox";
+    lightbox.hidden = true;
+    lightbox.setAttribute("role", "dialog");
+    lightbox.setAttribute("aria-modal", "true");
+    lightbox.innerHTML =
+      '<button type="button" class="image-lightbox-close" aria-label="Close">×</button>' +
+      '<button type="button" class="image-lightbox-prev" aria-label="Previous image">‹</button>' +
+      '<button type="button" class="image-lightbox-next" aria-label="Next image">›</button>' +
+      '<img class="image-lightbox-main" src="" alt="">';
+    document.body.appendChild(lightbox);
+
+    var closeButton = lightbox.querySelector(".image-lightbox-close");
+    closeButton.addEventListener("click", closeImageLightbox);
+    lightbox.querySelector(".image-lightbox-prev").addEventListener("click", function () {
+      moveImageLightbox(-1);
+    });
+    lightbox.querySelector(".image-lightbox-next").addEventListener("click", function () {
+      moveImageLightbox(1);
+    });
+    lightbox.addEventListener("click", function (event) {
+      if (event.target === lightbox) closeImageLightbox();
+    });
+  }
+
+  lightbox.gallery = gallery;
+  var image = lightbox.querySelector(".image-lightbox-main");
+  image.src = src;
+  image.alt = alt;
+  lightbox.hidden = false;
+  document.body.classList.add("lightbox-open");
+  lightbox.querySelector(".image-lightbox-close").focus();
+}
+
+function moveImageLightbox(direction) {
+  var lightbox = document.getElementById("image-lightbox");
+  if (!lightbox || lightbox.hidden || !lightbox.gallery) return;
+
+  var image = lightbox.querySelector(".image-lightbox-main"),
+    buttons = Array.from(lightbox.gallery.querySelectorAll(".gallery-thumb")),
+    currentIndex = buttons.findIndex(function (button) {
+      return button.dataset.src === image.src.replace(location.origin + "/", "");
+    });
+  if (currentIndex < 0) {
+    currentIndex = buttons.findIndex(function (button) {
+      return button.dataset.src === image.getAttribute("src");
+    });
+  }
+  if (!buttons.length) return;
+
+  var nextIndex = (currentIndex + direction + buttons.length) % buttons.length,
+    nextButton = buttons[nextIndex],
+    nextSrc = nextButton.dataset.src,
+    card = lightbox.gallery.closest(".pcard");
+  image.src = nextSrc;
+  image.alt = card ? card.querySelector("h3").dataset.name : image.alt;
+  nextButton.click();
+}
+
+function closeImageLightbox() {
+  var lightbox = document.getElementById("image-lightbox");
+  if (!lightbox) return;
+  lightbox.hidden = true;
+  document.body.classList.remove("lightbox-open");
+}
+
+document.addEventListener("keydown", function (event) {
+  var lightbox = document.getElementById("image-lightbox");
+  if (!lightbox || lightbox.hidden) return;
+  if (event.key === "Escape") closeImageLightbox();
+  if (event.key === "ArrowLeft") moveImageLightbox(-1);
+  if (event.key === "ArrowRight") moveImageLightbox(1);
+});
+
 function bindProductGalleries(root) {
   root.querySelectorAll(".product-gallery").forEach(function (gallery) {
     var main = gallery.querySelector(".gallery-main");
+    main.setAttribute("role", "button");
+    main.setAttribute("tabindex", "0");
+    main.setAttribute("aria-label", "View full-size image");
+    main.addEventListener("click", function () {
+      openImageLightbox(gallery, main.src, main.alt);
+    });
+    main.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openImageLightbox(gallery, main.src, main.alt);
+      }
+    });
     gallery.querySelectorAll(".gallery-thumb").forEach(function (button) {
       button.addEventListener("click", function () {
         main.src = button.dataset.src;

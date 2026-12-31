@@ -425,6 +425,27 @@
           ],
           "condition": "second-hand",
           "updatedAt": "2026-12-23"
+        },
+        {
+          "sku": "MN-ROG-XG27ACS",
+          "name": "ASUS ROG Strix XG27ACS",
+          "descKh": "អេក្រង់ Gaming ASUS ROG",
+          "descEn": "ASUS ROG Strix gaming monitor",
+          "price": 0,
+          "image": "assets/rog-strix-xg27acs-1.webp",
+          "specs": [
+            "27 inch gaming monitor",
+            "Fast IPS panel",
+            "High refresh rate"
+          ],
+          "gallery": [
+            "assets/rog-strix-xg27acs-1.webp",
+            "assets/rog-strix-xg27acs-2.webp",
+            "assets/rog-strix-xg27acs-3.webp",
+            "assets/rog-strix-xg27acs-4.webp"
+          ],
+          "condition": "new",
+          "updatedAt": "2026-12-31"
         }
       ]
     },
