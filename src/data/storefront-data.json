@@ -220,7 +220,9 @@
             "2.4GHz wireless",
             "Built-in touchpad",
             "Media and shortcut keys",
-            "Up to 10m range"
+            "Up to 10m wireless range",
+            "Full-size compact layout",
+            "Compatible with TV and PC"
           ],
           "gallery": [
             "assets/logitech-k400-plus-white.webp",
@@ -239,7 +241,10 @@
           "specs": [
             "2.4GHz wireless",
             "Full-size keyboard",
-            "Wireless mouse"
+            "Contoured wireless mouse",
+            "Programmable F-keys",
+            "Dedicated media controls",
+            "USB receiver included"
           ],
           "gallery": [
             "assets/logitech-mk545-1.webp"
@@ -260,9 +265,10 @@
           "price": 39,
           "image": "assets/havit-ms966wb-1.webp",
           "specs": [
-            "Wired USB",
+            "Wired USB connection",
+            "Bluetooth and 2.4GHz wireless modes",
             "1000 DPI",
-            "Comfortable for both hands"
+            "Comfortable ambidextrous shape"
           ],
           "gallery": [
             "assets/havit-ms966wb-1.webp",
@@ -299,7 +305,10 @@
           "specs": [
             "LIGHTSPEED 2.4GHz",
             "12,000 DPI",
-            "6 Buttons"
+            "6 programmable buttons",
+            "HERO sensor",
+            "Up to 250 hours battery life",
+            "1ms report rate"
           ],
           "gallery": [
             "assets/logitech-g304-1.webp",
@@ -333,7 +342,8 @@
             "Silent clicks",
             "Wireless Bluetooth or Logi Bolt",
             "Compact slim design",
-            "Ambidextrous layout"
+            "Ambidextrous layout",
+            "Silent touch scrolling"
           ],
           "gallery": [
             "assets/logitech_m350s_rose.webp",
@@ -350,7 +360,11 @@
           "price": 33,
           "image": "assets/logitech-m650-rose.webp",
           "specs": [
-            "Wireless mouse",
+            "Wireless 2.4GHz or Bluetooth",
+            "Silent Touch buttons",
+            "SmartWheel scrolling",
+            "Adjustable 400-4000 DPI",
+            "Up to 24-month battery life",
             "Rose color"
           ],
           "gallery": [
@@ -370,7 +384,10 @@
             "Silent touch",
             "Wireless 2.4GHz",
             "Compact design",
-            "Rose color"
+            "Rose color",
+            "1000 DPI",
+            "Up to 18-month battery life",
+            "Up to 10m wireless range"
           ],
           "gallery": [
             "assets/logitech-m240-rose.webp"
@@ -394,7 +411,10 @@
             "21.5 inch VA Panel",
             "1920x1080 (FHD)",
             "75Hz, 4ms (GtG)",
-            "HDMI + VGA + Audio Out"
+            "HDMI + VGA + Audio Out",
+            "Low Blue Mode",
+            "Flicker-Free technology",
+            "Anti-glare display"
           ],
           "gallery": [
             "assets/aoc-22b2hm-1.webp",
@@ -413,9 +433,12 @@
           "price": 90,
           "image": "assets/monitor-1.webp",
           "specs": [
-            "22 inch",
-            "1920x1080",
-            "75Hz, HDMI + VGA"
+            "22-inch display",
+            "1920x1080 Full HD",
+            "75Hz refresh rate",
+            "HDMI + VGA",
+            "Suitable for office and study",
+            "Second-hand condition"
           ],
           "gallery": [
             "assets/mis-pro-mp223-1.webp",
@@ -434,9 +457,16 @@
           "price": 0,
           "image": "assets/rog-strix-xg27acs-1.webp",
           "specs": [
-            "27 inch gaming monitor",
-            "Fast IPS panel",
-            "High refresh rate"
+            "27-inch Fast IPS panel",
+            "2560 x 1440 WQHD",
+            "180Hz refresh rate",
+            "1ms (GTG) response time",
+            "DisplayHDR 400",
+            "USB-C with 65W Power Delivery",
+            "HDMI 2.0 + DisplayPort 1.4",
+            "G-SYNC Compatible",
+            "ELMB SYNC",
+            "Built-in speakers"
           ],
           "gallery": [
             "assets/rog-strix-xg27acs-1.webp",
@@ -483,7 +513,9 @@
             "RGB lighting",
             "Adjustable microphone",
             "USB plug",
-            "Gaming headset"
+            "Gaming headset",
+            "Over-ear ear cushions",
+            "In-line controls"
           ],
           "gallery": [
             "assets/aula-s608-1.webp",
@@ -504,7 +536,9 @@
             "Gaming headset",
             "Adjustable microphone",
             "Comfortable ear cushions",
-            "Rose color"
+            "Rose color",
+            "Wired USB connection",
+            "LED lighting"
           ],
           "gallery": [
             "assets/fantech-hg11-rose.webp"
@@ -522,7 +556,10 @@
           "specs": [
             "Wireless 2.4GHz",
             "Dolby Atmos",
-            "Memory foam ear pads"
+            "Memory foam ear pads",
+            "Broadcast-quality flip-to-mute microphone",
+            "50mm Neodymium drivers",
+            "Up to 60 feet wireless range"
           ],
           "gallery": [
             "assets/corsair-hs80-1.webp",
@@ -541,7 +578,10 @@
           "specs": [
             "LIGHTSPEED Wireless",
             "Base Station included",
-            "Bluetooth"
+            "Bluetooth",
+            "Multi-platform HDMI switching",
+            "Up to 24-hour battery life",
+            "Graphene 40mm drivers"
           ],
           "gallery": [
             "assets/astro-a50x-1.webp"
@@ -564,7 +604,10 @@
           "specs": [
             "16GB DDR4",
             "3200MHz",
-            "XPG RGB"
+            "XPG RGB",
+            "Unbuffered DIMM",
+            "Metal heatsink",
+            "Desktop PC compatible"
           ],
           "gallery": [
             "assets/xpg-spectrix-d50-1.webp"
@@ -582,7 +625,10 @@
           "specs": [
             "16GB DDR5",
             "6000MT/s",
-            "RGB"
+            "RGB lighting",
+            "XMP 3.0 and EXPO compatible",
+            "Low-profile design",
+            "Desktop PC compatible"
           ],
           "gallery": [
             "assets/xpg-lancer-blade-ddr5-1.webp"
@@ -643,7 +689,9 @@
           "specs": [
             "512GB",
             "PCIe NVMe M.2",
-            "Fast boot and loading"
+            "Fast boot and loading",
+            "PCIe 4.0 interface",
+            "Suitable for laptops and desktops"
           ],
           "gallery": [
             "assets/kingston-nv2-512gb.webp"
@@ -666,7 +714,9 @@
           "specs": [
             "12th generation",
             "Desktop processor",
-            "Integrated graphics available"
+            "Integrated graphics available",
+            "LGA1700 socket",
+            "Supports DDR4 and DDR5"
           ],
           "gallery": [
             "assets/intel_core_i5_14gen.webp"

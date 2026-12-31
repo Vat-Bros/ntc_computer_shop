@@ -902,6 +902,21 @@ footer {
   padding-left: 18px;
   font-size: 14px;
   line-height: 1.8;
+  max-height: 76px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.pbody ul::-webkit-scrollbar {
+  width: 6px;
+}
+.pbody ul::-webkit-scrollbar-track {
+  background: transparent;
+}
+.pbody ul::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--line);
 }
 .pfoot {
   display: flex;
